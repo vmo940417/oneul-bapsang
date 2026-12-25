@@ -2303,10 +2303,10 @@ if(IN)window.claude.use('downloads').then(d=>{down=d}).catch(()=>{});
 const shareText=e=>`오늘 ${TIME.find(x=>x[0]===st.time)[1]}은 ${e.m.n} 어때요? 오늘밥상 궁합 ${e.sc}점 (${band(e.sc)[1]})`;
 async function drawCard(e){const W=1080,HH=1350,X=84,M=W-X*2,m=e.m,F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
   try{await Promise.race([document.fonts.load('800 100px "Pretendard Variable"',m.n),new Promise(r=>setTimeout(r,1500))])}catch(x){}
-  const cv=document.createElement('canvas');cv.width=W;cv.height=HH;const c=cv.getContext('2d'),g=c.createLinearGradient(0,0,W*.4,HH);g.addColorStop(0,'#2f6a4e');g.addColorStop(1,'#12291e');c.fillStyle=g;c.fillRect(0,0,W,HH);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=HH;const c=cv.getContext('2d'),g=c.createLinearGradient(0,0,W*.4,HH);g.addColorStop(0,'#4a8426');g.addColorStop(1,'#1e3f0d');c.fillStyle=g;c.fillRect(0,0,W,HH);
   c.fillStyle='#fff';c.globalAlpha=.8;c.font=`600 40px ${F}`;c.fillText(`오늘 ${TIME.find(x=>x[0]===st.time)[1]}은 이 한 끼`,X,140);c.globalAlpha=1;
   c.textAlign='center';c.font=`330px ${F}`;c.fillText(emo(m),W/2,640);
-  c.beginPath();c.arc(W-X-105,330,105,0,7);c.fill();c.fillStyle='#1c4031';c.font=`800 92px ${F}`;c.fillText(String(e.sc),W-X-105,350);c.font=`600 30px ${F}`;c.fillText('궁합',W-X-105,395);
+  c.beginPath();c.arc(W-X-105,330,105,0,7);c.fill();c.fillStyle='#2c5813';c.font=`800 92px ${F}`;c.fillText(String(e.sc),W-X-105,350);c.font=`600 30px ${F}`;c.fillText('궁합',W-X-105,395);
   c.textAlign='left';c.fillStyle='#fff';let z=100,L;
   for(;;z-=6){c.font=`800 ${z}px ${F}`;L=[];let l='';for(const ch of m.n){if(c.measureText(l+ch).width>M){const k=l.lastIndexOf(' ');if(k>0&&ch!==' '){L.push(l.slice(0,k));l=l.slice(k+1)+ch}else{L.push(l);l=ch.trim()}}else l+=ch}if(l)L.push(l);if(L.length<=2||z<=46)break}
   if(L.length>2){L=L.slice(0,2);L[1]=L[1].slice(0,-1)+'…'}
