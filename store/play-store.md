@@ -69,7 +69,7 @@
 | 앱 안 | 설정 › 개인정보처리방침, 첫 실행 안내, 화면 맨 아래 |
 | 스토어 | `privacy.html` 준비됨 (한국어·영어) |
 
-[ ] Play Console에는 누구나 열 수 있는 웹 주소가 필요합니다. 앱을 웹에 올린 뒤 그 주소를 넣으세요. PDF는 안 됩니다.
+Play Console에 넣을 주소: https://vmo940417.github.io/oneul-bapsang/privacy.html
 [ ] 방침의 시행일(2026년 12월 26일)은 실제 공개일에 맞춰 바꾸세요.
 
 ## 6. 데이터 보안 양식
@@ -95,9 +95,9 @@
 
 - [ ] 의사·약사·영양사에게 질환과 약 규칙 검토받기
 - [x] 앱 아이콘, 시작 화면, 설치 설정(manifest), 오프라인 실행(sw.js)
-- [ ] 웹에 올리기
-- [ ] 안드로이드 설치 파일(TWA, .aab) 만들기: 웹 주소와 패키지 이름을 정한 뒤 진행
-- [ ] 주소 확인 파일 `/.well-known/assetlinks.json` 올리기: 도메인 맨 위 경로에 있어야 하고, Play 앱 서명 인증서 지문이 필요해요
+- [x] 웹에 올리기: https://vmo940417.github.io/oneul-bapsang/
+- [x] 안드로이드 설치 파일(.aab) 만들기: 패키지 이름 `io.github.vmo940417.oneulbapsang`, 버전 1.0.0 (만드는 법은 `android/README.md`)
+- [ ] Play Console에 처음 올린 뒤, Play 앱 서명 키의 SHA-256 지문을 `vmo940417.github.io` 저장소의 `.well-known/assetlinks.json`에 추가하기 (업로드 키 지문은 넣어 둠)
 - [ ] 실제 안드로이드 휴대폰에서 음성 검색, 공유, 백업 파일 저장 확인
 - [ ] 스토어용 화면 사진과 대표 이미지(1024×500) 만들기 (앱 아이콘 512×512는 `icon-512.png`)
 

@@ -1,2 +1,9 @@
 tests/out/
 __pycache__/
+android/build/
+android/node_modules/
+node_modules/
+*.jks
+*.keystore
+*.aab
+*.apk

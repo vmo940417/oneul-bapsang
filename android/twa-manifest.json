@@ -1,0 +1,33 @@
+{
+  "packageId": "io.github.vmo940417.oneulbapsang",
+  "host": "vmo940417.github.io",
+  "name": "오늘밥상",
+  "launcherName": "오늘밥상",
+  "startUrl": "/oneul-bapsang/index.html",
+  "fullScopeUrl": "https://vmo940417.github.io/oneul-bapsang/",
+  "webManifestUrl": "https://vmo940417.github.io/oneul-bapsang/manifest.webmanifest",
+  "iconUrl": "https://vmo940417.github.io/oneul-bapsang/icon-512.png",
+  "maskableIconUrl": "https://vmo940417.github.io/oneul-bapsang/icon-512.png",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#F2F5F0",
+  "themeColorDark": "#0E1411",
+  "navigationColor": "#F2F5F0",
+  "navigationColorDark": "#0E1411",
+  "navigationDividerColor": "#F2F5F0",
+  "navigationDividerColorDark": "#0E1411",
+  "backgroundColor": "#160D05",
+  "splashScreenFadeOutDuration": 300,
+  "enableNotifications": false,
+  "enableSiteSettingsShortcut": true,
+  "fallbackType": "customtabs",
+  "minSdkVersion": 24,
+  "appVersion": "1.0.0",
+  "appVersionCode": 1,
+  "generatorApp": "bubblewrap-core",
+  "signingKey": { "path": "./upload.jks", "alias": "upload" },
+  "shortcuts": [
+    { "name": "내 건강 먼저", "shortName": "내 건강 먼저", "url": "https://vmo940417.github.io/oneul-bapsang/index.html#t=user", "chosenIconUrl": "https://vmo940417.github.io/oneul-bapsang/sc-user.png" },
+    { "name": "내 냉장고", "shortName": "내 냉장고", "url": "https://vmo940417.github.io/oneul-bapsang/index.html#t=fridge", "chosenIconUrl": "https://vmo940417.github.io/oneul-bapsang/sc-fridge.png" }
+  ]
+}
