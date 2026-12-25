@@ -19,7 +19,7 @@ for(let i=0;i<N;i++){n++;const P=st.p={cond:{},meds:{},al:pick(AL,Math.floor(R()
   if(c.gout&&/곱창|내장|순대|멸치|명란|알탕|간전|정어리/.test(x))bad('퓨린',m);
   if(P.etc.veg&&(m.al.some(a=>/생선|갑각|조개/.test(a))||/고기|갈비|닭|오리|제육|삼겹|돈|육|햄|소시지|베이컨|만두|순대|족발|곱창|스테이크|커틀릿|탕수/.test(x)))bad('채식',m);
   if((c.gerd||B.has('indig'))&&/매운|짬뽕|떡볶이|제육|김치|비빔냉면|쫄면|튀김|후라이드|돈가스|깐풍|낙지볶음/.test(x))bad('자극·기름',m);
-  if(B.has('indig')&&e.sc>=80&&(N.fat>=18||N.kcal>=700))bad('소화불량 80+',m);
+  if(B.has('indig')&&e.sc>=70&&(N.fat>=15||N.kcal>=700||/전$|튀김|탕수|라조기/.test(x)))bad('소화불량 기름진 음식 70+',m);
   if(st.time==='night'&&e.sc>=80&&(N.kcal>=700||N.fat>=25))bad('야식 고열량 80+',m);
   if(st.time==='am'&&i>=0&&e.sc>=75&&/삼겹|곱창|치킨|회$|족발|보쌈|구이$/.test(x)&&!/생선|고등어|갈치|조기|굴비|삼치|연어|꽁치|가자미/.test(x))bad('아침 부적절 75+',m);
   if(N.kcal&&N.kcal<100)bad('한끼 100kcal 미만',m);if(m.drink||m.side)bad('반찬음료',m);
