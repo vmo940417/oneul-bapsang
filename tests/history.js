@@ -1,0 +1,6 @@
+require('./env');
+const {run}=require('./lib');const H={p:{cond:{ckd_d:true},meds:{stat_a:true,warf:true},al:['갑각류'],etc:{},conf:{al:'set',meds:'set',cond:'set',medsAt:'2099-01-01'}},body:[],fridge:[{id:'a',n:'김치찌개',z:'r',t:'dish',d:''},{id:'b',n:'두부',z:'r',t:'ing',d:''}]};
+const X=/갑각류|콩팥|투석|와파린|비타민K|칼륨|스타틴|인이|신장/;
+(async()=>{await Promise.all([run('priv',async({p,ok,w,T,S})=>{const vis=async l=>{const t=await T();const m=t.match(X);ok('private '+l+(m?' LEAK '+t.slice(Math.max(0,m.index-30),m.index+30):''),!m)};
+ await vis('home');for(const f of ['짬뽕','김치찌개','시금치·케일 샐러드','된장찌개','바나나']){await p.fill('#q',f);await p.press('#q','Enter');await w();await vis(f);if(f==='짬뽕'){ok('danger badge',!!(await p.$('.pk .dng')));await S('v1');await p.click('[data-why]');await w();ok('revealed',/갑각류/.test(await T()));await S('v2');await p.click('.care summary');await w();ok('care open',/콩팥/.test(await T()));await p.click('[data-why]');await w();ok('hidden again',!/갑각류/.test(await p.$eval('.pk',e=>e.innerText)))}}
+ await p.click('.pk [data-other]');await w();await vis('other');await p.click('#t-user');await w();await vis('user');await S('v3',1);await p.click('#t-fridge');await w();await vis('fridge')},H)])})()

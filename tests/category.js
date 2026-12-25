@@ -1,0 +1,2 @@
+require('./env');
+const {run}=require('./lib');run('wheat',async({p,ok,w,T,S})=>{await p.fill('#q','수제비');await p.press('#q','Enter');await w();ok('danger',!!(await p.$('.pk.hard')));const r=await p.$$eval('.row[data-open]',x=>x.map(y=>y.dataset.open));console.log(r);await p.fill('#q','된장찌개');await p.press('#q','Enter');await w();ok('note hidden',!/밀이 든 제품/.test(await T()));await p.click('[data-why]');await w();ok('note',/밀이 든 제품/.test(await T()));await S('z1',1)},{p:{cond:{},meds:{},al:['밀'],etc:{},conf:{al:'set',meds:'none'}}})
