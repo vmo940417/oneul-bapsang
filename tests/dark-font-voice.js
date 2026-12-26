@@ -1,6 +1,6 @@
 require('./env');
 const {run}=require('./lib');const {chromium}=require('playwright');(async()=>{await Promise.all([
-run('dark',async({p,ok,w,S})=>{await p.emulateMedia({colorScheme:'dark'});await p.fill('#q','라면');await p.press('#q','Enter');await w();await S('k1');await p.click('#t-user');await w();await p.click('[data-k="hang"]');await w();await S('k2')},{p:{cond:{htn:true},meds:{},al:['밀'],etc:{},conf:{al:'set',meds:'none'}}}),
+run('dark',async({p,ok,w,S})=>{await p.emulateMedia({colorScheme:'dark'});await p.fill('#q','라면');await p.press('#q','Enter');await w();await S('k1');await p.click('#t-user');await w();await p.click('#pq-today');await p.click('#pl-today [data-k="hang"]');await w();await S('k2')},{p:{cond:{htn:true},meds:{},al:['밀'],etc:{},conf:{al:'set',meds:'none'}}}),
 run('big',async({p,ok,w,S})=>{await p.addStyleTag({content:'main,.tb,.ob{zoom:1.4}'});for(const [t,n] of [['food','b1'],['user','b2'],['fridge','b3']]){await p.click('#t-'+t);await w();await S(n);ok('big no overflow '+t,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))}},{},{width:360,height:740}),
 run('desk',async({p,ok,w,S})=>{await S('e1');await p.fill('#q','비빔밥');await p.press('#q','Enter');await w();await S('e2')},{},{width:1200,height:850}),
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});const er=[];p.on('pageerror',e=>er.push(e.message));
