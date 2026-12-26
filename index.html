@@ -223,6 +223,7 @@ summary{cursor:pointer;font-size:calc(14px*var(--fs));font-weight:700;color:var(
 .bub button:last-child{border-bottom:0}.bub button[aria-pressed=true]{background:var(--soft);font-weight:700}.bub em{font-style:normal;color:var(--pick)}.bub u{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:10px;vertical-align:-4px;text-decoration:none}
 .slr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.slr b{font-size:calc(15px*var(--fs))}
 .pkl .e{margin-right:8px}.sh .bsw{margin-left:auto}.sh .bsb{min-height:40px;font-size:calc(14px*var(--fs));padding:4px 12px}.mcond .pkf{margin-top:8px}.mcond .pks{margin-bottom:6px}
+.mpk{margin-bottom:12px}.mpk .pks{margin-top:8px}.mpk .pks p{margin-top:0}
 .pks{margin-top:12px}.pks .chip.x{background:var(--soft);border-color:transparent;font-weight:600;border-radius:22px;text-align:left}.pks .chip.x span{font-weight:400;color:var(--mu)}
 .panel .pks p,.pks p{margin:10px 0 0;color:var(--mu);font-size:calc(14px*var(--fs))}
 .go{border:1px solid var(--pick);color:var(--pick);background:none;border-radius:999px;min-height:44px;padding:6px 16px;font-weight:700;white-space:nowrap}
@@ -309,7 +310,7 @@ footer{font-size:calc(12.5px*var(--fs));color:var(--mu);line-height:1.6;margin-t
 </style>
 <div id="splash" aria-hidden="true">
 <div class="sp-stage"><img src="splash/bowl.webp" alt="" decoding="async" fetchpriority="high"><div class="st"><i></i><i></i></div></div>
-<div class="sp-quote"><div class="q1"><span class="w" style="--d:.2s">내 몸에</span> <span class="w" style="--d:.6s">맞는 한 끼</span></div><div class="q2"><span class="w" style="--d:1.1s">맛있게</span> <span class="w" style="--d:1.5s">드세요</span> <span class="bang" style="--d:1.95s">!!</span></div></div>
+<div class="sp-quote"><div class="q1"><span class="w" style="--d:.2s">내 몸에</span> <span class="w" style="--d:.6s">맞는 한 끼</span></div><div class="q2"><span class="w" style="--d:1.1s">밥</span> <span class="w" style="--d:1.35s">맛있게</span> <span class="w" style="--d:1.65s">드세요</span><span class="bang" style="--d:2.05s">!!</span></div></div>
 </div>
 <script>
 {const s=document.getElementById('splash');let seen=navigator.webdriver;try{seen=seen||sessionStorage.getItem('oneulsiktak.splashed');sessionStorage.setItem('oneulsiktak.splashed','1')}catch(e){}
@@ -477,6 +478,7 @@ function alHit(m,a){if(ALG.includes(a))return m.al.includes(a)?2:0;const x=ALLX[
 const xAl=()=>st.p.al.filter(a=>!ALG.includes(a)),xDrug=()=>st.p.drugs.filter(d=>d.unk);
 const CONDSYN={dm:'당뇨병,혈당',htn:'혈압',ldl:'콜레스테롤,이상지질혈증,고콜레스테롤',tg:'이상지질혈증,트리글리세라이드',gout:'요산',gerd:'역류성식도염,역류,속쓰림',ckd:'신부전,신장병,신장질환,콩팥',ckd_d:'신부전,신장병,신장질환,콩팥,혈액투석,복막투석',hf:'심장병,심장질환,심장',liver:'간경화,간염,간질환',immu:'항암,암,장기이식,면역억제',rai:'요오드,갑상선암'};
 const MEDSYN={stat_u:'성분 모름,콜레스테롤약',bp_u:'성분 모름',raas:'ACE,ARB',ksp:'이뇨제',warf:'항응고제',noac:'항응고제',imsup:'이식약',maoi:'항우울제 MAO',sglt2:'당뇨약',levo:'갑상선약,갑상샘호르몬',abx:'항생제'};
+const MODESYN={o:'식당,밖에서,외식',d:'포장,주문,배달앱',c:'집밥,요리,만들기,집'},MODESUB={o:'식당에서 먹을 메뉴',d:'배달·포장되는 메뉴',c:'집에서 만들 수 있는 메뉴'};
 const DAYSYN={hang:'술병,과음,해장,술',cold:'몸살,기침,열,목감기,오한',indig:'체함,체했어요,더부룩,속 불편',drain:'피로,피곤,기운 없음',sleep:'불면증,잠이 안 와요,수면 부족',gym:'헬스,근력운동,러닝',period:'생리통,월경',noap:'식욕부진,밥맛 없음',stress:'짜증,화남,답답',down:'슬픔,우울,무기력',joy:'기쁨,축하,행복',tired:'피곤,피로',comfort:'외로움,속상함'};
 /* 소리가 비슷한 글자를 같게 보고 자모로 풀어 비교한다: 신지로이드 = 씬지로이드 */
 const JV=['ㅏ','ㅐ','ㅑ','ㅐ','ㅓ','ㅐ','ㅕ','ㅐ','ㅗ','ㅘ','ㅙ','ㅙ','ㅛ','ㅜ','ㅝ','ㅙ','ㅟ','ㅠ','ㅡ','ㅣ','ㅣ'],JC={ㄲ:'ㄱ',ㄸ:'ㄷ',ㅃ:'ㅂ',ㅆ:'ㅅ',ㅉ:'ㅈ'},
@@ -493,6 +495,7 @@ const PKD={al:()=>[...ALG.map(a=>({g:'al',k:a,n:a,s:(ALSYN[a]||'').split(','),su
  meds:()=>[...MEDG.flatMap(([t,,arr])=>arr.map(([k,l])=>({g:'meds',k,n:l,s:[t,...l.split(/[·()\s]+/),...(MEDSYN[k]||'').split(',')],sub:t}))),
    ...DRUG.flatMap(d=>d.ns.map(n=>({d:n,n,s:[],sub:(d.ing===n?'':d.ing+' · ')+(d.keys.length?d.keys.map(medLabel).join(' · ')+' 기준 적용':'음식과 함께 조심할 점이 등록돼 있지 않아요')})))],
  today:()=>[{fine:1,n:'괜찮아요',e:'🙂',s:['좋아요','보통'],sub:'오늘은 특별한 일이 없어요'},...[['body',BODY,'몸 상태'],['mood',MOOD,'기분']].flatMap(([t,L,sub])=>L.map(([k,e,l])=>({t,k,e,n:l,s:(DAYSYN[k]||'').split(','),sub})))],
+ mode:()=>MODE.map(([k,l])=>({t:'mode',k,n:l,s:MODESYN[k].split(','),sub:MODESUB[k]})),
  cond:()=>COND.map(([k,l])=>({g:'cond',k,n:l,s:(CONDSYN[k]||'').split(','),sub:(CONDSYN[k]||'').split(',').slice(0,2).join('·')}))};
 function pkFind(kind,q){const all=PKD[kind]();if(!nrm(q))return {hit:all,sim:false};
   const r=all.map(x=>[Math.min(near(q,[x.n]),near(q,x.s)+.5),x]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]);
@@ -2049,10 +2052,10 @@ const untilRow=g=>Object.keys(UNTIL).filter(k=>UNTIL[k][0]===g&&st.p[g][k]).map(
 function renderProfile(){
   drawPks();drawBubs()}
 /* 검색해서 고르기 (오늘술상과 같은 방식): 입력창을 누르면 전체 목록이 열리고, 글자를 넣으면 좁혀진다. 고른 것만 아래에 남는다 */
-const PKH={al:'재료 검색 (예: 새우, 키위)',meds:'약 이름 검색 (예: 리피토)',cond:'질환 검색 (예: 당뇨)',today:'컨디션 검색 (예: 숙취)'},PKN={al:'알레르기',meds:'복용 중인 약',cond:'질환',today:'오늘 컨디션'};
+const PKH={al:'재료 검색 (예: 새우, 키위)',meds:'약 이름 검색 (예: 리피토)',cond:'질환 검색 (예: 당뇨)',today:'컨디션 검색 (예: 숙취)',mode:'먹는 방법 검색 (예: 배달)'},PKN={al:'알레르기',meds:'복용 중인 약',cond:'질환',today:'오늘 컨디션',mode:'먹는 방법'};
 let pkO='';
 const drugKeys=n=>(DRUG.find(y=>y.ns.includes(n))||{keys:[]}).keys;
-function pkRows(kind,q){const P=st.p,f=pkFind(kind,q),sim=f.sim,hit=f.hit.filter(x=>!(x.fine&&pkO==='ob-today')),t=q.trim(),on=x=>x.fine?!!st.fine:x.t?(x.t==='mood'?st.mood===x.k:st.body.includes(x.k)):x.d?P.drugs.some(y=>y.n===x.d):x.g==='al'?P.al.includes(x.k):!!P[x.g][x.k];
+function pkRows(kind,q){const P=st.p,f=pkFind(kind,q),sim=f.sim,hit=f.hit.filter(x=>!(x.fine&&pkO==='ob-today')),t=q.trim(),on=x=>x.fine?!!st.fine:x.t?(x.t==='mood'?st.mood===x.k:x.t==='mode'?st.mode.includes(x.k):st.body.includes(x.k)):x.d?P.drugs.some(y=>y.n===x.d):x.g==='al'?P.al.includes(x.k):!!P[x.g][x.k];
   const via=x=>{const v=nrm(q);return v&&x.g==='al'&&!nrm(x.n).includes(v)?x.s.find(y=>nrm(y).startsWith(v)):''};
   let h=sim?`<p>“${esc(t)}”은(는) 없지만 이름이 비슷해요. <b>성분이 맞는지 확인하고</b> 골라 주세요.</p>`.replace('<b>성분이 맞는지 확인하고</b>',kind==='meds'?'<b>약 봉투의 성분과 같은지 확인하고</b>':'<b>맞는지 확인하고</b>'):'';
   h+=hit.map(x=>{const o=on(x),y=via(x);return `<button type="button" ${x.fine?'data-fine="1"':x.t?`data-s="${x.t}" data-k="${x.k}"`:x.d?(o?`data-drm="${esc(x.d)}"`:`data-dadd="${esc(x.d)}"`):`data-g="${x.g}" data-k="${esc(x.k)}"`} aria-pressed="${o}"><span>${x.e?`<span class="e" aria-hidden="true">${x.e}</span>`:''}${y?`${esc(y)} → `:''}${esc(x.n)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span>${o?'<em>✓ 넣음</em>':''}</button>`}).join('');
@@ -2062,7 +2065,9 @@ function pkRows(kind,q){const P=st.p,f=pkFind(kind,q),sim=f.sim,hit=f.hit.filter
   if(!hit.length&&kind==='today')h+=`<p>“${esc(t)}”은(는) 아직 점수에 반영하지 못해요. 목록에서 가까운 것을 골라 주세요.</p>`;
   if(!hit.length&&kind==='cond')h+=`<p>“${esc(t)}”은(는) 아직 점수에 반영하지 못해요. 식단은 의사·영양사와 상담해 주세요.</p>`;
   return h}
-function pkSel(kind){if(kind==='today'){const L=[...st.body.map(k=>['body',BODY.find(x=>x[0]===k)]),...(st.mood?[['mood',MOOD.find(x=>x[0]===st.mood)]]:[])].filter(x=>x[1]);
+function pkSel(kind){if(kind==='mode'){const L=MODE.filter(([k])=>st.mode.includes(k));
+    return L.length?`<div class="chips">${L.map(([k,l])=>`<button class="chip x" data-s="mode" data-k="${k}" aria-label="${l} 빼기">${l}<b aria-hidden="true">×</b></button>`).join('')}</div>`:'<p>고르지 않으면 외식·배달·직접 요리 메뉴를 모두 추천해요.</p>'}
+  if(kind==='today'){const L=[...st.body.map(k=>['body',BODY.find(x=>x[0]===k)]),...(st.mood?[['mood',MOOD.find(x=>x[0]===st.mood)]]:[])].filter(x=>x[1]);
     return `<div class="chips">${L.map(([t,x])=>`<button class="chip x" data-s="${t}" data-k="${x[0]}" aria-label="${x[2]} 빼기">${x[1]} ${x[2]}<b aria-hidden="true">×</b></button>`).join('')||fineChip()}</div>`}
   const P=st.p,chip=(at,n,sub)=>`<button class="chip x" ${at} aria-label="${esc(n)} 빼기">${esc(n)}${sub?`<span>${esc(sub)}</span>`:''}<b aria-hidden="true">×</b></button>`;let c='',note='';
   if(kind==='al'){c=P.al.map(a=>chip(`data-g="al" data-k="${esc(a)}"`,a)).join('');
@@ -2075,11 +2080,10 @@ function pkSel(kind){if(kind==='today'){const L=[...st.body.map(k=>['body',BODY.
 function drawPks(){document.querySelectorAll('.pkr').forEach(h=>{const k=h.dataset.pk,ob=!!h.closest('.ob'),id=h.dataset.pid||(ob?'ob-':'')+k,o=pkO===id;
   if(!h.firstChild)h.innerHTML=`<form class="pkf" data-pf="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="pq-${id}" placeholder="${PKH[k]}" aria-label="${PKN[k]} 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" data-pkt="${id}"></button></form><div class="pkl" id="pl-${id}" hidden></div><div class="pks"></div>`;
   const L=h.querySelector('.pkl'),q=h.querySelector('input').value,y=L.scrollTop;L.hidden=!o;L.innerHTML=o?pkRows(k,q):'';L.scrollTop=y;
-  const b=h.querySelector('[data-pkt]');b.textContent=o?(k==='today'?'컨디션 넣기':'닫기'):'목록';b.setAttribute('aria-expanded',o);b.setAttribute('aria-controls','pl-'+id);
+  const b=h.querySelector('[data-pkt]');b.textContent=o?(k==='today'?'컨디션 넣기':k==='mode'?'선택 완료':'닫기'):'목록';b.setAttribute('aria-expanded',o);b.setAttribute('aria-controls','pl-'+id);
   const S=h.querySelector('.pks');S.innerHTML=pkSel(k);if(ob){const n=S.querySelector(h.closest('#ob')?'[data-none],[data-fine]':'[data-none]');if(n)n.remove()}})}
 /* 눌러서 여는 말풍선 목록: 끼니·먹는 방법·화면 설정처럼 몇 개 중에 고를 때 쓴다 */
 const BUB={time:{t:'끼니',L:()=>TIME.map(([k,l])=>[`data-s="time" data-k="${k}"`,l,st.time===k])},
- mode:{t:'먹는 방법',m:1,none:'먹는 방법',L:()=>MODE.map(([k,l])=>[`data-s="mode" data-k="${k}"`,l,st.mode.includes(k)])},
  etc:{t:'임신·채식',m:1,none:'해당 없음',L:()=>ETC.map(([k,l])=>[`data-g="etc" data-k="${k}"`,l,!!st.p.etc[k]])},
  ...Object.fromEntries([['style','색 테마'],['bright','밝기'],['fs','글자 크기']].map(([k,t])=>[k,{t,L:()=>UIS[k].map(([v,l,g])=>[`data-ui="${k}" data-k="${v}"`,l,st.ui[k]===v,g])}]))};
 let bubO='';
@@ -2088,10 +2092,10 @@ function drawBubs(){document.querySelectorAll('.bsw').forEach(h=>{const B=BUB[h.
   h.innerHTML=`<button type="button" class="bsb" data-bubt="${id}" aria-expanded="${o}" aria-label="${B.t}: ${sel}. 바꾸기">${sel}<i aria-hidden="true"></i></button>${o?`<div class="bub" role="group" aria-label="${B.t}"><div>${L.map(([a,l,on,g])=>`<button type="button" ${a} aria-pressed="${on}"><span>${g?`<u style="background:${g}"></u>`:''}${l}</span>${on?'<em aria-hidden="true">✓</em>':''}</button>`).join('')}</div></div>`:''}`;
   if(o)h.querySelector('.bub>div').scrollTop=y})}
 function bubToggle(id){bubO=bubO===id?'':id;drawBubs();const b=document.querySelector(`[data-bid="${id}"] .bub`);if(b)b.scrollIntoView({block:'nearest'});document.querySelector(`[data-bubt="${id}"]`).focus({preventScroll:true})}
-function pkOpen(id){if(pkO===id)return;pkO=id;drawPks();const f=document.querySelector(`[data-pf="${id}"]`);if(f)f.scrollIntoView({block:/-/.test(id)?'nearest':'start',behavior:'auto'})}
+function pkOpen(id){if(pkO===id)return;pkO=id;drawPks();setTimeout(()=>{const f=document.querySelector(`[data-pf="${id}"]`),l=$('#pl-'+id);if(!f||!l||l.hidden)return;const r=l.getBoundingClientRect(),vh=(visualViewport||{}).height||innerHeight,top=f.getBoundingClientRect().top;if(r.bottom>vh-84)scrollBy({top:Math.min(r.bottom-vh+84,top-72)})},320)}
 function pkClear(kind){document.querySelectorAll(`.pkr[data-pk="${kind}"] input[id^=pq]`).forEach(i=>i.value='')}
 function pkSubmit(id){const kind=id.split('-').pop(),q=$('#pq-'+id).value,t=q.trim();if(!nrm(t))return;const {hit,top}=pkFind(kind,q);
-  const ex=hit.filter(x=>nrm(x.n)===norm(nrm(t))||(x.g==='al'&&x.s.some(y=>nrm(y)===nrm(t))));
+  const ex=hit.filter(x=>nrm(x.n)===norm(nrm(t))||((x.g==='al'||x.t)&&x.s.some(y=>nrm(y)===nrm(t))));
   if(ex.length===1){const x=ex[0];if(x.d)return addDrug(x.d);if(x.t||x.fine){const b=document.querySelector(x.fine?`#pl-${id} [data-fine]`:`#pl-${id} [data-k="${x.k}"]`);if(b&&b.getAttribute('aria-pressed')==='false')b.click();return}if(x.g==='al'){if(!st.p.al.includes(x.k))st.p.al.push(x.k);return pkDone('al')}if(!st.p[x.g][x.k])return document.querySelector(`#pl-${id} [data-k="${x.k}"]`).click();return}
   if(!hit.length&&kind==='al')return addCustom('al',t);pkO=id;drawPks()}
 function pkDone(kind){pkClear(kind);syncConf();save();renderProfile();renderOb()}
@@ -2229,7 +2233,7 @@ const hero=(food,{back,cat}={})=>`${top_('음식 먼저',{back:!!food||back||cat
 function renderFoodHome(all){const recs=recList(all),e=recs[0],R=st.rec;
   return hero()+mineCard()+(R.length?`<section class="sec"><details class="rc"><summary><span class="ic">${I.clock}</span><span class="rt"><b>최근 검색한 음식</b><small>${esc(R.slice(0,3).join(' · '))}</small></span><span class="sub">${R.length} ›</span></summary><div class="chips">${R.map(n=>`<button class="chip" data-open="${esc(n)}">${esc(n)}</button>`).join('')}</div></details></section>`
    :`<section class="sec"><div class="sh"><h2>이런 음식은 어때요?</h2></div><div class="chips">${SUGG.map(n=>`<button class="chip" data-open="${esc(n)}">${esc(n)}</button>`).join('')}</div></section>`)
-   +`<section class="sec"><div class="sh"><h2>오늘의 추천</h2>${bsel('mode')}</div><p class="sub" style="margin:-4px 0 10px">${stateTxt()} 기준</p>${e?`<button class="rec" data-open="${esc(e.m.n)}"><span class="bdg">🍽 오늘의 밥상 추천</span><span class="bd"><span aria-hidden="true">${emo(e.m)}</span><span><small>${esc(catl(e.m))}</small><b>${esc(e.m.n)}</b><small>궁합 ${e.sc}점 · ${band(e.sc)[1]}</small></span></span>${okList(e,1)}<span class="more">자세히 보기 ›</span></button>`:'<div class="calm">조건에 맞는 메뉴가 없어요.</div>'}</section>`}
+   +`<section class="sec"><div class="sh"><h2>오늘의 추천</h2><small>${stateTxt()} 기준</small></div><div class="pkr mpk" data-pk="mode"></div>${e?`<button class="rec" data-open="${esc(e.m.n)}"><span class="bdg">🍽 오늘의 밥상 추천</span><span class="bd"><span aria-hidden="true">${emo(e.m)}</span><span><small>${esc(catl(e.m))}</small><b>${esc(e.m.n)}</b><small>궁합 ${e.sc}점 · ${band(e.sc)[1]}</small></span></span>${okList(e,1)}<span class="more">자세히 보기 ›</span></button>`:'<div class="calm">조건에 맞는 메뉴가 없어요.</div>'}</section>`}
 function betterRows(e,recs){const m=e.m;if(m.drink)return `<section class="sec"><div class="calm">대신 <b>${esc(drinkLine())}</b> 어떠세요?</div></section>`;
   const used=new Set([m.n]),out=[],add=(eb,x)=>{if(x&&!used.has(x.m.n)){used.add(x.m.n);out.push(row(x,eb))}},ok=x=>!used.has(x.m.n)&&(e.hard.length||x.sc>e.sc);
   const best=f=>recs.filter(x=>ok(x)&&f(x.m)).sort((a,b)=>b.r-a.r)[0];
@@ -2280,7 +2284,7 @@ function renderUser(all){const recs=recList(all),n=recs.length,e=n?recs[st.off%M
    <section class="mine" aria-label="오늘 컨디션">${condPick()}</section>
    ${banners()}
    ${ws.length?rail('warns','오늘 피할 음식',`${ws.length}개 · 옆으로 넘겨 보세요`,ws.map(x=>mini(x,{alt:alt(x),neg:1})).join('')):any?'<div class="calm" style="margin-top:14px">오늘은 특별히 피할 음식이 없어요.</div>':''}
-   <div class="sh" style="margin-top:20px"><h2>지금 잘 맞는 한 끼</h2>${bsel('mode')}</div>
+   <div class="sh" style="margin-top:20px"><h2>지금 잘 맞는 한 끼</h2></div><div class="pkr mpk" data-pk="mode" data-pid="u-mode"></div>
    ${e?mainCard(e,{eb:`오늘은 이 한 끼${st.off%Math.min(n,15)?` · ${st.off%Math.min(n,15)+1}위`:''}`,open:1}):'<div class="calm" style="margin-top:14px">조건에 맞는 메뉴가 없어요. 먹는 방법 선택을 풀어 보세요.</div>'}
    ${n>1?rail('recs','오늘의 추천','점수 높은 순 15개',recs.slice(0,15).map((x,i)=>mini(x,{eb:`${i+1}위`})).join('')):''}
    <p class="sub" style="margin-top:16px">곁들일 음료: <b style="color:var(--ink)">${esc(drinkLine())}</b></p>`}
@@ -2309,7 +2313,7 @@ function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v8';
+const APP_VERSION='2026.12-v9';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2477,6 +2481,7 @@ document.addEventListener('click',ev=>{
   if(D.why){why=!why;render();const q=$('.whyb');if(q)q.focus({preventScroll:true});return}
   if(D.still){st.mt=autoTime();save();return render()}
   if(D.better){st.fine=true;st.mood='';st.body=[];st.mt=autoTime();st.off=0;save();return render()}
+  if(b.closest('.pkr[data-pk=mode]'))pkClear('mode');
   if(b.closest('.pkr[data-pk=today]')){pkClear('today');if(cur().f&&!anySheet())pkO=''}
   if(D.fine){st.fine=!st.fine;if(st.fine){st.mood='';st.body=[]}st.off=0;save();render();const q=document.querySelector(`${anySheet()?'#sh-state':'#view'} [data-fine]`);if(q)q.focus({preventScroll:true});return}
   if(D.clear){st.fine=false;st.mood='';st.body=[];st.off=0;save();return render()}
