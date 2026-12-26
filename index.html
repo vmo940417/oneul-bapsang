@@ -1630,6 +1630,10 @@ function dbTokens(m,N){
   return m}
 /* 식약처 수치가 있으면 수치를 기준으로 특성을 올린다(대표 메뉴 포함). 손으로 적은 등급보다 수치가 나쁘면 나쁜 쪽을 따른다 */
 /* 반찬 없이 밥만인 메뉴 */
+const ONEBOWL=/주먹밥|김밥|유부 ?초밥|샌드위치|토스트|덮밥|볶음밥|비빔밥|국밥|^우동$|어묵 우동|국수$|메밀소바|카레라이스|하이라이스|오므라이스|떡국|만두국|물만두|포케|(?:두부|닭가슴살|참치|달걀) ?샐러드|쌀국수|칼국수|수제비|누룽지|콩나물밥|야채죽|전복죽|닭죽/,
+ FRESH=/비빔국수|비빔막국수|막국수|메밀|냉면|쟁반국수|월남쌈|물회|회덮밥|초밥|열무|냉채|묵밥|(?<!어)묵국|비빔밥|포케|쌀국수|콩국수/,
+ CLEAR=/콩나물|북엇|북어국|황태국|무국|맑은|된장국|된장찌개|재첩|조개|바지락|홍합탕|대구지리|복지리|굴국/,
+ MILD=/무국|북어국|황태국|콩나물국|콩나물 황태국|미역국|감자국|된장국|두부(?:찌개|전골)|달걀탕|닭곰탕|닭백숙|대구지리|복지리|무밥|(?:가자미|도미|조기|달걀)찜|두부 달걀찜|버섯전골|맑은/;
 const RICE=/^(쌀|현미|흑미|보리|잡곡|비빔 잡곡|혼합잡곡|오곡|콩|검정콩|강낭콩|완두콩|팥|기장|수수|차조|찰|귀리|율무|옥수수)밥$|^누룽지$/;
 const SIDE=/햄구이|햄볶음|햄부침|햄채소|소시지(?!빵)|런천|베이컨|완자조림|미트볼조림|피망볶음|맛살전|깻잎찜|연근조림|김구이|조미 김|부각|튀각|콩조림|땅콩조림|장조림|달걀부침|달걀조림|달걀튀김|메추리알|수란|스크램블|어묵볶음|어묵조림|멸치|건새우|쥐포|뱅어포|오징어채|꼴뚜기|콩자반|번데기|어묵국물|미음|김말이|양파링|치즈볼|치즈스틱|명란찜|꽈리고추|마늘쫑|풋고추|도라지생채|산적$|게맛살|튀김$/;
 const FIBN=/나물|비빔밥|샐러드|버섯|콩|두부|비지|청국장|된장|팥|녹두|잡곡|오곡|보리|현미|귀리|오트밀|메밀|수수|옥수수|고구마|감자|호박|가지|죽순|배추|시금치|케일|우거지|시래기|냉이|아욱|쑥|매생이|미역|묵|쌈|채소|야채|곤드레|연잎|영양돌솥|깨죽|과일|견과|통밀|김치 볶음밥|월남쌈|무국/;
@@ -1845,6 +1849,7 @@ function pair(m0,mods){
   if(B.has('sleep')&&m.big)A('b',-8,'양과 열량이 많아 자기 전에는 부담이 돼요.','grey');
   const fry=m.oil>=2||m.fat>=3||(DEEP.test(m.n)&&!(mods&&mods.oil<2)),fatty=m.rich||(m.nu&&m.nu.fat>=15)||PANFRY.test(m.n),slow=B.has('indig')&&(fry||fatty||m.big);
   if(B.has('indig')){if(fatty&&!fry)A('b',-10,'지방이 많아 소화가 느린 편이에요.','grey');A('b',m.soft?15:0,'부드러워서 약해진 속에 부담이 적어요');
+    if(!m.soft&&!fry&&!fatty&&!(m.sp>=1)&&!m.gas&&!m.big&&!m.raw&&!m.cold&&MILD.test(m.n))A('b',9,'맵거나 기름지지 않아 속에 부담이 적어요');
     if(fry)A('b',-15,'기름지고 소화가 느린 음식이에요.','orange');
     if(m.sp>=2)A('b',-15,'맵고 자극적이라 위에 부담이 돼요.','orange');
     if(m.gas)A('b',-12,'가스가 차기 쉬운 재료라 속이 더부룩할 수 있어요.','grey');if(m.big&&m.cat!=='죽')A('b',-6,'양과 열량이 많아 소화에 부담이 될 수 있어요.','grey');
@@ -1856,21 +1861,22 @@ function pair(m0,mods){
     if(m.caf)A('b',-10,'카페인은 생리통이나 붓기에 부담이 될 수 있어요.','grey')}
   if(B.has('sleep')){if(m.caf)A('b',-20,'카페인은 잠드는 것을 방해해요.','orange');
     if(m.fat>=3||m.oil>=2)A('b',-10,'무거운 음식은 잠자리를 불편하게 할 수 있어요.','grey');A('b',m.light&&!(m.sp>=2)?8:0,'가벼워서 속이 편한 채로 잠들기 좋아요');if(m.sp>=2)A('b',-8,'매운 음식은 속을 자극해 잠을 방해할 수 있어요.','grey')}
-  if(B.has('noap')){A('b',m.refresh?12:0,'산뜻한 맛이 입맛을 돋워 줘요');A('b',m.soft?5:0,'부드러워서 입맛이 없어도 넘기기 편해요')}
+  if(B.has('noap')){A('b',m.refresh?12:0,'산뜻한 맛이 입맛을 돋워 줘요');A('b',m.soft?5:0,'부드러워서 입맛이 없어도 넘기기 편해요');
+    if(!m.refresh&&!m.soft&&!(m.oil>=2)){if(FRESH.test(m.n)||(m.cat==='샐러드'&&!/튀김|감자|마카로니/.test(m.n)))A('b',9,'산뜻한 맛이 입맛을 돋워 줘요');else if(['국물','면'].includes(m.cat)&&CLEAR.test(m.n)&&!(m.sp>=2))A('b',7,'개운한 국물이 입맛을 돋워 줘요')}}
 
   // ③ 기분
   const spicyOk=!c.gerd&&!B.has('indig');
-  if(mood==='stress'){A('m',m.fun?6:0,'먹는 재미가 있어 기분 전환에 좋아요');A('m',m.sp>=1&&spicyOk?3:0,'매콤한 맛이 답답한 기분을 풀어 줘요')}
-  // 아침에는 맵거나 거한 음식을 빼므로, 아침에 어울리는 기준을 따로 둔다
-  if(st.time==='am'&&!m.drink){
-    if(mood==='stress'&&!m.fun){if(m.cat==='국물'&&/콩나물|북엇|북어|황태|무국|맑은|된장국|조개|재첩|바지락/.test(m.n)&&!(m.sp>=2))A('m',6,'개운한 국물이 답답한 기분을 풀어 줘요');
+  if(mood==='stress'){A('m',m.fun?6:0,'먹는 재미가 있어 기분 전환에 좋아요');A('m',m.sp>=1&&spicyOk?(m.sp>=2&&!m.fun?6:3):0,'매콤한 맛이 답답한 기분을 풀어 줘요')}
+  // 맵거나 거한 음식이 맞지 않는 끼니·질환에도 고를 것이 있도록 다른 기준을 함께 둔다
+  if(!m.drink){
+    if(mood==='stress'&&!m.fun&&!(m.sp>=2)){if(m.cat==='국물'&&/콩나물|북엇|북어|황태|무국|맑은|된장국|조개|재첩|바지락/.test(m.n)&&!(m.sp>=2))A('m',6,'개운한 국물이 답답한 기분을 풀어 줘요');
       else if(/비빔밥|김밥|주먹밥|유부 초밥|샌드위치|돌솥밥/.test(m.n))A('m',6,'여러 재료를 씹는 재미가 있어 기분 전환에 좋아요');
       else if(m.refresh||m.cat==='샐러드'||/요거트/.test(m.n))A('m',6,'산뜻한 맛이 답답한 기분을 바꿔 줘요')}
-    if(mood==='joy'&&!m.celebrate){if(/잔치국수|장국국수|떡국|떡만두국|갈비탕|소고기 ?미역국|^미역국|잡채밥|굴비구이|옥돔구이|도미|동태전|녹두전|빈대떡|완자전|새우전|생선전/.test(m.n))A('m',7,'잔칫날 상에 오르던 음식이라 기분 좋은 아침에 어울려요');
-      else if(/전복죽|삼계탕|영양돌솥밥|연어구이|오므라이스|오믈렛|육회비빔밥|샌드위치|그릭요거트|게살죽|잣죽|해물 덮밥|버섯전골/.test(m.n))A('m',7,'평소보다 조금 특별한 메뉴라 기분 좋은 아침에 어울려요')}}
+    if(mood==='joy'&&!m.celebrate){if(/잔치국수|장국국수|떡국|떡만두국|갈비탕|소고기 ?미역국|^미역국|잡채밥|굴비구이|옥돔구이|도미|동태전|녹두전|빈대떡|완자전|새우전|생선전|갈비찜|갈비구이|불고기(?!덮밥)|잡채$|떡갈비/.test(m.n))A('m',7,'잔칫날 상에 오르던 음식이라 기분 좋은 날에 어울려요');
+      else if(/전복죽|삼계탕|영양돌솥밥|연어구이|오므라이스|오믈렛|육회비빔밥|게살죽|잣죽|해물 덮밥|버섯전골|장어|샤브샤브|나베|훠궈|스파게티|리소토|월남쌈|깐쇼새우|탕수육|유산슬|팔보채|양장피|감바스|해물찜|대구찜|새우구이|꽃게찜|낙지전골|오리(?!.*죽)|모듬 ?초밥|피자|닭갈비/.test(m.n)||(st.time==='am'&&/샌드위치|그릭요거트/.test(m.n)))A('m',7,'평소보다 조금 특별한 메뉴라 기분 좋은 날에 어울려요')}}
   if(mood==='down'){A('m',m.comfort?6:0,'익숙하고 포근한 맛이 처진 마음을 달래 줘요');A('m',m.warm?3:0,'따뜻한 온기가 마음을 풀어 줘요')}
   if(mood==='joy')A('m',m.celebrate?8:0,'기분 좋은 날을 더 특별하게 해 줘요');
-  if(mood==='tired'){A('m',m.quick?6:0,'금방 먹을 수 있어 지친 날에 편해요');A('m',m.energy?3:0,'든든해서 처진 기운을 올려 줘요')}
+  if(mood==='tired'){A('m',m.quick?6:0,'금방 먹을 수 있어 지친 날에 편해요');A('m',!m.quick&&ONEBOWL.test(m.n)?6:0,'한 그릇으로 간단히 먹을 수 있어 지친 날에 편해요');A('m',m.energy?(m.quick||ONEBOWL.test(m.n)?3:6):0,'든든해서 처진 기운을 올려 줘요')}
   if(mood==='comfort'){A('m',m.comfort?8:0,'포근한 맛이 마음을 달래 줘요');A('m',m.warm?3:0,'따뜻한 온기가 마음을 풀어 줘요')}
 
   // ④ 상황
@@ -2317,10 +2323,13 @@ const condL=()=>[...BODY.filter(x=>st.body.includes(x[0])),...MOOD.filter(x=>x[0
 function helps(m,ks){const b=st.body,d=st.mood,out=[];
   try{for(const k of ks){const bd=BODY.some(x=>x[0]===k);st.body=bd?[k]:[];st.mood=bd?'':k;const L=pair(m).L[bd?'b':'m'],v=L.reduce((a,x)=>a+x[0],0),w=L.filter(x=>x[0]>=3).sort((x,y)=>y[0]-x[0])[0];if(v>=5&&w)out.push([k,v,w[1]])}}
   finally{st.body=b;st.mood=d}return out}
+/* 비슷한 메뉴(매운탕 열 가지 등)가 줄지어 나오지 않게, 같은 종류는 세 가지까지만 앞에 둔다 */
+const KIND=/매운탕|회덮밥|스테이크|죽$|전골|샌드위치|샐러드|김밥|된장국|덮밥|비빔밥|북어국|전$/;
+function vary(L){const c={},a=[],b=[];for(const e of L){const k=(e.m.n.match(KIND)||[])[0];if(k&&(c[k]=(c[k]||0)+1)>3)b.push(e);else a.push(e)}return a.concat(b)}
 const NORAW=['hang','cold','indig','drain','sleep','period'];   // 몸이 약해진 날에는 날음식을 권하지 않는다
 function condRecs(recs,ks){if(!ks.length)return [];const raw=st.body.some(k=>NORAW.includes(k));
-  return spread(recs.filter(e=>e.sc>=70&&!(raw&&e.m.raw>=2)).map(e=>{const h=helps(e.m,ks);if(!h.length)return null;const w=h.map(x=>x[2]).filter(t=>e.pos.includes(t));
-    return {...e,help:h.map(x=>x[0]),cr:e.r+(ks.length>1?h.length*8:h[0][1]),pos:[...new Set([...w,...e.pos])]}}).filter(Boolean).sort((a,b)=>b.cr-a.cr))}
+  return spread(vary(recs.filter(e=>e.sc>=70&&!(raw&&e.m.raw>=2)).map(e=>{const h=helps(e.m,ks);if(!h.length)return null;const w=h.map(x=>x[2]).filter(t=>e.pos.includes(t));
+    return {...e,help:h.map(x=>x[0]),cr:e.r+(ks.length>1?h.length*8:h[0][1]),pos:[...new Set([...w,...e.pos])]}}).filter(Boolean).sort((a,b)=>b.cr-a.cr)))}
 function renderUser(all){const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK){focK=ck;foc=''}
   const base=recBy(all,[]),ks=foc?[foc]:cl.map(x=>x[0]),fit=condRecs(base,ks),recs=fit.length?fit:base,n=recs.length,nm=k=>cl.find(x=>x[0]===k)[2],what=foc?nm(foc):cl.map(x=>x[2]).join('·');
   const key=JSON.stringify([ck,foc,st.time,st.p]);if(key!==uoK){uoK=key;uo=0}
@@ -2362,7 +2371,7 @@ function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v16';
+const APP_VERSION='2026.12-v17';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
