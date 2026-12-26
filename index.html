@@ -177,6 +177,7 @@ summary{cursor:pointer;font-size:calc(14px*var(--fs));font-weight:700;color:var(
 .sg{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);z-index:30;background:var(--sf);border:1px solid var(--ln);border-radius:14px;box-shadow:0 22px 44px -10px rgba(10,30,20,.5);max-height:330px;overflow-y:auto}
 .sg button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:11px 14px;min-height:48px;font-size:calc(16px*var(--fs));color:var(--ink)}
 .sg button:last-child{border-bottom:0}.sg button:hover,.sg button:focus{background:var(--soft)}
+.sg p{margin:0;padding:11px 14px;font-size:calc(14px*var(--fs));line-height:1.5;color:var(--mu);border-bottom:1px solid var(--ln)}.sg p.sos{color:var(--bad)}.sg p a{color:var(--bad);font-weight:800;text-decoration:underline;white-space:nowrap}
 .sg small{color:var(--mu);font-size:calc(13px*var(--fs));white-space:nowrap}
 .tb{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,minmax(0,160px));justify-content:center;gap:2px;background:var(--sf);border-top:1px solid var(--ln);border-radius:20px 20px 0 0;padding:5px max(6px,env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px rgba(10,30,20,.45)}
 .tb button{border:0;background:none;border-radius:17px;min-height:56px;padding:6px 2px;color:var(--mu);font-size:clamp(13px,calc(13px*var(--fs)),4.3vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.2}
@@ -236,12 +237,16 @@ input[type=date]{font:inherit;font-size:calc(16px*var(--fs));border:1px solid va
 .panel h2{margin-bottom:6px;font-size:calc(18px*var(--fs))}.panel p{color:var(--mu);font-size:calc(14px*var(--fs));margin-bottom:12px}.panel p:last-child{margin-bottom:0}
 .legend{display:flex;flex-direction:column;gap:6px;font-size:calc(15px*var(--fs));margin-bottom:12px}
 .legend span{display:flex;gap:8px;align-items:center}.legend i{width:12px;height:12px;border-radius:4px}
+.fits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 4px}.fits>div{background:var(--chip);border-radius:12px;padding:8px 4px;text-align:center}.fits span,.fits small{display:block;font-size:calc(12px*var(--fs));color:var(--mu);line-height:1.35}.fits b{display:block;font-size:calc(20px*var(--fs));line-height:1.35}.fits .great{color:var(--great)}.fits .good{color:var(--good)}.fits .cond{color:var(--cond)}.fits .bad{color:var(--bad)}
 .fzs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .fz{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;border:2px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--ink);font-size:calc(16px*var(--fs))}.fz b,.fz span,.fz em{white-space:nowrap}.fz{padding:4px}.fz em{font-style:normal;font-weight:800;color:var(--pick)}.fz i{font-style:normal;font-size:10px;color:var(--mu)}.fz[aria-expanded=true]{border-color:var(--pick);background:var(--soft)}
 .fadds{margin-top:8px}@media (max-width:360px){.fz span{display:none}}
 .fover{display:block;width:100%;margin-top:8px;min-height:44px;text-align:left;border:1px solid var(--bad);border-radius:12px;background:var(--sf);color:var(--bad);font-weight:700;padding:8px 12px;font-size:calc(14px*var(--fs))}.fbox{margin-top:8px;background:var(--sf);border:2px solid var(--pick);border-radius:14px;padding:2px 14px}
 .expl{list-style:none;margin:6px 0;padding:0}.expl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}.expl small{display:block;color:var(--mu);font-size:calc(12.5px*var(--fs))}
 .tb button{position:relative}.bdg{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:999px;background:var(--bad);color:light-dark(#fff,#111);font:800 11px/18px var(--sans);text-align:center;padding:0 4px;font-style:normal}
+.near li{flex-wrap:wrap}.near li p{margin:2px 0 0;font-size:calc(13.5px*var(--fs));color:var(--mu)}.near li p b{color:var(--ink)}
+.act{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin-top:8px;padding:0 14px}.act summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}.act summary::-webkit-details-marker{display:none}.act summary:after{content:'▾';margin-left:auto;color:var(--mu);padding-left:8px}.act[open] summary:after{content:'▴'}.act ul,.act ol{margin:0 0 10px;padding-left:20px}.act li{margin:5px 0;line-height:1.5}.act p{margin:0 0 12px;color:var(--mu);font-size:calc(13.5px*var(--fs))}.act em{font-style:normal;color:var(--bad);font-weight:700;font-size:calc(12.5px*var(--fs))}.act small{color:var(--mu)}.act .btn{margin:0 0 12px}
+.shop ul{list-style:none;margin:0;padding:2px 14px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}.shop li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln)}.shop li:first-child{border-top:0}.shop li b{flex:1}.shop .btn{min-height:40px;padding:4px 14px;width:auto;flex:none;margin:0}.shop .al{color:var(--bad);font-weight:700;font-size:calc(12.5px*var(--fs))}.shop .rm{width:40px;height:40px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--mu);font-size:20px;line-height:1}
 .items{list-style:none;margin:4px 0 0;padding:0}
 .items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
 .items .in{font-weight:700}.items .ty{font-size:calc(12.5px*var(--fs));color:var(--mu);margin-left:6px}.items .al{font-size:calc(12.5px*var(--fs));color:var(--bad);margin-left:6px;font-weight:700}
@@ -250,7 +255,7 @@ input[type=date]{font:inherit;font-size:calc(16px*var(--fs));border:1px solid va
 .dday{font-size:calc(13px*var(--fs));font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;color:var(--mu);background:var(--gybg)}
 .dday.soon{color:light-dark(#fff,#111);background:var(--cond)}.dday.over{color:light-dark(#fff,#111);background:var(--bad)}
 .near{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
-.near button{width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;min-height:48px;font-size:calc(15px*var(--fs));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.near li>button:first-child{width:100%;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;min-height:48px;font-size:calc(15px*var(--fs));display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .near span{color:var(--mu);font-size:calc(14px*var(--fs))}
 details.rc{border:1px solid var(--ln);background:var(--sf);border-radius:16px}
 details.rc>summary{list-style:none;padding:12px 14px;color:var(--ink);gap:12px;min-height:64px}details.rc>summary::-webkit-details-marker{display:none}
@@ -384,8 +389,10 @@ const MEDG=[
  ['고지혈증약',1,[['stat_sl','심바스타틴·로바스타틴 (조코 등)'],['stat_a','아토르바스타틴 (리피토 등)'],['stat_r','로수바·프라바·피타바스타틴 (크레스토·리바로 등)'],['stat_u','고지혈증약 (성분 모름)']]],
  ['혈압약',0,[['ccb_fn','펠로디핀·니페디핀 (아달라트 등)'],['ccb_am','암로디핀 (노바스크 등)'],['raas','ACE 억제제·ARB'],['ksp','칼륨보존 이뇨제'],['bp_u','혈압약 (성분 모름)']]],
  ['항응고제',1,[['warf','와파린 (쿠마딘)'],['noac','NOAC (엘리퀴스·자렐토·릭시아나·프라닥사)']]],
+ ['자몽 주의 약',0,[['gfa','자몽을 피해야 하는 약 (콜키신·아미오다론·쿠에티아핀·카르바마제핀 등)'],['gfc','자몽을 조심할 약 (클로피도그렐·실데나필·딜티아젬 등)']]],
  ['그 밖의 약',0,[['imsup','면역억제제 (타크로리무스·사이클로스포린)'],['maoi','MAO 억제제·리네졸리드'],['lith','리튬'],['sglt2','SGLT2 억제제 당뇨약 (포시가·자디앙 등)'],
-   ['levo','갑상선호르몬제 (씬지로이드 등)'],['abx','퀴놀론·테트라사이클린 항생제']]]];
+   ['levo','갑상선호르몬제 (씬지로이드 등)'],['abx','퀴놀론·테트라사이클린 항생제'],
+   ['theo','테오필린 (천식·기관지약)'],['ldopa','레보도파 (파킨슨병 약)'],['inh','이소니아지드 (결핵약)'],['dig','디곡신 (심장약)'],['bis','먹는 골다공증약 (포사맥스 등)'],['iron','철분제'],['fexo','펙소페나딘 (알레그라 등)'],['hypo','인슐린·설폰요소제 당뇨약 (아마릴 등)']]]];
 const MEDS=MEDG.flatMap(g=>g[2]);
 // 약 이름 사전(예시): 이름들|성분|켜지는 항목(없으면 음식 주의 없음)
 const DRUG=`조코,심바스트,심바스타틴|심바스타틴|stat_sl
@@ -426,7 +433,7 @@ const DRUG=`조코,심바스트,심바스타틴|심바스타틴|stat_sl
 릭시아나,에독사반|에독사반|noac
 프라닥사,다비가트란|다비가트란|noac
 아스피린|아스피린|
-플라빅스,클로피도그렐|클로피도그렐|
+플라빅스,클로피도그렐|클로피도그렐|gfc
 프로그랍,어드바그라프,타크로리무스|타크로리무스|imsup
 산디문,네오랄,사이클로스포린|사이클로스포린|imsup
 자이복스,리네졸리드|리네졸리드|maoi
@@ -447,7 +454,38 @@ const DRUG=`조코,심바스트,심바스타틴|심바스타틴|stat_sl
 시프로플록사신|시프로플록사신|abx
 독시사이클린|독시사이클린|abx
 미노씬,미노사이클린|미노사이클린|abx
-테트라사이클린|테트라사이클린|abx`.split('\n').map(l=>{const [ns,ing,ks]=l.split('|');return {ns:ns.split(','),ing,keys:ks?ks.split(','):[]}});
+테트라사이클린|테트라사이클린|abx
+자니딥,레르카니디핀|레르카니디핀|ccb_fn
+코니엘,베니디핀|베니디핀|gfc
+시나롱,실니디핀|실니디핀|gfc
+헤르벤,딜티아젬|딜티아젬|gfc
+이솝틴,베라파밀|베라파밀|gfc
+콜킨,콜키신|콜키신|gfa
+코다론,아미오다론|아미오다론|gfa
+멀택,드로네다론|드로네다론|gfa
+쎄로켈,쿠에티아핀|쿠에티아핀|gfa
+테그레톨,카르바마제핀|카르바마제핀|gfa
+할시온,트리아졸람|트리아졸람|gfa
+부스파,부스피론|부스피론|gfa
+글리벡,이매티닙|이매티닙|gfa
+비아그라,팔팔,실데나필|실데나필|gfc
+시알리스,구구,타다라필|타다라필|gfc
+프레탈,실로스타졸|실로스타졸|gfc
+브릴린타,티카그렐러|티카그렐러|gfc
+라파뮨,시롤리무스|시롤리무스|imsup
+써티칸,에베로리무스|에베로리무스|imsup
+유니필,테올란,테오필린|테오필린|theo
+마도파,시네메트,스타레보,레보도파|레보도파|ldopa
+유한짓,이소니아지드|이소니아지드|inh
+디고신,디곡신|디곡신|dig
+포사맥스,알렌드로네이트|알렌드로네이트|bis
+악토넬,리세드로네이트|리세드로네이트|bis
+본비바,이반드로네이트|이반드로네이트|bis
+훼로바,철분제|철분제|iron
+알레그라,펙소페나딘|펙소페나딘|fexo
+아마릴,글리메피리드|글리메피리드|hypo
+디아미크롱,글리클라지드|글리클라지드|hypo
+인슐린,란투스,트레시바,노보래피드,휴마로그|인슐린|hypo`.split('\n').map(l=>{const [ns,ing,ks]=l.split('|');return {ns:ns.split(','),ing,keys:ks?ks.split(','):[]}});
 const norm=q=>q.replace(/\s|정$|캡슐$|서방정$|\d+(\.\d+)?\s*(mg|밀리그램)?/gi,'').replace(/정$|캡슐$/,'');
 const medLabel=k=>(MEDS.find(x=>x[0]===k)||['',''])[1].replace(/ \(.*\)$/,'');
 const EXCL=[['ckd','ckd_d'],...MEDG.filter(g=>g[1]).map(g=>g[2].map(x=>x[0]))];
@@ -478,16 +516,36 @@ const ALX=[['돼지고기','돼지,돈육,삼겹살,햄,소시지',/돼지|돈�
  ['마','참마',/^마$|참마|마죽|마구이/],['셀러리','',/셀러리|샐러리/],['아황산류','아황산염,이산화황',null]].map(([n,a,re],i)=>({n,a,re:re&&i>=8&&i<=18?new RegExp(re.source+FRU):re,may:ALMAY[n]||(i>=8&&i<=18?/케이크|빙수|요거트|파이|주스|스무디|샐러드|토스트|크림빵/:null)}));
 const ALLX=Object.fromEntries(ALX.map(x=>[x.n,x]));
 const MEATX=['돼지고기','쇠고기','닭고기'],reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* 이름에 드러나지 않는 재료: [성분, 음식 이름, 어디에 숨어 있는지]. '들었을 수 있음'으로 주의를 붙이고 추천에서 뺀다 */
+const HID=[
+ ['갑각류',/김치|깍두기|겉절이|족발|보쌈|수육|순대|국밥/,'김치·새우젓 양념에 새우가 들어가는 경우가 많아요.'],['갑각류',/비빔국수|쫄면/,'고명이나 양념에 김치·새우젓이 들어갈 수 있어요.'],['갑각류',/젓갈|명란|젓$/,'젓갈은 새우와 함께 만들거나 담는 경우가 있어요.'],['갑각류',/어묵|오뎅|맛살/,'어묵·맛살에 새우나 게가 섞인 제품이 있어요.'],['갑각류',/만두|완탕|딤섬/,'만두소에 새우나 새우젓이 들어갈 수 있어요.'],
+ ['갑각류',/(?:계란|달걀)찜|호박(?:볶음|나물|찌개)|콩나물국|두부찌개|된장찌개|된장국|순두부|해장국|전골|샤브|나베|훠궈|마라|쌀국수|칼국수|우동|라면|떡볶이|라볶이/,'국물이나 간에 새우·새우젓이 쓰일 수 있어요.'],['갑각류',/튀김|까스|가스$|치킨|강정/,'새우튀김과 같은 기름에 튀길 수 있어요.'],['갑각류',/덮밥|잡채|유산슬|짜장|볶음면/,'굴소스·해물 육수나 새우가 들어갈 수 있어요.'],
+ ['조개류',/볶음밥|볶음면|잡채|마파|난자완스|고추잡채|청경채|짜장|탕수|깐풍|라조기|버섯볶음|덮밥|동파육|만두/,'굴소스가 들어갈 수 있어요.'],['조개류',/된장|순두부|국수|수제비|미역국|매운탕|전골|샤브|우동|라면|모둠회|초밥|김치찌개|파전|스파게티|리소토/,'국물이나 속재료에 바지락·홍합이 들어갈 수 있어요.'],['조개류',/김치|겉절이/,'굴을 넣어 담근 김치가 있어요.'],
+ ['생선',/김치|깍두기|겉절이|젓갈|젓$|나물|무침/,'액젓(멸치·까나리)으로 간을 하는 경우가 많아요.'],['생선',/국$|국밥|국수|수제비|우동|된장|순두부|찌개|탕$|전골|나베|샤브|어묵|떡볶이|라볶이|소바|칼국수|라면|냉면|막국수|조림|찜$/,'멸치·가다랑어 육수나 액젓이 들어갈 수 있어요.'],['생선',/까스|가스$|함박|스테이크|시저|하이라이스|오므라이스|타코야|부침|파전/,'우스터소스·가쓰오부시에 생선이 들어 있어요.'],['생선',/족발|보쌈|수육|초밥|김밥|주먹밥/,'곁들이는 젓갈이나 속재료에 생선이 들어갈 수 있어요.'],
+ ['밀',/간장|된장|고추장|쌈장|찌개|국$|국밥|조림|볶음|비빔|불고기|갈비|양념|무침|나물|찜|덮밥|제육|닭갈비|닭볶음|닭도리|닭발|전골|탕$|장아찌|초밥|김밥|회$|육회|냉면|쌀국수|잡채|구이 ?정식|떡갈비|장조림|족발|보쌈|잡탕|마파|팔보채|유산슬/,'간장·된장·고추장 같은 양념에 밀이 든 제품이 많아요.'],['밀',/햄|소시지|소세지|베이컨|런천|스팸|어묵|맛살|크로켓|오트밀|시리얼|스프|카레|하이라이스|드레싱|떡볶이|순대/,'가공식품이나 가루 양념에 밀가루가 섞인 제품이 있어요.'],
+ ['대두',/국$|국밥|찌개|탕$|볶음|무침|나물|찜|구이|덮밥|전골|냉면|국수|칼국수|쌀국수|수제비|장조림|순대|곱창|닭발|감바스|카레|하이라이스|김밥|주먹밥|죽$/,'간장·된장 같은 양념에 대두가 들어갈 수 있어요.'],['대두',/튀김|전$|부침|까스|가스$|치킨|강정|크로켓|감자|빵|케이크|도넛|쿠키|파이|피자|토스트|샌드위치|버거|핫도그|햄|소시지|소세지|베이컨|어묵|맛살|만두|참치|샐러드|파스타|스파게티|마카롱/,'식용유·마요네즈·가공식품에 대두 성분이 들어갈 수 있어요.'],
+ ['달걀',/어묵|오뎅|맛살|햄|소시지|소세지|만두|동그랑땡|완자|떡갈비|함박|미트볼|라면|우동|칼국수|수제비|스파게티|파스타|짬뽕|짜장/,'면 반죽이나 가공식품에 달걀이 들어간 제품이 있어요.'],['달걀',/튀김|강정|탕수|까스|가스$|샐러드|드레싱|핫도그|빵|쿠키|비스킷|파이|토스트|아이스크림|순두부|볶음밥|덮밥|국밥|해장국|북어국|떡국|전골|김치전|파전|녹두전|메밀전/,'튀김옷·소스·고명에 달걀이 들어갈 수 있어요.'],
+ ['우유',/햄|소시지|소세지|런천|맛살|떡갈비|완자|미트볼|치킨|튀김|강정|돈가스|까스|커틀릿|핫케이크/,'튀김옷·소스나 가공육에 우유 성분이 든 제품이 있어요.'],['우유',/빵|쿠키|샐러드|드레싱|떡볶이|감자|마카로니|만두|죽$|초콜릿|시리얼|오트밀|곰탕|설렁탕|덮밥/,'소스·반죽·가루에 우유 성분이 들어갈 수 있어요.'],
+ ['견과류',/빵|케이크|떡|파이|샐러드|멸치|강정|쿠키|머핀|경단|송편|요거트|아이스크림|초콜릿|시리얼|오트밀|오곡|영양|죽$|카레|약과|도넛|빙수|갈비찜|삼계|닭강정/,'고명이나 속재료에 견과류가 들어갈 수 있어요.'],['땅콩',/빵|케이크|떡|쿠키|샐러드|멸치|강정|치킨|도넛|아이스크림|빙수|비빔면|쫄면|비빔국수|소스|카레|견과|시리얼|초콜릿|쌀국수|양념/,'소스·고명에 땅콩이 들어가거나 같은 설비에서 만든 제품이 있어요.'],
+ ['메밀',/국수|우동|칼국수|냉채|떡|전병|묵/,'메밀면과 같은 물에 삶거나 메밀가루가 섞일 수 있어요.'],['복숭아',/과일|빙수|화채|케이크|주스|스무디|요거트|탕수육|샐러드|파이/,'과일 고명이나 소스에 복숭아가 들어갈 수 있어요.']];
+const hidWhy=(m,a)=>m.drink&&a!=='복숭아'?'':(HID.find(x=>x[0]===a&&x[1].test(m.n))||[])[2]||'';
 /* 알레르기 판정: 2 들어 있다고 봄 · 1 들어 있을 수 있음 · 0 이름으로는 확인 안 됨 */
-function alHit(m,a){if(ALG.includes(a))return m.al.includes(a)?2:0;const x=ALLX[a],n=m.n;
+function alHit(m,a){if(ALG.includes(a))return m.al.includes(a)?2:hidWhy(m,a)?1:0;const x=ALLX[a],n=m.n;
   if(!x){const k=nrm(a);return k.length===1?new RegExp(`(?:^|\\s)${reEsc(k)}(?=$|\\s|즙|주스|국|죽|떡|전|밥|김치|조림|구이|튀김|생채|찜|빵|나물|차)`).test(n)?2:0:nrm(n).includes(k)?2:0}
   if(x.re&&x.re.test(n))return 2;
   if(x.may&&x.may.test(n)&&!m.drink)return 1;
   return MEATX.includes(a)&&m.meat&&!m.seaf&&!MEATX.some(b=>ALLX[b].re.test(n))?1:0}
 const xAl=()=>st.p.al.filter(a=>!ALG.includes(a)),xDrug=()=>st.p.drugs.filter(d=>d.unk);
 const CONDSYN={dm:'당뇨병,혈당',htn:'혈압',ldl:'콜레스테롤,이상지질혈증,고콜레스테롤',tg:'이상지질혈증,트리글리세라이드',gout:'요산',gerd:'역류성식도염,역류,속쓰림',ckd:'신부전,신장병,신장질환,콩팥',ckd_d:'신부전,신장병,신장질환,콩팥,혈액투석,복막투석',hf:'심장병,심장질환,심장',liver:'간경화,간염,간질환',immu:'항암,암,장기이식,면역억제',rai:'요오드,갑상선암'};
-const MEDSYN={stat_u:'성분 모름,콜레스테롤약',bp_u:'성분 모름',raas:'ACE,ARB',ksp:'이뇨제',warf:'항응고제',noac:'항응고제',imsup:'이식약',maoi:'항우울제 MAO',sglt2:'당뇨약',levo:'갑상선약,갑상샘호르몬',abx:'항생제'};
-const DAYSYN={hang:'술병,과음,해장,술',cold:'몸살,기침,열,목감기,오한',indig:'체함,체했어요,더부룩,속 불편',drain:'피로,피곤,기운 없음',sleep:'불면증,잠이 안 와요,수면 부족',gym:'헬스,근력운동,러닝',period:'생리통,월경',noap:'식욕부진,밥맛 없음',stress:'짜증,화남,답답',down:'슬픔,우울,무기력',joy:'기쁨,축하,행복',tired:'피곤,피로',comfort:'외로움,속상함'};
+const MEDSYN={stat_u:'성분 모름,콜레스테롤약',bp_u:'성분 모름',raas:'ACE,ARB',ksp:'이뇨제',warf:'항응고제',noac:'항응고제',imsup:'이식약',maoi:'항우울제 MAO',sglt2:'당뇨약',levo:'갑상선약,갑상샘호르몬',abx:'항생제',gfa:'통풍약,부정맥약,자몽',gfc:'항혈소판제,자몽',theo:'천식약',ldopa:'파킨슨',inh:'결핵약',dig:'심부전약,강심제',bis:'골다공증약',iron:'빈혈약',fexo:'알레르기약,항히스타민제',hypo:'당뇨약'};
+const DAYSYN={hang:'술병,과음,해장,술',cold:'몸살,기침,열,목감기,오한',indig:'체함,체했어요,더부룩,속 불편,속쓰림,속이 쓰려요,배탈,메스꺼움,울렁거림,설사,배 아파요',drain:'피로,피곤,기운 없음',sleep:'불면증,잠이 안 와요,수면 부족',gym:'헬스,근력운동,러닝',period:'생리통,월경',noap:'식욕부진,밥맛 없음,입맛 없어요,입맛이 없어요,밥맛이 없어요,먹기 싫어요',stress:'짜증,화남,답답',down:'슬픔,우울,무기력',joy:'기쁨,축하,행복',tired:'피곤,피로',comfort:'외로움,속상함'};
+/* 일상 표현 → 오늘 컨디션. 음식 검색창과 컨디션 검색창이 함께 쓴다. 음식 이름과 겹치지 않는지는 검사로 확인한다 */
+const SYM=[['body','hang',/숙취|술병|과음|술(?:이)?(?:안|덜)깨|어제술|술마셨/],['body','indig',/속(?:이)?(?:쓰|쓴|안좋|불편|더부룩|답답|울렁|메스|미식|부글)|쓰림|쓰려|체했|체한|체함|체기|얹혔|얹힌|더부룩|소화(?:가)?(?:안|불량|잘안|장애)|배탈|배(?:가)?(?:아파|아프|아픈|살살)|복통|메스[꺼껍]|울렁|미식거|토할|구역|신물|설사|장염|가스(?:가)?(?:차|찼)/],
+ ['body','noap',/(?:입맛|밥맛|식욕)(?:이|도)?(?:없|떨어|영)|먹기싫|안땡/],['body','cold',/감기|몸살|으슬|오한|콧물|코막|기침|목(?:이)?(?:아파|아프|칼칼|따가|부었)|열(?:이)?(?:나|난|있)/],['body','sleep',/불면|잠(?:이|을)?(?:안|못|설)|못잤|못자/],['body','period',/생리(?:중|통|해|때|기간)|^생리$|월경/],['body','gym',/운동(?:후|했|끝)|헬스|러닝(?:후|했)/],['body','drain',/기운(?:이)?(?:없|빠)|기력|방전|탈진|체력|피로/],
+ ['mood','tired',/피곤|지쳤|지친|졸려|졸리/],['mood','stress',/스트레스|짜증|화(?:가)?(?:나|났)|열받|빡/],['mood','down',/우울|무기력|슬퍼|슬프|기분(?:이)?(?:안좋|별로|꿀꿀)/],['mood','comfort',/위로|외로|속상|힘들어/],['mood','joy',/신나|신남|기분(?:이)?좋|축하|행복/]];
+const SOS=/가슴(?:이|에)?(?:통증|아파|아프|조여|조이)|흉통|숨(?:이|을)?(?:안|못|차|막)|호흡곤란|피(?:를)?토|토혈|혈변|검은변|의식(?:이)?(?:없|잃)|마비|실신|쓰러|두드러기|목(?:이)?부어올|입술(?:이)?부/;
+const NOSYM=/두통|머리(?:가)?아|어지|변비|현기증|아파요|아픈데|아플때/;
+const symOf=q=>{const v=nrm(q);if(v.length<2)return null;if(SOS.test(v))return {sos:1};const x=SYM.find(y=>y[2].test(v));if(x)return {t:x[0],k:x[1],l:(x[0]==='body'?BODY:MOOD).find(y=>y[0]===x[1])};return NOSYM.test(v)?{no:1}:null};
 /* 소리가 비슷한 글자를 같게 보고 자모로 풀어 비교한다: 신지로이드 = 씬지로이드 */
 const JV=['ㅏ','ㅐ','ㅑ','ㅐ','ㅓ','ㅐ','ㅕ','ㅐ','ㅗ','ㅘ','ㅙ','ㅙ','ㅛ','ㅜ','ㅝ','ㅙ','ㅟ','ㅠ','ㅡ','ㅣ','ㅣ'],JC={ㄲ:'ㄱ',ㄸ:'ㄷ',ㅃ:'ㅂ',ㅆ:'ㅅ',ㅉ:'ㅈ'},
  JT=['','ㄱ','ㄱ','ㄱ','ㄴ','ㄴ','ㄴ','ㄷ','ㄹ','ㄹ','ㄹ','ㄹ','ㄹ','ㄹ','ㄹ','ㄹ','ㅁ','ㅂ','ㅂ','ㄷ','ㄷ','ㅇ','ㄷ','ㄷ','ㄱ','ㄷ','ㅂ','ㅎ'];
@@ -505,14 +563,15 @@ const PKD={al:()=>[...ALG.map(a=>({g:'al',k:a,n:a,s:(ALSYN[a]||'').split(','),su
  today:()=>[{fine:1,n:'괜찮아요',e:'🙂',s:['좋아요','보통'],sub:'오늘은 특별한 일이 없어요'},...[['body',BODY,'몸 상태'],['mood',MOOD,'기분']].flatMap(([t,L,sub])=>L.map(([k,e,l])=>({t,k,e,n:l,s:(DAYSYN[k]||'').split(','),sub})))],
  cond:()=>COND.map(([k,l])=>({g:'cond',k,n:l,s:(CONDSYN[k]||'').split(','),sub:(CONDSYN[k]||'').split(',').slice(0,2).join('·')}))};
 function pkFind(kind,q){const all=PKD[kind]();if(!nrm(q))return {hit:all,sim:false};
+  if(kind==='today'){const y=symOf(q),x=y&&y.k&&all.find(a=>a.k===y.k);if(x)return {hit:[x],sim:false,top:0}}
   const r=all.map(x=>[Math.min(near(q,[x.n]),near(q,x.s)+.5),x]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]);
   const good=r.filter(x=>x[0]<4);return good.length?{hit:good.map(x=>x[1]),sim:false,top:good[0][0]}:{hit:r.slice(0,6).map(x=>x[1]),sim:r.length>0,top:4}}
 /* 추천 다섯 원칙: 건강 항목은 '주의할 것(안전 먼저)'과 '영양이 좋은지(영양 균형)'로 나눠 보여 준다 */
-const PRIN={safe:'안전 먼저',b:'몸 상태 회복',nut:'영양 균형',m:'기분 맞춤',c:'끼니에 알맞게',f:'내 평가'};
+const PRIN={safe:'안전 먼저',b:'몸 상태 회복',nut:'영양 균형',m:'기분 맞춤',c:'끼니에 알맞게'};
 const GENERAL=/^(한 끼 나트륨이 많은|포화지방이 많은 편|당이 많은 편)/;
 const prinOf=(k,v,w)=>k==='h'?(v>0||GENERAL.test(w)?'nut':'safe'):k;
-const prinTot=e=>{const s=Math.max(-40,e.L.h.filter(([v,w])=>prinOf('h',v,w)==='safe').reduce((a,x)=>a+x[0],0));return {safe:s,nut:e.tot.h-s,b:e.tot.b,m:e.tot.m,c:e.tot.c,f:e.tot.f}};
-const LAYERS=[['h','건강',15,40],['b','컨디션',15,25],['m','기분',8,5],['c','상황',5,10],['f','내 평가',5,5]];
+const prinTot=e=>{const s=Math.max(-40,e.L.h.filter(([v,w])=>prinOf('h',v,w)==='safe').reduce((a,x)=>a+x[0],0));return {safe:s,nut:e.tot.h-s,b:e.tot.b,m:e.tot.m,c:e.tot.c}};
+const LAYERS=[['h','건강',15,40],['b','컨디션',15,25],['m','기분',8,5],['c','상황',5,10]];
 const BASE=72;
 
 // 이름|분류|방법(o외식 d배달 c조리)|특성|알레르기
@@ -689,14 +748,23 @@ const EXD=[
  [/붕어빵|잉어빵|계란빵|델리만쥬|국화빵|술빵|찐빵|호빵|단팥빵/,'밀 우유 달걀','su3 na1','간식'],[/두부면/,'대두','na2','면'],[/밀크쉐이크|쉐이크/,'우유','su3',''],[/탕후루/,'','su3 fru1','간식'],[/푸아그라/,'','pu3 fat3 va1 meat','요리'],[/간장새우|새우장/,'갑각류 대두','raw2 rs1 na3 iod2 meat','반찬'],
  [/^(사과|배|귤|딸기|포도|수박|참외|멜론|키위|블루베리|망고|파인애플|오렌지|한라봉|감|단감|체리|자두|석류|무화과)$/,'','na1 su2 vc2 light1','간식'],[/^(바나나|키위|멜론|참외)$/,'','k2 na1 su2','간식'],[/^(곶감|건포도|대추|말린 ?과일)$/,'','su3 k2 na1','간식'],[/^(우유|두유|저지방우유)$/,'','na1 ph2 pro1','간식'],[/^(떡|가래떡|꿀떡|송편|시루떡|백설기)$/,'','su2 na1 cb1','간식']];
 /* 술은 오늘밥상에서 다루지 않는다: 점수 대신 피하라고 안내 */
-const ALCN=/^(?:생|흑|캔|병|수제|무슨)?(?:맥주|소주|소맥|와인|레드와인|화이트와인|스파클링와인|샴페인|막걸리|동동주|청주|사케|위스키|하이볼|칵테일|보드카|데킬라|테킬라|브랜디|꼬냑|코냑|고량주|연태고량주|백주|이과두주|진토닉|복분자주|매실주|과실주|폭탄주|술|뱅쇼|상그리아|모히또|모히토)$/;
+const ALCN=/^(?:생|흑|캔|병|수제|무슨)?(?:맥주|소주|소맥|와인|레드와인|화이트와인|스파클링와인|샴페인|막걸리|동동주|청주|사케|위스키|하이볼|칵테일|보드카|데킬라|테킬라|브랜디|꼬냑|코냑|고량주|연태고량주|백주|이과두주|진토닉|복분자주|매실주|과실주|폭탄주|술|뱅쇼|상그리아|모히또|모히토|치맥|피맥|소맥)(?:\d+(?:cc|ml|잔|병|캔)?|한잔|두잔|한병|한캔|안주)?$/;
 /* 한 가지 재료만 검색하면 그 재료가 들어간 다른 요리(감자→감자탕)로 넘기지 않는다 */
 const ONLY=/^(감자|고구마|두부|계란|달걀|우유|두유|새우|오징어|조개|굴|콩|떡|튀김|어묵|버섯|양파|당근|오이|토마토|시금치|브로콜리|닭가슴살|소고기|돼지고기|닭고기|오리고기|연어|참치|아몬드|땅콩|호두|견과류|치즈|햄|소시지|베이컨|김|미역|멸치|바나나|사과)$/;
 let READY=false;
 const RISK=['na','su','fat','oil','sp','pu','iod','tyr','k','ph','vk','caf','carb','gf','merc','raw','rs','meat','mq','fru','cb','big','rich','va','acid','gas','shell','seaf'];
+/* 약과 부딪히는 재료: 음료를 포함해 이름으로 찾는다 */
+/* 앞의 둘은 소금·양념에 절이는 음식: 자료의 나트륨이 간하기 전 값이라 낮게 나와도 짜게 본다 */
+const RX=[[/굴비|자반|간고등어|장아찌|젓갈|명란|창난|짠지|오이지/,'na3'],[/갈비구이|갈비찜|꼬치구이|닭꼬치|동파육|불고기|유부초밥|장어구이|장어초밥|장어덮밥|장조림|데리야|떡갈비|양념|햄|베이컨|소시지|소세지|스팸|런천|훈제|치즈볼|조림$|김치/,'na2'],[/자몽|그레이프(?:프|후)루트|포멜로|왕귤/,'gf3 acid1'],[/크랜베리/,'cran1'],[/홍삼|인삼|산삼|수삼/,'gins2'],[/삼계/,'gins1'],[/감초|리코리스/,'lic1'],[/스타프루트|스타후르츠|카람볼라/,'star1'],[/낫토|청국장/,'nat1 vk3'],
+ [/녹즙|케일|클로렐라|새싹보리|밀싹/,'vk3 k2'],[/(?:토마토|오렌지|바나나|당근|채소|야채|과일|키위|멜론)(?:주스|쥬스|즙|스무디|우유|생과일)|코코넛워터/,'k2'],[/커피|아메리카노|카푸치노|마[끼키]아[또토]|에스프레소|콜드브루|카페라[떼테]|카페모카|핫식스|레드불|몬스터|에너지음료/,'caf3 drink1'],[/녹차|홍차|말차|얼그레이|밀크티|박카스/,'caf2'],[/콜라(?!겐|비)/,'caf1'],
+ [/(?:주스|쥬스|에이드|스무디|콤부차|즙|워터)$|(?:유자|생강|보리|대추|매실|인삼|홍삼|쌍화|녹|홍|말|둥굴레|캐모마일|루이보스|자몽|레몬|국화|율무|오미자|모과|우엉|메밀|도라지|감초|크랜베리|석류)차$/,'drink1']];
+const JUICE=/(?:자몽|오렌지|사과|귤|과일)(?:주스|쥬스|즙|에이드|스무디)/,HISTA=/참치|고등어|꽁치|정어리|청어|삼치|전갱이|가다랑어/;
+function rxTags(m){const t=nrm(m.n);if(/빵|케이크|쿠키/.test(t)&&!/자몽|크랜베리/.test(t))return m;let hit=0;
+  for(const [re,tok] of RX)if(re.test(t)){hit=1;for(const w of tok.split(' ')){const [,k,v]=w.match(/^([a-z]+)(\d)$/);if(!(m[k]>=+v))m[k]=+v}}
+  if(/디카페인|무카페인/.test(t))delete m.caf;if(m.drink&&m.custom)m.cat='음료';if(hit&&m.custom)m.kw=true;return m}
 const IMEMO=new Map();
 function inferMenu(name){if(IMEMO.has(name))return IMEMO.get(name);
-  const t=nrm(name).replace(/국수/g,'#면').replace(/탕수/g,'#강정').replace(/탕후루/g,'#디저트'),m={n:name,cat:'',modes:'odc',al:[],custom:1};
+  const t=nrm(name).replace(/쥬스/g,'주스').replace(/국수/g,'#면').replace(/탕수/g,'#강정').replace(/탕후루/g,'#디저트'),m={n:name,cat:'',modes:'odc',al:[],custom:1};
   for(const [ws,tok,al,cat] of KW){if(!ws.some(w=>t.includes(w)))continue;
     for(const w of tok.split(' ').filter(Boolean)){const x=w.match(/^([a-z]+)(\d)?$/);const v=x[2]?+x[2]:1;m[x[1]]=Math.max(m[x[1]]||0,v)}
     for(const a of al)if(!m.al.includes(a))m.al.push(a);if(cat&&!m.cat)m.cat=cat}
@@ -712,7 +780,7 @@ function inferMenu(name){if(IMEMO.has(name))return IMEMO.get(name);
   if(m.na===undefined&&!m.drink)m.na=2;
   if(!m.cat)m.cat='직접 입력';
   if(m.hang&&!['국물','죽'].includes(m.cat))delete m.hang;
-  fixTags(m);m.kw=hit||m.al.length>0||!!m.meat||!!m.seaf;
+  fixTags(m);m.kw=hit||m.al.length>0||!!m.meat||!!m.seaf;rxTags(m);if(m.drink)delete m.na;
   IMEMO.set(name,m);return m}
 /* 이름으로 알레르기·고기·해산물 표시를 보강한다. 키워드 표(KW)가 놓친 이름(전갱이구이, 짬뽕밥, 수제비 등)을 메우는 안전망으로, 애매하면 표시하는 쪽을 택한다 */
 const FISHN=/가오리|가자미|간재미|갈치|고등어|곰치|과메기|광어|굴비|꽁치|넙치|농어|다랑어|대구(?!식)|도다리|도루묵|도미|동태|망둥어|매운탕|멸치|메기|명란|명태|미꾸라지|민어|밴댕이|뱅어|병어|복국|복지리|(?<!전)복(?:죽|찜|튀김|어)|복 매운|복껍질|볼락|북어|붕어(?!빵)|삼치|생선|서대|송어|숭어|아구|아귀|알밥|알탕|양미리|양태|어묵|어육|어죽|(?<!징)어탕|연어|오뎅|옥돔|우럭|은대구|임연수|잉어|장어|적어|전갱이|전어|정어리|(?<!라)조기|쥐포|지리탕|참치|청어|추어|코다리|탕수어|맛살|캘리포니아롤|홍어|황태|날치|회덮밥|물회|회무침|회냉면|모둠회|초밥(?!.*유부)|충무김밥/;
@@ -773,13 +841,7 @@ function fixTags(m){const n=m.n.trim(),A=(k,v)=>{if(!(m[k]>=v))m[k]=v};if(m.drin
   return m}
 /* 알레르기 표시로 잡지 못하는 숨은 재료 안내 */
 function hidden(m){const a=st.p.al,t=[],n=m.n;if(m.drink)return t;
-  if(a.includes('밀')&&!m.al.includes('밀')&&/장|찌개|국|탕|조림|볶음|비빔|불고기|갈비|양념/.test(n))t.push('간장·된장·고추장에는 밀이 든 제품이 많아요.');
-  if(a.includes('대두')&&!m.al.includes('대두'))t.push('간장·식용유 등 양념에 대두가 들어 있을 수 있어요.');
-  if(a.includes('갑각류')&&!m.al.includes('갑각류')&&/김치|국밥|게국지|족발|보쌈|비빔밥/.test(n))t.push('김치나 양념에 새우젓이 들어갈 수 있어요.');
   if(st.p.etc.veg&&!m.meat)t.push('육수에 멸치·고기가, 김치에 젓갈이 들어갈 수 있어요.');
-  if(a.includes('조개류')&&!m.al.includes('조개류')&&/된장|순두부|국수|수제비|미역국|매운탕|전골|잡채|마파|볶음면|난자완스|모둠회|초밥/.test(n))t.push('국물에 바지락이, 양념에 굴소스가 들어갈 수 있어요.');
-  if(a.includes('생선')&&!m.al.includes('생선')&&/국수|수제비|우동|된장|떡국|만두국|순두부|찌개|김치|전골/.test(n))t.push('육수에 멸치·가다랑어가, 김치에 액젓이 들어갈 수 있어요.');
-  if((a.includes('견과류')&&!m.al.includes('견과류')||a.includes('땅콩')&&!m.al.includes('땅콩'))&&/빵|케이크|떡|파이|샐러드|멸치|강정|쿠키|머핀|경단|송편|요거트/.test(n))t.push('고명이나 속재료에 견과류·땅콩이 들어갈 수 있어요.');
   if(a.includes('조개류')&&SQUIDN.test(n))t.push('오징어·낙지·문어도 조개류와 비슷한 알레르기 반응을 일으킬 수 있어요.');
   return t}
 const getM=n=>byName(n)||nuTags(inferMenu(n));
@@ -1681,14 +1743,14 @@ function nuTags(m){const N=m.nu;if(m.drink)return m;
    const m=dbTokens(Object.assign(b,{n,cat,modes,db:1,nu:N}),N);
    if(['요리','구이','반찬'].includes(cat)&&N.pro<10)m.side=1;
    if(al)ALIAS[n]=al.split(',');add.push(m)}
- MENU.push(...add);MENU.forEach(fixTags);MENU.forEach(nuTags)}
+ MENU.push(...add);MENU.forEach(rxTags);MENU.forEach(fixTags);MENU.forEach(nuTags)}
 // 이름|냉장 기한(일)|냉동 기한(일)|알레르기|자주 넣는 칸
 const ING=`달걀|21|0|달걀|r
 두부|5|0|대두|r
 연두부|5|0|대두|r
 우유|7|0|우유|r
 요거트|10|0|우유|r
-김치|60|0||r
+김치|60|0|갑각류,생선|r
 콩나물|3|0||r
 시금치|4|0||r
 양파|30|0||r
@@ -1708,24 +1770,127 @@ const ING=`달걀|21|0|달걀|r
 새우|2|90|갑각류|f
 황태|90|180|생선|f
 미역|180|0||
-만두|0|90|밀,대두|f
+만두|0|90|밀,대두,달걀|f
 우동면|7|90|밀|f
 블루베리|5|180||f
-식빵|5|30|밀,우유|f
+식빵|5|30|밀,우유,달걀,대두|f
 소면|180|0|밀|
 라면|180|0|밀,대두|
 오트밀|180|0||
-김|90|0||`.split('\n').map(l=>{const [n,r,f,al,q]=l.split('|');return {n,r:+r,f:+f,al:al?al.split(','):[],q:q||''}});
-const STAPLE=['밥','간장','된장','고추장'];
-const RCP={'콩나물국밥':['콩나물','달걀'],'황태해장국':['황태','콩나물','달걀'],'북엇국':['황태','달걀','무'],'미역국':['미역','소고기'],
- '소고기무국':['소고기','무'],'된장찌개':['두부','애호박','양파'],'김치찌개':['김치','돼지고기','두부'],'우동':['우동면','대파'],
- '잔치국수':['소면','달걀','애호박'],'라면':['라면','달걀'],'계란죽':['달걀'],'호박죽':['단호박'],'야채죽':['양파','당근','애호박'],
- '오트밀':['오트밀','우유'],'계란찜':['달걀','대파'],'연두부 정식':['연두부'],'비빔밥':['콩나물','시금치','달걀'],
- '닭가슴살 현미 도시락':['닭가슴살','브로콜리'],'김밥':['김','달걀','당근','시금치'],'닭가슴살 샐러드':['닭가슴살','양상추'],
- '시금치·케일 샐러드':['시금치'],'두부 샐러드':['두부','양상추'],'닭가슴살 샌드위치':['식빵','닭가슴살','양상추'],
- '그릭요거트 볼':['요거트','블루베리'],'군고구마':['고구마'],'과일 컵':['사과'],'고등어구이 정식':['고등어'],'군만두':['만두'],
- '새우볶음밥':['새우','달걀','양파'],'제육볶음 정식':['돼지고기','양파'],'불고기덮밥':['소고기','양파'],'수육 보쌈':['돼지고기','김치'],
- '소고기 등심구이':['소고기']};
+김|90|0||
+감자|14|0||r
+버섯|5|0||r
+양배추|14|0||r
+상추|4|0||
+오이|7|0||
+닭고기|2|90||f
+어묵|5|60|생선,밀,대두,달걀|r
+참치캔|0|0|생선,대두|
+부침가루|180|0|밀|
+바나나|4|0||`.split('\n').map(l=>{const [n,r,f,al,q]=l.split('|');return {n,r:+r,f:+f,al:al?al.split(','):[],q:q||''}});
+/* 늘 있다고 보는 것. 양념 속 알레르기 성분은 아래 ingAl에서 따로 표시한다 */
+const STAPLE=['밥','간장','된장','고추장','고춧가루','소금','설탕','식용유','참기름','다진 마늘'];
+/* 메뉴|꼭 필요한 재료|있으면 좋은 재료|양념|조리 순서(;). 집에서 하는 일반적인 방법을 짧게 정리한 것 */
+const RCP={},RC=`콩나물국밥|콩나물,달걀|대파,김치|밥,소금,다진 마늘|콩나물을 물에 넣고 뚜껑을 연 채 5분 끓여요;마늘과 소금을 조금만 넣고 밥을 말아요;달걀을 넣어 흰자와 노른자가 모두 익을 때까지 끓여요
+황태해장국|황태,콩나물,달걀|무,대파,두부|참기름,다진 마늘,소금|황태를 물에 적셔 참기름에 볶아요;물과 콩나물을 넣고 15분 끓여요;달걀을 풀어 넣고 완전히 익혀요
+북엇국|황태,달걀|무,대파,두부|참기름,다진 마늘,소금|황태를 적셔 참기름에 볶아요;무와 물을 넣고 15분 끓여요;달걀을 풀어 넣고 완전히 익혀요
+미역국|미역,소고기||참기름,간장,다진 마늘|미역을 10분 불려 헹궈요;소고기를 참기름에 볶다가 미역을 넣어요;물을 붓고 20분 넘게 끓인 뒤 간은 마지막에 조금만 해요
+소고기무국|소고기,무|대파|다진 마늘,간장,소금|소고기와 무를 냄비에 볶아요;물을 붓고 무가 투명해질 때까지 끓여요;대파와 간을 마지막에 넣어요
+된장찌개|두부,애호박,양파|버섯,감자,대파|된장,다진 마늘|물에 된장을 평소보다 적게 풀어요;단단한 채소부터 넣고 끓여요;두부를 넣고 3분 더 끓여요
+김치찌개|김치,돼지고기|두부,양파,대파|고춧가루,다진 마늘|돼지고기와 김치를 함께 볶아요;물을 붓고 15분 끓여요;두부를 넣고 고기가 속까지 익었는지 확인해요
+김치순두부|김치,연두부|달걀,대파|고춧가루,다진 마늘|김치를 볶다가 물을 부어요;끓으면 연두부를 큼직하게 넣어요;달걀을 넣는다면 완전히 익혀요
+김치국|김치|두부,콩나물,대파|다진 마늘|김치를 송송 썰어 물과 끓여요;두부나 콩나물을 넣고 5분 더 끓여요;김치가 짜니 소금은 넣지 않아요
+김치 콩나물국|김치,콩나물|두부,대파|다진 마늘|김치와 콩나물을 물에 넣고 끓여요;5분 뒤 마늘을 넣어요;싱거우면 김치 국물을 조금 넣어요
+김치 볶음밥|김치|달걀,대파,양파|밥,식용유,참기름|김치를 잘게 썰어 기름을 조금 두르고 볶아요;밥을 넣고 고루 볶아요;달걀은 노른자까지 익혀 올려요
+김치전|김치,부침가루|양파|식용유|김치를 썰어 부침가루와 물을 섞어요;기름을 얇게 두르고 펴요;양면을 노릇하게 익혀 키친타월로 기름을 덜어요
+두부김치|두부,김치|돼지고기,대파|참기름|두부를 끓는 물에 3분 데워요;김치를 참기름에 볶아요. 돼지고기를 넣으면 속까지 익혀요;두부와 함께 담아요
+김치 돼지고기볶음|김치,돼지고기|양파,대파|고춧가루,식용유|돼지고기를 먼저 볶아요;김치와 양파를 넣고 볶아요;고기 속까지 익었는지 확인해요
+김치 된장국|김치|두부,대파|된장|물에 된장을 조금만 풀어요;김치를 넣고 10분 끓여요;두부를 넣고 3분 더 끓여요
+두부조림|두부|양파,대파|간장,고춧가루,다진 마늘,설탕|두부를 썰어 앞뒤로 구워요;간장·물·고춧가루를 섞어 끼얹어요;약한 불에 7분 졸여요
+두부부침|두부|달걀|식용유,소금|두부 물기를 닦아요;기름을 얇게 두르고 앞뒤로 구워요;간장은 찍어 먹을 만큼만 따로 내요
+두부찌개|두부|애호박,양파,버섯,대파|고춧가루,간장,다진 마늘|채소를 냄비에 깔고 물을 부어요;끓으면 두부를 넣어요;간은 마지막에 조금만 해요
+두부국|두부|대파,무|간장,다진 마늘|물에 무나 대파를 넣고 끓여요;두부를 넣고 5분 끓여요;간은 싱겁게 해요
+두부 된장국|두부|애호박,버섯,대파|된장|물에 된장을 조금만 풀어 끓여요;채소를 넣고 5분 끓여요;두부를 넣고 3분 더 끓여요
+두부전|두부,달걀|당근,대파|소금,식용유|두부를 으깨 물기를 짜요;달걀과 다진 채소를 섞어요;작게 떠서 속까지 익혀요
+두부 달걀찜|두부,달걀|대파,당근|소금|두부를 으깨 달걀과 섞어요;물을 조금 넣고 그릇에 담아요;가운데까지 굳을 때까지 쪄요
+두부 달걀탕|두부,달걀|대파|간장,소금|물을 끓여 두부를 넣어요;달걀을 풀어 넣고 완전히 익혀요;대파와 간을 넣어요
+두부전골|두부,버섯|양파,대파,애호박|간장,고춧가루,다진 마늘|두부와 채소를 냄비에 둘러 담아요;물과 양념을 넣고 끓여요;채소가 익으면 국물보다 건더기 위주로 먹어요
+연두부찌개|연두부|달걀,애호박,양파|고춧가루,간장|양파와 애호박을 물에 끓여요;연두부를 큼직하게 넣어요;5분 끓이고 간은 싱겁게 해요
+연두부 정식|연두부|오이,당근|밥,간장|연두부를 따뜻하게 데워요;채소를 곁들여요;간장은 조금만 끼얹어요
+마파두부|두부,돼지고기|대파,양파|간장,고춧가루,다진 마늘,식용유|돼지고기를 속까지 볶아요;양념과 물을 넣고 끓여요;두부를 넣고 5분 졸여요
+달걀말이|달걀|당근,대파|소금,식용유|달걀에 다진 채소를 섞어요;약한 불에 얇게 부어 말아요;속까지 익도록 천천히 돌려요
+달걀국|달걀|대파,양파|간장,소금|물을 끓여 양파를 넣어요;달걀을 풀어 둘러 넣어요;완전히 익으면 대파를 넣어요
+달걀부침|달걀||식용유|기름을 얇게 두르고 달걀을 올려요;뚜껑을 덮어 노른자까지 익혀요
+계란찜|달걀|대파,당근|소금|달걀에 물을 같은 양으로 섞어요;중탕이나 전자레인지로 익혀요;가운데가 흐르지 않을 때까지 익혀요
+계란죽|달걀|당근,대파|밥,참기름,소금|밥에 물을 넉넉히 붓고 끓여요;쌀알이 퍼지면 달걀을 풀어요;완전히 익힌 뒤 간을 조금만 해요
+계란 덮밥|달걀|양파,대파|밥,간장,식용유|양파를 물과 간장 조금에 익혀요;달걀을 풀어 넣고 완전히 익혀요;밥 위에 얹어요
+오믈렛|달걀|양파,버섯,우유|소금,식용유|채소를 먼저 볶아요;달걀을 붓고 약한 불에 익혀요;속까지 익으면 반으로 접어요
+오므라이스|달걀,양파|당근,버섯|밥,식용유|채소와 밥을 볶아요;달걀을 얇게 부쳐요;밥을 감싸고 소스는 조금만 뿌려요
+볶음밥|달걀,양파|당근,대파,애호박|밥,식용유,간장|채소를 볶아요;밥을 넣고 볶아요;달걀을 넣어 완전히 익혀요
+새우볶음밥|새우,달걀,양파|당근,대파|밥,식용유|새우를 속까지 익혀요;채소와 밥을 넣고 볶아요;달걀을 넣어 완전히 익혀요
+비빔밥|콩나물,시금치,달걀|당근,버섯,애호박|밥,고추장,참기름|채소를 각각 데치거나 볶아요;밥 위에 올려요;고추장은 절반만 넣고 비벼요
+콩나물국|콩나물|대파|소금,다진 마늘|콩나물을 물에 넣고 뚜껑을 연 채 끓여요;5분 뒤 마늘과 소금을 조금 넣어요;대파를 넣고 불을 꺼요
+콩나물밥|콩나물|소고기,버섯|밥,간장,참기름|쌀 위에 콩나물을 올려 밥을 지어요;고기를 넣으면 미리 볶아 익혀요;양념장은 조금만 넣어 비벼요
+감자국|감자|달걀,양파,대파|소금,다진 마늘|감자를 얇게 썰어 물에 끓여요;감자가 익으면 양파를 넣어요;간을 싱겁게 해요
+감자조림|감자|양파,당근|간장,설탕,식용유|감자를 살짝 볶아요;물과 간장을 넣고 졸여요;감자가 부드러워지면 불을 꺼요
+감자볶음|감자|양파,당근|식용유,소금|감자를 채 썰어 물에 헹궈요;기름을 조금 두르고 볶아요;투명해지면 양파를 넣고 마저 볶아요
+감자전|감자|양파|소금,식용유|감자를 갈아 물기를 살짝 빼요;얇게 펴서 구워요;양면을 노릇하게 익혀요
+감자샐러드|감자,달걀|오이,당근|소금|감자와 달걀을 완전히 삶아요;으깨서 채소와 섞어요;마요네즈는 조금만 넣어요
+애호박볶음|애호박|양파,당근|식용유,소금,다진 마늘|애호박을 반달로 썰어요;기름을 조금 두르고 볶아요;소금으로 살짝 간해요
+애호박전|애호박,달걀|부침가루|식용유,소금|애호박을 동그랗게 썰어요;가루와 달걀물을 입혀요;약한 불에 양면을 익혀요
+호박찌개|애호박|돼지고기,두부,양파|고춧가루,간장,다진 마늘|고기를 넣는다면 먼저 볶아 익혀요;애호박과 물을 넣고 끓여요;간은 마지막에 해요
+호박죽|단호박|고구마|설탕,소금|단호박을 쪄서 으깨요;물을 넣고 저어 가며 끓여요;단맛은 맛을 보고 조금만 더해요
+버섯볶음|버섯|양파,당근|식용유,간장,다진 마늘|버섯을 센 불에 볶아요;양파와 당근을 넣어요;간장을 조금만 넣고 마무리해요
+버섯전골|버섯|두부,양파,대파,소고기|간장,다진 마늘|버섯과 채소를 냄비에 담아요;물과 간장을 넣고 끓여요;고기를 넣으면 속까지 익혀요
+야채죽|양파,당근,애호박|버섯|밥,참기름,소금|채소를 잘게 다져 볶아요;밥과 물을 넣고 끓여요;퍼지면 간을 조금만 해요
+무국|무|대파,두부|간장,다진 마늘|무를 얇게 썰어 물에 끓여요;투명해지면 마늘과 대파를 넣어요;간은 싱겁게 해요
+무조림|무|대파|간장,고춧가루,설탕|무를 도톰하게 썰어요;물과 양념을 넣고 뭉근히 졸여요;무가 부드러워지면 불을 꺼요
+양배추 샐러드|양배추|당근,오이||양배추를 가늘게 썰어 여러 번 씻어요;물기를 빼고 채소를 섞어요;드레싱은 따로 내요
+어묵볶음|어묵|양파,당근|간장,식용유|어묵을 뜨거운 물에 헹궈 기름을 빼요;채소와 함께 볶아요;간장은 조금만 넣어요
+어묵국|어묵|무,대파|간장|무를 물에 넣고 끓여요;헹군 어묵을 넣어요;어묵이 짜니 간은 거의 하지 않아요
+어묵 우동|우동면,어묵|대파|간장|물에 간장을 조금 넣고 끓여요;어묵과 면을 넣어요;국물은 남기고 드세요
+우동|우동면|대파,달걀,어묵|간장|물에 간장을 조금 넣고 끓여요;면을 넣고 익혀요;국물은 남기고 드세요
+잔치국수|소면,달걀,애호박|당근,김치|간장|소면을 삶아 찬물에 헹궈요;애호박을 볶고 달걀을 익혀 올려요;뜨거운 국물을 붓고 국물은 남겨요
+비빔국수|소면,김치|오이,달걀|고추장,참기름|소면을 삶아 찬물에 헹궈요;김치를 썰어 넣어요;고추장은 조금만 넣고 비벼요
+라면|라면,달걀|대파,콩나물||물을 끓여 면을 넣어요;스프는 절반만 넣어요;달걀은 완전히 익혀요
+돼지고기볶음|돼지고기|양파,대파|간장,고춧가루,다진 마늘|고기를 양념에 재워요;센 불에 볶다가 채소를 넣어요;고기 속까지 익었는지 확인해요
+제육볶음 정식|돼지고기,양파|대파,양배추|밥,고추장,고춧가루,다진 마늘|고기를 양념에 재워요;채소와 함께 볶아요;속까지 익혀 밥과 담아요
+돼지고기찌개|돼지고기|두부,애호박,양파|고춧가루,간장,다진 마늘|고기를 볶아요;물과 채소를 넣고 15분 끓여요;고기가 다 익으면 두부를 넣어요
+수육 보쌈|돼지고기|김치,상추|된장,다진 마늘|물에 된장과 마늘을 넣어요;덩어리 고기를 40분 넘게 삶아요;가운데가 익었는지 잘라 보고 썰어요
+소고기볶음|소고기|양파,버섯|간장,다진 마늘|고기를 양념에 재워요;센 불에 볶아요;채소를 넣고 마저 익혀요
+불고기덮밥|소고기,양파|버섯,당근|밥,간장,설탕,다진 마늘|고기를 양념에 재워요;채소와 함께 볶아 익혀요;밥 위에 얹고 국물은 적게 담아요
+소고기 등심구이|소고기|버섯,상추|소금|고기를 실온에 잠깐 둬요;팬에 속까지 익혀요;버섯과 채소를 곁들여요
+닭볶음탕|닭고기,감자|양파,당근,대파|고추장,고춧가루,간장|닭을 한 번 데쳐 헹궈요;양념과 물을 넣고 20분 끓여요;감자를 넣고 뼈 가까이까지 익혀요
+닭곰탕|닭고기|대파|다진 마늘,소금|닭을 40분 넘게 삶아요;살을 발라 국물에 다시 넣어요;간은 각자 조금만 해요
+닭조림|닭고기|감자,당근,양파|간장,다진 마늘|닭을 데쳐요;간장과 물을 넣고 졸여요;속까지 익었는지 확인해요
+닭찜|닭고기|감자,당근,양파|간장,다진 마늘|닭을 한 번 데쳐 헹궈요;간장과 물, 채소를 넣고 30분 졸여요;뼈 가까이까지 익었는지 확인해요
+닭구이|닭고기|양파,상추|소금|닭의 물기를 닦아요;중간 불에서 껍질부터 구워요;가장 두꺼운 곳까지 익었는지 잘라 확인해요
+닭죽|닭가슴살|당근,양파|밥,소금|닭가슴살을 완전히 삶아 찢어요;육수에 밥을 넣고 끓여요;퍼지면 간을 조금만 해요
+닭가슴살 현미 도시락|닭가슴살,브로콜리|당근,달걀|밥|닭가슴살을 속까지 익혀요;브로콜리를 데쳐요;현미밥과 함께 담아 식힌 뒤 냉장해요
+닭가슴살 샐러드|닭가슴살,양상추|오이,당근||닭가슴살을 속까지 익혀요;채소를 씻어 물기를 빼요;드레싱은 따로 내요
+닭가슴살 샌드위치|식빵,닭가슴살,양상추|오이||닭가슴살을 속까지 익혀요;채소 물기를 빼요;빵 사이에 넣고 소스는 조금만 발라요
+두부 샐러드|두부,양상추|오이,당근|간장|두부를 데쳐 식혀요;채소를 씻어 물기를 빼요;간장 드레싱은 조금만 뿌려요
+시금치·케일 샐러드|시금치|사과,오이||시금치를 여러 번 씻어요;살짝 데치거나 물기를 빼요;드레싱은 따로 내요
+시금치 된장국|시금치|두부,대파|된장|물에 된장을 조금만 풀어 끓여요;시금치를 씻어 넣어요;3분만 끓이고 불을 꺼요
+고등어구이 정식|고등어|무|밥|고등어 물기를 닦아요;중간 불에 앞뒤로 속까지 구워요;무를 곁들여요
+고등어조림|고등어,무|양파,대파|간장,고춧가루,다진 마늘|무를 깔고 고등어를 올려요;양념과 물을 부어요;20분 졸여 속까지 익혀요
+참치찌개|참치캔|두부,양파,김치|고춧가루,다진 마늘|양파와 물을 끓여요;기름을 뺀 참치를 넣어요;두부를 넣고 5분 끓여요
+참치죽|참치캔|당근,양파|밥,참기름|참치 기름을 빼요;밥과 물을 끓이다 채소를 넣어요;참치를 넣고 5분 더 끓여요
+주먹밥|김|참치캔,당근|밥,참기름|밥에 참기름을 조금 넣어요;속재료를 섞어요;손을 씻고 뭉쳐 바로 드세요
+김밥|김,달걀,당근,시금치|오이,참치캔|밥,참기름,소금|달걀과 채소를 익혀 식혀요;김 위에 밥을 얇게 펴요;말아서 두 시간 안에 드세요
+오트밀|오트밀,우유|바나나,블루베리||오트밀에 우유를 부어요;전자레인지나 냄비에 끓여요;과일을 올려요
+그릭요거트 볼|요거트,블루베리|바나나,오트밀||요거트를 그릇에 담아요;과일을 씻어 올려요;시럽 대신 과일로 단맛을 내요
+토스트|식빵|달걀,우유,바나나||식빵을 구워요;달걀을 올린다면 완전히 익혀요;잼이나 버터는 얇게 발라요
+군고구마|고구마|||고구마를 씻어요;오븐이나 에어프라이어 190도에서 40분쯤 구워요;젓가락이 쑥 들어가면 꺼내요
+과일 컵|사과|바나나,블루베리||과일을 깨끗이 씻어요;한입 크기로 썰어요;바로 드세요
+군만두|만두||식용유|기름을 얇게 두르고 만두를 올려요;물을 조금 붓고 뚜껑을 덮어 속까지 익혀요;간장은 조금만 찍어요`.split('\n').map(l=>{const [n,need,opt,st,how]=l.split('|'),a=x=>x?x.split(','):[];return {n,need:a(need),opt:a(opt),st:a(st),how:a(how&&how.replace(/,/g,'\u0001')).join('').replace(/\u0001/g,',').split(';')}});
+const RCT=Object.fromEntries(RC.map(r=>[r.n,r]));for(const r of RC)RCP[r.n]=r.need;
+/* 없을 때 바꿔 쓸 수 있는 재료 */
+const SUBS={돼지고기:['참치캔','닭가슴살','버섯'],소고기:['돼지고기','버섯','닭가슴살'],닭고기:['닭가슴살','두부'],닭가슴살:['두부','참치캔','달걀'],두부:['연두부','버섯'],연두부:['두부'],콩나물:['양배추','무'],애호박:['감자','버섯','양파'],양파:['대파','양배추'],대파:['양파'],당근:['애호박','양파'],무:['감자','양배추'],감자:['고구마','무'],버섯:['애호박','두부'],
+ 시금치:['상추','양배추','브로콜리'],브로콜리:['양배추','시금치'],양상추:['상추','양배추','오이'],달걀:['두부'],우유:['두유'],요거트:['우유'],블루베리:['바나나','사과'],사과:['바나나'],우동면:['소면','라면'],소면:['우동면'],고등어:['참치캔','황태'],황태:['참치캔'],어묵:['두부','버섯'],새우:['참치캔','닭가슴살'],참치캔:['두부','닭가슴살'],부침가루:['감자'],단호박:['고구마'],고구마:['단호박'],식빵:['밥'],김:['상추'],오이:['양배추'],오트밀:['밥']};
+/* 재료 하나에 든 알레르기 성분 */
+const SAL={간장:['대두','밀'],된장:['대두','밀'],고추장:['대두','밀'],참기름:['참깨'],식용유:['대두'],두유:['대두'],밥:[]};
+const ingAl=n=>{const i=ING.find(x=>x.n===n),A=[...(i?i.al:[]),...(SAL[n]||[])];return st.p.al.filter(a=>A.includes(a)||nrm(n)===nrm(a)||(ALLX[a]&&ALLX[a].re&&ALLX[a].re.test(n)))};
 const dstr=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
 const addDays=n=>{const t=new Date();t.setHours(0,0,0,0);t.setDate(t.getDate()+n);return dstr(t)};
 const dleft=v=>{if(!v)return null;const [y,mo,d]=v.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(y,mo-1,d)-t)/864e5)};
@@ -1736,7 +1901,7 @@ const KEY='oneulsiktak.v1';
 const condDay=()=>{const d=new Date(Date.now()-4*36e5);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const autoTime=()=>{const h=new Date().getHours();return h>=21||h<5?'night':h<11?'am':h<16?'noon':'eve'};
-const st={ob:'',p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],mode:[],time:autoTime(),off:0,rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],zone:'r',exp:{on:true,days:2},expDay:'',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
+const st={ob:'',p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],mode:[],time:autoTime(),off:0,rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],shop:[],zone:'r',exp:{on:true,days:2},expDay:'',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
 /* 화면 스타일 */
 const UIS={style:[['sprout','새싹 연두','linear-gradient(140deg,#2f5f17,#5a9a2c 55%,#8cc152)'],['forest','포레스트 그린','linear-gradient(140deg,#0f2a1f,#24503b 55%,#4f8a68)'],['navy','미드나잇 네이비','linear-gradient(140deg,#0f2340,#1f3f6e 55%,#3f6aa3)'],['wine','와인 레드','linear-gradient(140deg,#4a0d22,#7a1f3d 55%,#a3385a)']],
  bright:[['system','시스템 따라'],['light','라이트'],['dark','다크']],fs:[[1,'작게'],[1.125,'보통'],[1.25,'크게'],[1.4,'아주 크게']]};
@@ -1744,12 +1909,12 @@ const cleanUi=u=>{const o={bright:'system',fs:1.125,style:'sprout',v:2};if(u&&ty
 const applyUi=()=>{const r=document.documentElement,u=st.ui;if(u.bright==='system')delete r.dataset.bright;else r.dataset.bright=u.bright;r.dataset.style=u.style;r.style.setProperty('--fs',u.fs);const t=document.querySelector('meta[name=theme-color]');if(t&&document.body)t.content=getComputedStyle(document.body).backgroundColor};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyUi());
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st.p=Object.assign(st.p,s.p||{});st.ob=s.ob||'skip';st.fb=s.fb||{};st.mode=Array.isArray(s.mode)&&s.mode.length===1?s.mode:[];
-  if(s.view)st.view=s.view;if(Array.isArray(s.fridge))st.fridge=s.fridge;if(s.zone)st.zone=s.zone;if(s.exp)st.exp={on:s.exp.on!==false,days:[1,2,3].includes(s.exp.days)?s.exp.days:2};st.expDay=s.expDay||'';const SL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];st.rec=SL(s.rec);st.full=!!s.full;st.ui=cleanUi(s.ui);
+  if(s.view)st.view=s.view;if(Array.isArray(s.fridge))st.fridge=s.fridge;if(s.zone)st.zone=s.zone;if(s.exp)st.exp={on:s.exp.on!==false,days:[1,2,3].includes(s.exp.days)?s.exp.days:2};st.expDay=s.expDay||'';const SL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];st.rec=SL(s.rec);st.shop=SL(s.shop);st.full=!!s.full;st.ui=cleanUi(s.ui);
   if(s.day===condDay()){st.mood=s.mood||'';st.body=s.body||[];st.fine=!!s.fine&&!st.mood&&!st.body.length;st.mt=s.mt||'';}}}catch(e){}
 {const md=st.p.meds;if(md.statin){md.stat_u=true;delete md.statin}if(md.ccb){md.bp_u=true;delete md.ccb}
   st.p.until=st.p.until||{};st.p.drugs=st.p.drugs||[];st.p.conf=st.p.conf||{};for(const [k,[g]] of Object.entries(UNTIL)){const u=st.p.until[k];if(st.p[g][k]&&u&&dleft(u)<0){st.p[g][k]=false;delete st.p.until[k]}}}
 applyUi();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:st.p,fb:st.fb,mode:st.mode,day:condDay(),mood:st.mood,body:st.body,fine:st.fine,mt:st.mt,rec:st.rec,full:st.full,view:st.view,fridge:st.fridge,zone:st.zone,exp:st.exp,expDay:st.expDay,ob:st.ob,ui:st.ui}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:st.p,fb:st.fb,mode:st.mode,day:condDay(),mood:st.mood,body:st.body,fine:st.fine,mt:st.mt,rec:st.rec,full:st.full,view:st.view,fridge:st.fridge,shop:st.shop,zone:st.zone,exp:st.exp,expDay:st.expDay,ob:st.ob,ui:st.ui}))}catch(e){}};
 
 /* 페어링 점수: 하드 필터 → 층별 가감(상한) → 건강 '주의' 시 65점 상한 → 5점 반올림 */
 /* 소화불량일 때 부담이 되는 음식: 튀긴 음식은 '주의', 부침·지방 15g 이상·양이 많은 음식은 65점 상한 */
@@ -1757,24 +1922,25 @@ const DEEP=/튀김|덴푸라|텐동|탕수|강정|깐풍|깐쇼|라조기|유린
 function pair(m0,mods){
   const m=Object.assign({},m0,mods||{});
   const P=st.p,c=P.cond,md=P.meds,B=new Set(st.body),mood=st.mood,night=st.time==='night';
-  const L={h:[],b:[],m:[],c:[],f:[]},hard=[],flags=[];
+  const L={h:[],b:[],m:[],c:[]},hard=[],flags=[];
   const A=(l,v,why,lv)=>{if(!v)return;L[l].push([v,why]);if(lv)flags.push({l,lv,why,v})};
 
   const al=P.al.filter(a=>alHit(m,a)===2);
   if(al.length)hard.push(`알레르기 성분(${al.join('·')})이 들어 있어요.`);
-  const gfHard=[md.stat_sl&&'심바스타틴·로바스타틴',md.stat_u&&'고지혈증약',md.ccb_fn&&'펠로디핀·니페디핀',md.bp_u&&'혈압약',md.imsup&&'면역억제제'].filter(Boolean);
+  const gfHard=[md.stat_sl&&'심바스타틴·로바스타틴',md.stat_u&&'고지혈증약',md.ccb_fn&&'펠로디핀·니페디핀',md.bp_u&&'혈압약',md.imsup&&'면역억제제',md.gfa&&(P.drugs.filter(d=>drugKeys(d.n).includes('gfa')).map(d=>d.n).join('·')||'약')].filter(Boolean);
   if(m.gf&&gfHard.length)hard.push(`자몽은 복용 중인 ${gfHard.join('·')}의 혈중 농도를 크게 올릴 수 있어요.${(md.stat_u||md.bp_u)?' 성분을 모르셔서 가장 조심스러운 기준을 적용했어요.':''}`);
   const immune=c.immu||md.imsup;
   if(immune&&m.raw>=1)hard.push('면역이 떨어져 있을 때는 날음식이 식중독·감염 위험을 크게 높여요. 충분히 익힌 음식을 드세요.');
   else if(c.liver&&m.rs)hard.push('간질환이 있으면 날 해산물로 비브리오패혈증에 걸릴 위험이 커요. 특히 여름철 회·생굴은 피하세요.');
   if(c.rai&&m.iod>=2)hard.push('방사성요오드 치료 준비 중에는 해조류·해산물·멸치·다시마 육수처럼 요오드가 많은 음식을 피해야 해요.');
+  if(m.star&&(c.ckd||c.ckd_d))hard.push('스타프루트는 콩팥병이 있으면 신경 독성 위험이 있어 드시면 안 돼요.');
   if(m.tyr>=2&&md.maoi)hard.push('MAO 억제제 복용 중에는 숙성 치즈처럼 티라민이 많은 음식이 혈압을 급히 올릴 수 있어요.');
   if(P.etc.preg&&m.raw>=2)hard.push('임신 중에는 날음식을 피하는 게 좋아요.');
   else if(P.etc.preg&&m.merc>=2)hard.push('임신 중에는 수은이 많을 수 있는 대형 생선을 피하는 게 좋아요.');
   if(c.gout&&m.pu>=3)hard.push('퓨린이 매우 많아 통풍 발작 위험을 높일 수 있어요.');
 
   if(m.alc){if(Object.values(c).some(Boolean)||Object.values(md).some(Boolean)||P.drugs.length||P.etc.preg||B.has('hang'))hard.push('질환이 있거나 약을 드시거나 임신·숙취 상태라면 술은 피하세요.');else A('h',-35,'술은 끼니로 점수를 매기지 않아요. 오늘밥상은 음식만 추천해요.','orange')}
-  {const mb=P.al.filter(a=>alHit(m,a)===1);if(mb.length)A('h',-15,`알레르기 재료(${mb.join('·')})가 들었을 수 있어요. 이름만으로는 알 수 없으니 꼭 확인하세요.`,'orange')}
+  {const mb=P.al.filter(a=>alHit(m,a)===1),by={};for(const a of mb){const w=ALG.includes(a)&&hidWhy(m,a)||'이름만으로는 알 수 없어요.';(by[w]=by[w]||[]).push(a)}for(const w in by)A('h',-15,`알레르기 재료(${by[w].join('·')})가 들었을 수 있어요. ${w} 드시기 전에 꼭 확인하세요.`,'orange')}
   if(m.custom&&!m.kw&&!hasHealth())A('h',-1,'어떤 음식인지 알 수 없어 점수를 믿기 어려워요. 재료를 확인해 주세요.','orange');
   if(m.custom&&!m.kw&&hasHealth())A('h',-12,'이름만으로는 재료를 알 수 없어 알레르기·약·질환과 맞는지 확인하지 못했어요. 재료를 꼭 확인하세요.','orange');
   // ① 건강
@@ -1785,16 +1951,16 @@ function pair(m0,mods){
     else if(m.cat==='죽')A('h',-8,'죽은 흡수가 빨라 혈당이 빨리 오를 수 있어요. 양을 줄이고 단백질 반찬을 곁들이세요.','grey');
     else if(m.cb===1)A('h',-3,'탄수화물이 적지 않아요. 밥·면 양을 조절하세요.','grey');
     else if(!m.drink&&!(md.sglt2&&m.lc))A('h',5,'밥·면 위주의 메뉴보다 당 부담이 적어요');
-    if(m.fib>=2)A('h',7,'식이섬유가 넉넉해 혈당이 천천히 오르게 도와요');
+    if(m.fib>=2)A('h',7,'식이섬유가 넉넉해 혈당 관리 식단에 자주 쓰여요');
   }
   if(c.htn){
-    if(m.na>=3)A('h',-20,'나트륨이 많은 메뉴예요.','orange');else if(m.na===2)A('h',-5,'나트륨이 조금 있는 편이에요.');else if(!m.drink&&!md.lith)A('h',7,'나트륨이 적은 편이라 혈압 부담이 덜해요');
-    if(m.k>=2&&!c.ckd&&!c.ckd_d&&!md.raas&&!md.ksp&&!md.bp_u&&!md.imsup)A('h',5,'칼륨이 들어 있어 나트륨 배출을 도와요');
+    if(m.na>=3)A('h',-20,'나트륨이 많은 메뉴예요.','orange');else if(m.na===2)A('h',-5,'나트륨이 조금 있는 편이에요.');else if(!m.drink&&!md.lith)A('h',7,'나트륨이 적은 편이에요');
+    if(m.k>=2&&!c.ckd&&!c.ckd_d&&!md.raas&&!md.ksp&&!md.bp_u&&!md.imsup)A('h',5,'칼륨이 들어 있는 재료를 썼어요');
   }
   if(c.ldl){
     if(m.fat>=3)A('h',-20,'포화지방이 많은 메뉴예요.','orange');else if(m.fat===2)A('h',-5,'지방이 조금 있는 편이에요.');
     if(m.oil>=3)A('h',-8,'기름에 튀긴 음식이에요. 구이·찜이 더 나아요.','grey');
-    if(m.om&&!(m.oil>=3))A('h',7,'오메가3가 들어 있어 기름진 고기 대신 먹기 좋아요');if(m.fib>=2&&!c.dm)A('h',5,'식이섬유가 넉넉해 콜레스테롤 관리에 도움이 돼요');
+    if(m.om&&!(m.oil>=3))A('h',7,'오메가3가 들어 있어 기름진 고기 대신 먹기 좋아요');if(m.fib>=2&&!c.dm)A('h',5,'식이섬유가 넉넉해 콜레스테롤 관리 식단에 자주 쓰여요');
   }
   if(c.tg){
     if(m.su>=3||m.fru)A('h',-20,'당·정제 탄수화물이 많아 중성지방을 올릴 수 있어요.','orange');else if(m.su===2||m.cb===2)A('h',-8,'정제 탄수화물이 많아 중성지방을 올릴 수 있어요. 밥·면 양을 줄이세요.','grey');
@@ -1828,11 +1994,32 @@ function pair(m0,mods){
   if(c.liver){if(m.raw>=1&&!m.rs&&!immune)A('h',-15,'간질환이 있으면 날음식은 감염 위험이 커요. 익혀 드세요.','orange');
     if(m.na>=3)A('h',-7,'복수가 있다면 염분을 줄여야 해요.','grey')}
   if(c.rai&&m.iod===1)A('h',-15,'달걀노른자·유제품·가공식품에도 요오드가 있어요. 치료 준비 중에는 피하는 게 좋아요.','orange');
-  if(m.gf&&!gfHard.length&&(md.stat_a||md.ccb_am))A('h',-20,`자몽은 복용 중인 ${md.stat_a?'아토르바스타틴':'암로디핀'}의 농도를 올릴 수 있어요. 많이 드시지 마세요.`,'orange');
+  // 자몽: 약마다 정도가 달라, 근거가 약하더라도 '걸리는 점 없음'으로 두지 않는다
+  if(m.gf&&!gfHard.length){
+    if(md.warf)A('h',-25,'자몽은 와파린의 작용을 키워 출혈 위험을 높일 수 있어요. 드시기 전에 의사·약사와 상의하세요.','orange');
+    if(md.stat_a||md.ccb_am)A('h',-20,`자몽은 복용 중인 ${md.stat_a?'아토르바스타틴':'암로디핀'}의 농도를 올릴 수 있어요. 많이 드시지 마세요.`,'orange');
+    if(md.gfc)A('h',-20,'자몽은 복용 중인 약의 농도나 효과를 바꿀 수 있어요. 드시기 전에 약사에게 확인하세요.','orange');
+    if(md.noac)A('h',-8,'자몽이 NOAC 농도에 영향을 줄 수 있어요. 많은 양은 피하고 약사에게 확인하세요.','grey');
+    if(md.levo)A('h',-5,'자몽은 갑상선호르몬제 흡수를 늦출 수 있어요. 약과 시간을 띄우세요.','grey');
+    if(xDrug().length)A('h',-15,'자몽은 여러 약과 부딪혀요. 음식 궁합을 확인하지 못한 약이 있으니 약사에게 먼저 물어보세요.','orange')}
+  if(md.warf){
+    if(m.nat)A('h',-30,'청국장·낫토는 비타민 K가 매우 많고 발효균이 몸속에서도 비타민 K를 만들어 와파린 효과를 떨어뜨릴 수 있어요. 피하는 게 좋아요.','orange');
+    if(m.cran)A('h',-20,'크랜베리는 와파린의 작용을 키워 출혈 위험을 높일 수 있어요. 드시기 전에 의사·약사와 상의하세요.','orange');
+    if(m.gins>=2)A('h',-20,'인삼·홍삼은 와파린 효과를 떨어뜨릴 수 있어요. 드시기 전에 의사·약사와 상의하세요.','orange');else if(m.gins)A('h',-4,'인삼이 들어가요. 와파린을 드신다면 인삼은 덜어 내고 드세요.','grey')}
+  if(m.lic&&(c.htn||c.hf||md.dig))A('h',-20,'감초는 혈압을 올리고 칼륨을 떨어뜨릴 수 있어요. 많이 드시지 마세요.','orange');
+  if(md.fexo&&(m.gf||JUICE.test(nrm(m.n))))A('h',-20,'과일주스는 펙소페나딘의 흡수를 떨어뜨려요. 약은 물과 드시고 주스는 4시간 이상 띄우세요.','orange');
+  if(md.theo&&m.caf>=2)A('h',-15,'카페인은 테오필린의 부작용(두근거림·불면)을 키울 수 있어요.','orange');
+  if(md.inh&&(m.tyr>=2||HISTA.test(m.n)))A('h',-20,'이소니아지드 복용 중에는 참치·고등어 같은 등푸른 생선이나 숙성 치즈·젓갈을 먹고 두통·홍조가 생길 수 있어요. 피하는 게 좋아요.','orange');else if(md.inh&&m.tyr===1)A('h',-5,'발효·숙성 재료가 들어 있어요. 이소니아지드 복용 중에는 많이 드시지 마세요.','grey');
+  if(md.ldopa&&(m.pro>=3||(m.nu&&m.nu.pro>=20)))A('h',-6,'단백질이 많은 식사는 레보도파 흡수를 줄일 수 있어요. 약 드시는 시간과 띄우세요.','grey');
+  if(md.dig&&m.fib>=3)A('h',-4,'식이섬유가 아주 많은 식사는 디곡신 흡수를 줄일 수 있어요. 약과 시간을 띄우세요.','grey');
+  if(md.levo&&(m.caf>=2||/두유/.test(m.n)))A('h',-5,'커피·차·두유는 갑상선호르몬제 흡수를 줄여요. 약 드시고 30~60분 뒤에 드세요.','grey');
+  if(md.iron&&(m.caf>=2||(m.al.includes('우유')&&(m.drink||/우유|요거트|치즈/.test(m.n)))))A('h',-5,'커피·차·유제품은 철분제 흡수를 줄여요. 2시간 이상 띄우세요.','grey');
+  if(md.bis&&st.time==='am'&&(m.caf||m.al.includes('우유')||m.drink))A('h',-5,'먹는 골다공증약은 물로만 드시고, 다른 음료와 음식은 30~60분 뒤에 드세요.','grey');
+  if((md.abx||md.maoi)&&m.caf>=2)A('h',-5,md.maoi?'카페인이 혈압을 올릴 수 있어요. MAO 억제제 복용 중에는 줄이세요.':'일부 퀴놀론 항생제는 카페인이 몸에 오래 남게 해요. 커피를 줄이세요.','grey');
   if(md.sglt2&&m.lc)A('h',-5,'SGLT2 억제제 복용 중에는 탄수화물을 거의 끊은 식사가 이어지면 케톤산증 위험이 있어요. 밥을 조금 곁들이세요.','grey');
   if(md.lith&&m.caf>=3)A('h',-5,'카페인 양이 갑자기 바뀌면 리튬 농도가 흔들릴 수 있어요. 평소 마시던 만큼만.','grey');
-  if(md.abx&&m.al.includes('우유'))A('h',-5,'항생제 복용 앞뒤 2시간은 유제품을 피하세요.','grey');
-  if(md.warf&&m.vk>=3)A('h',-10,'비타민 K가 많아요. 와파린 복용 중에는 평소 먹던 양보다 갑자기 늘리지 마세요.','orange');else if(md.warf&&m.vk===2)A('h',-4,'채소가 들어 있어요. 비타민 K는 매일 비슷한 양으로 드세요.','grey');
+  if(md.abx&&m.al.includes('우유')){const milk=/우유|요거트|요구르트|치즈|라떼|라씨/.test(m.n);A('h',milk?-15:-5,'우유·치즈·요거트는 항생제 흡수를 떨어뜨려요. 약 드시기 앞뒤 2시간은 피하세요.',milk?'orange':'grey')}
+  if(md.warf&&m.vk>=3&&!m.nat)A('h',-10,'비타민 K가 많아요. 와파린 복용 중에는 평소 먹던 양보다 갑자기 늘리지 마세요.','orange');if(md.warf&&m.vk===2)A('h',-4,'채소가 들어 있어요. 비타민 K는 매일 비슷한 양으로 드세요.','grey');
   // 질환이 없어도 적용하는 일반 기준
   if(!c.htn&&!c.ckd&&!c.ckd_d&&!c.hf&&m.na>=3)A('h',-4,'한 끼 나트륨이 많은 편이에요');
   if(!c.ldl&&m.fat>=3)A('h',-4,'포화지방이 많은 편이에요');
@@ -1864,13 +2051,13 @@ function pair(m0,mods){
     if(m.sp>=2)A('b',-15,'맵고 자극적이라 위에 부담이 돼요.','orange');
     if(m.gas)A('b',-12,'가스가 차기 쉬운 재료라 속이 더부룩할 수 있어요.','grey');if(m.big&&m.cat!=='죽')A('b',-6,'양과 열량이 많아 소화에 부담이 될 수 있어요.','grey');
     if(m.carb)A('b',-10,'탄산은 더부룩함을 키울 수 있어요.','grey');if(m.raw)A('b',-5,'날음식이라 약해진 속에 부담이 될 수 있어요')}
-  if(B.has('drain')){A('b',m.energy?10:0,'든든하게 먹어 떨어진 기운을 채워 줘요');A('b',m.pro>=2?5:0,'단백질이 지친 몸의 회복을 도와요');
+  if(B.has('drain')){A('b',m.energy?10:0,'든든하게 먹어 떨어진 기운을 채워 줘요');A('b',m.pro>=2?5:0,'단백질이 들어 있어 지친 날 챙기기 좋아요');
     if(m.su>=3)A('b',-10,'당이 많은 음식은 잠깐 기운이 나도 금방 더 처질 수 있어요.','grey')}
-  if(B.has('gym')){A('b',m.pro>=3?12:m.pro===2?5:0,'단백질이 운동으로 지친 근육의 회복을 도와요');if(m.fat>=3||m.oil>=2)A('b',-8,'지방이 많아 회복식으로는 무거워요','grey')}
+  if(B.has('gym')){A('b',m.pro>=3?12:m.pro===2?5:0,'단백질이 들어 있어 운동 뒤에 챙기기 좋아요');if(m.fat>=3||m.oil>=2)A('b',-8,'지방이 많아 회복식으로는 무거워요','grey')}
   if(B.has('period')){A('b',m.fe>=2?10:0,'철분이 들어 있어 생리 중에 부족해지기 쉬운 철분을 채워 줘요');A('b',m.warm?5:0,'따뜻해서 배를 편하게 해 줘요');if(m.na>=3)A('b',-5,'짠 음식은 붓기를 키울 수 있어요');
     if(m.caf)A('b',-10,'카페인은 생리통이나 붓기에 부담이 될 수 있어요.','grey')}
   if(B.has('sleep')){if(m.caf)A('b',-20,'카페인은 잠드는 것을 방해해요.','orange');
-    if(m.fat>=3||m.oil>=2)A('b',-10,'무거운 음식은 잠자리를 불편하게 할 수 있어요.','grey');A('b',m.light&&!(m.sp>=2)?8:0,'가벼워서 속이 편한 채로 잠들기 좋아요');if(m.sp>=2)A('b',-8,'매운 음식은 속을 자극해 잠을 방해할 수 있어요.','grey')}
+    if(m.fat>=3||m.oil>=2)A('b',-10,'무거운 음식은 잠자리를 불편하게 할 수 있어요.','grey');A('b',m.light&&!(m.sp>=2)?8:0,'가벼워서 자기 전에 부담이 적어요');if(m.sp>=2)A('b',-8,'매운 음식은 속을 자극해 잠을 방해할 수 있어요.','grey')}
   if(B.has('noap')){A('b',m.refresh?12:0,'산뜻한 맛이 입맛을 돋워 줘요');A('b',m.soft?5:0,'부드러워서 입맛이 없어도 넘기기 편해요');
     if(!m.refresh&&!m.soft&&!(m.oil>=2)){if(FRESH.test(m.n)||(m.cat==='샐러드'&&!/튀김|감자|마카로니/.test(m.n)))A('b',9,'산뜻한 맛이 입맛을 돋워 줘요');else if(['국물','면'].includes(m.cat)&&CLEAR.test(m.n)&&!(m.sp>=2))A('b',7,'개운한 국물이 입맛을 돋워 줘요')}}
 
@@ -1895,9 +2082,6 @@ function pair(m0,mods){
   if(st.time==='am'){A('c',m.soft||m.light?3:0,'속이 편해서 아침에 먹기 좋아요');if(m.fat>=3||m.sp>=2||m.oil>=2||m.cat==='회'||m.cat==='야식'||m.shell||(m.meat&&!m.seaf&&(m.cat==='구이'||m.cat==='요리')))A('c',-9,'아침에 먹기에는 부담스러울 수 있어요','grey')}
   if(night&&m.big)A('c',-10,'양과 열량이 많아 밤에 먹기에는 부담이 돼요.','grey');
   if(m.drink&&st.time!=='night')A('c',-6,'식사가 아닌 음료예요');
-  // ⑤ 내 평가
-  const fv=st.fb[m0.n]||0;if(fv)A('f',fv*5,fv>0?'지난번에 좋았다고 표시한 음식이에요':'지난번에 별로였다고 표시한 음식이에요');
-
   const tot={};let raw=BASE;
   for(const [k,,up,dn] of LAYERS){const s=L[k].reduce((a,x)=>a+x[0],0);tot[k]=Math.max(-dn,Math.min(up,s));raw+=tot[k]}
   const capped=flags.some(f=>f.l==='h'&&f.lv==='orange');
@@ -1911,9 +2095,12 @@ function pair(m0,mods){
   const R={orange:2,grey:1};
   flags.sort((a,b)=>R[b.lv]-R[a.lv]||a.v-b.v);
   const P5={};for(const k in L)for(const [v,w] of L[k])P5[w]=PRIN[prinOf(k,v,w)];
-  const pos=[];for(const k of ['h','b','m','c','f'])for(const [v,w] of L[k])if(v>=3&&!pos.includes(w))pos.push([v,w]);
+  const pos=[];for(const k of ['h','b','m','c'])for(const [v,w] of L[k])if(v>=3&&!pos.includes(w))pos.push([v,w]);
   pos.sort((a,b)=>b[0]-a[0]);
-  return {m:m0,hard,L,P5,tot,raw,sc,capped,lim,slowCap,flags,worst:flags[0],pos:[...new Set(pos.map(x=>x[1]))]};
+  /* 건강 적합도와 오늘 컨디션 적합도는 따로 계산한다. 내 취향은 어느 점수에도 넣지 않는다 */
+  const fit=(v,up,dn,cap)=>Math.max(0,Math.min(cap?65:100,Math.round((75+(v>=0?Math.min(1,v/up)*25:v/dn*75))/5)*5));
+  const fh=fit(tot.h,15,40,capped),fc=fit(tot.b+tot.m+tot.c,20,40,slowCap||flags.some(f=>f.l!=='h'&&f.lv==='orange'));
+  return {m:m0,hard,L,P5,tot,raw,sc,fh,fc,capped,lim,slowCap,flags,worst:flags[0],pos:[...new Set(pos.map(x=>x[1]))]};
 }
 
 function tipsFor(m){const c=st.p.cond,t=[],mod={};
@@ -1946,13 +2133,20 @@ const ODD=/죽순|콩나물찜|건갈치|껍데기|로스$|복죽|복찜|모래�
 function recList(all){return recBy(all,st.mode)}
 function recBy(all,mode){
   const d=today(),mo=new Date().getMonth(),chilly=(mo>=10||mo<=2)&&!st.body.includes('noap');   // 11~3월에는 콩국수·냉면 같은 찬 음식을 뒤로
-  const pool=all.filter(e=>!e.hard.length&&mealOK(e.m)&&!(e.worst&&e.worst.lv==='orange')&&!e.m.nx&&!(st.p.etc.veg&&e.m.mq)&&!(st.p.etc.veg&&e.m.meat)
+  let pool=all.filter(e=>!e.hard.length&&mealOK(e.m)&&!(e.worst&&e.worst.lv==='orange')&&!e.m.nx&&!(st.fb[e.m.n]<0)&&!(st.p.etc.veg&&e.m.mq)&&!(st.p.etc.veg&&e.m.meat)
     &&(!mode.length||mode.some(x=>e.m.modes.includes(x))));
-  pool.forEach(e=>e.r=e.raw+hash(e.m.n+d)*2+(e.m.db?0:2)-(ODD.test(e.m.n)?6:0)-(chilly&&e.m.cold&&e.m.cat!=='샐러드'?6:0)-(thin(e.m)?5:0));
-  return spread(pool.sort((a,b)=>b.r-a.r))}
+  // 낯선 음식은 다른 것이 넉넉할 때 자동 추천에서 뺀다(검색에는 나온다)
+  const usual=pool.filter(e=>!ODD.test(e.m.n));if(usual.length>=40)pool=usual;
+  pool.forEach(e=>e.r=e.raw+hash(e.m.n+d)*2+(e.m.db?0:2)+(st.fb[e.m.n]>0?6:0)-(ODD.test(e.m.n)?6:0)-(chilly&&e.m.cold&&e.m.cat!=='샐러드'?6:0)-(thin(e.m)?5:0));
+  return rank(pool,e=>e.r)}
+/* 순위는 언제나 화면에 보이는 점수 순서. 취향·계절·이름 섞기는 같은 점수 안에서만 순서를 정한다 */
+function rank(L,key){const g=new Map(),out=[];for(const e of L)(g.get(e.sc)||g.set(e.sc,[]).get(e.sc)).push(e);
+  for(const s of [...g.keys()].sort((a,b)=>b-a))out.push(...spread(vary(g.get(s).sort((a,b)=>key(b)-key(a))),out));
+  /* 앞쪽 12개에 비슷한 음식(죽·매운탕 등)이 몰리면 순서를 바꾸지 않고 넘치는 것만 뺀다 */
+  const c={},r=[];for(const e of out){const k=r.length<12&&(e.m.n.match(KIND)||[])[0];if(k&&(c[k]=(c[k]||0)+1)>4)continue;r.push(e)}return r}
 /* 같은 분류가 잇따라 나오지 않게 섞는다 */
-function spread(pool){const out=[],rest=pool.slice();
-  while(rest.length){const used=new Set(out.slice(-2).map(e=>e.m.cat));
+function spread(pool,prev=[]){const out=[],rest=pool.slice();
+  while(rest.length){const used=new Set([...prev.slice(-2),...out].slice(-2).map(e=>e.m.cat));
     const i=rest.findIndex(e=>!used.has(e.m.cat));out.push(rest.splice(i<0?0:i,1)[0])}
   return out}
 
@@ -1967,7 +2161,7 @@ function explain(e){
   if(e.hard.length)return '';
   const T5=prinTot(e),mask=hasHealth()&&!why,by={};
   for(const [k] of LAYERS)for(const [v,w] of e.L[k]){const q=prinOf(k,v,w);(by[q]=by[q]||[]).push([v,mask&&k==='h'?(v>0?'내 건강 정보와 잘 맞는 편이에요.':'내 건강 정보 때문에 주의가 필요해요.'):w])}
-  const rows=Object.entries(PRIN).filter(([k])=>k!=='f'||e.L.f.length).map(([k,name])=>{const v=T5[k],w=Math.min(50,Math.abs(v)/40*50);
+  const rows=Object.entries(PRIN).map(([k,name])=>{const v=T5[k],w=Math.min(50,Math.abs(v)/40*50);
     const t=[...new Set((by[k]||[]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])).map(x=>x[1]))].slice(0,3);
     return `<div class="ppr"><div><b>${name}</b><span class="v ${v>0?'pv':v<0?'mv':'z'}">${v>0?'+':v<0?'−':''}${Math.abs(v)}</span></div><span class="track" aria-hidden="true">${v?`<i class="${v>0?'p':'m'}" style="width:${w}%"></i>`:''}</span><small>${t.length?t.map(esc).join('<br>'):'오늘은 더하거나 뺄 점이 없어요'}</small></div>`}).join('');
   return `<details${exOpen?' open':''}><summary>왜 이 점수?</summary>
@@ -1979,12 +2173,13 @@ function drinkLine(){const B=new Set(st.body),P=st.p,c=P.cond,d=P.meds,sweet=c.d
   if(c.hf||c.ckd_d)return '물 조금씩 (안내받은 하루 수분량 안에서)';
   if(c.rai)return '생수나 보리차';
   if(B.has('hang'))return elec?'물이나 연한 보리차':sweet?'무가당 이온음료나 보리차':'꿀물이나 이온음료';
-  if(B.has('cold'))return d.warf||d.noac?(sweet?'따뜻한 물이나 보리차':'따뜻한 유자차'):c.ckd?'따뜻한 보리차':sweet?'무가당 생강차':'따뜻한 생강차·유자차';
+  if(B.has('cold'))return d.warf||d.noac?(sweet?'따뜻한 물이나 보리차':'따뜻한 보리차'):c.ckd?'따뜻한 보리차':sweet?'무가당 생강차':gfAny(d)||d.gfa?'따뜻한 생강차':'따뜻한 생강차·유자차';
   if(B.has('indig'))return sweet||c.gerd?'따뜻한 보리차':'따뜻한 매실차나 보리차';
   if(B.has('sleep')||st.time==='night')return cham?'따뜻한 보리차 (카페인 없음)':'디카페인 캐모마일 차';
   if(B.has('period'))return sweet||c.ckd?'따뜻한 보리차':'따뜻한 대추차';
   return '보리차나 물'}
 
+const gfAny=md=>['stat_sl','stat_a','stat_u','ccb_fn','ccb_am','bp_u','imsup','gfa','gfc'].some(k=>md[k]);
 function notices(){
   const P=st.p,c=P.cond,md=P.meds,out=[],u=k=>P.until[k]?` (${P.until[k].slice(5).replace('-','/')}까지)`:'';
   if(md.levo&&st.time==='am')out.push(['⏰','갑상선호르몬제는 아침 공복에 물과 드시고 30~60분 뒤에 식사하세요. 커피·두유는 그 뒤에, 칼슘·철분제는 4시간 띄우세요.']);
@@ -1998,8 +2193,17 @@ function notices(){
   if(md.lith)out.push(['🧂','리튬 복용 중에는 염분·수분·카페인을 평소 양으로 유지하세요. 갑자기 싱겁게 먹거나 땀을 많이 흘리면 혈중 농도가 오를 수 있어요.'+(c.htn?' 저염 가점은 꺼 두었어요.':'')]);
   if(md.warf)out.push(['🥬','와파린은 비타민K를 끊는 게 아니라 매일 비슷하게 드시는 게 중요해요. 청국장·케일 녹즙을 한 번에 많이 먹는 날은 피하세요.']);
   if(md.maoi)out.push(['🚫','MAO 억제제·리네졸리드 복용 중에는 숙성 치즈, 젓갈, 삭힌 홍어, 생맥주를 피하고 김치·된장·간장·고추장은 많이 드시지 마세요.']);
-  if(md.noac)out.push(['✅','NOAC은 와파린과 달리 비타민K 음식을 따로 조절하지 않아도 돼요.']);
-  if(md.stat_r)out.push(['✅','로수바·프라바·피타바스타틴은 자몽 영향이 거의 없어요.']);
+  if(md.noac)out.push(['ℹ️','NOAC은 와파린과 달리 비타민K 음식을 따로 조절하도록 안내하지 않아요. 자렐토 15·20mg은 식사와 함께 드세요.']);
+  if(md.stat_r)out.push(['ℹ️','로수바·프라바·피타바스타틴은 자몽 영향이 적은 것으로 알려져 있어요. 다른 약도 드시면 약사에게 확인하세요.']);
+  if(md.warf)out.push(['🚫','와파린 복용 중에는 자몽·크랜베리·인삼·홍삼과 술이 약 효과를 바꿀 수 있어요. 건강식품도 드시기 전에 의사·약사와 상의하세요.']);
+  if(gfAny(md))out.push(['🍊','복용 중인 약은 자몽(주스·에이드·차 포함)과 부딪힐 수 있어요. 시간을 띄워도 영향이 남으니 약사에게 확인하세요.']);
+  if(md.hypo)out.push(['⏰','인슐린·설폰요소제는 끼니를 거르면 저혈당이 올 수 있어요. 식사 시간을 지키고, 식은땀·떨림이 있으면 바로 당분을 드세요.']);
+  if(md.bis)out.push(['⏰','먹는 골다공증약은 아침 공복에 물 한 컵과 드시고, 30~60분 동안 눕거나 먹지 마세요.']);
+  if(md.iron)out.push(['⏰','철분제는 커피·차·유제품과 2시간 이상 띄우세요.']);
+  if(md.theo)out.push(['☕','테오필린 복용 중에는 커피·에너지음료를 줄이세요.']);
+  if(md.ldopa)out.push(['⏰','레보도파는 고기·생선처럼 단백질이 많은 식사와 시간을 띄우는 것이 좋아요. 식단은 의료진과 정하세요.']);
+  if(md.inh)out.push(['🚫','이소니아지드 복용 중에는 숙성 치즈, 젓갈, 참치·고등어 같은 등푸른 생선을 피하세요.']);
+  if(md.fexo)out.push(['💧','펙소페나딘은 과일주스 말고 물과 드세요.']);
   if(!out.length)return '';
   return `<div class="nts"><h3>약·질환 때문에 챙길 것</h3><ul>${out.map(([i,t])=>`<li><span aria-hidden="true">${i}</span><span>${esc(t)}</span></li>`).join('')}</ul></div>`}
 
@@ -2007,15 +2211,17 @@ function fridgeState(all){
   const live=st.fridge.filter(x=>{const n=dleft(x.d);return n===null||n>=0});
   const have=new Set([...STAPLE,...live.map(x=>x.n)]);
   const soonest=n=>{const ds=live.filter(x=>x.n===n).map(x=>dleft(x.d)).filter(x=>x!==null);return ds.length?Math.min(...ds):null};
-  const cook=[],near=[];let blocked=0;
-  for(const [mn,need] of Object.entries(RCP)){const e=all.find(x=>x.m.n===mn);if(!e)continue;
+  const cook=[],near=[];let blocked=0;const own=n=>have.has(n)&&!ingAl(n).length;
+  for(const r of RC){const e=all.find(x=>x.m.n===r.n);if(!e)continue;
     if(st.p.etc.veg&&(e.m.meat||e.m.mq))continue;
-    const miss=need.filter(x=>!have.has(x));
-    if(miss.length===0){if(e.hard.length){blocked++;continue}
-      const urg=need.map(n=>[n,soonest(n)]).filter(([,d])=>d!==null&&d<=2).sort((a,b)=>a[1]-b[1]);
-      cook.push({e,need,urg,k:e.raw+(urg.length?Math.max(2,6-urg[0][1]*2):0)})}
-    else if(miss.length===1&&!e.hard.length)near.push({e,miss:miss[0]})}
-  cook.sort((a,b)=>b.k-a.k);near.sort((a,b)=>b.e.raw-a.e.raw);
+    const miss=r.need.filter(x=>!have.has(x)),hit=r.need.length-miss.length;if(!hit)continue;
+    if(!miss.length&&(e.hard.length||r.need.some(x=>ingAl(x).length))){blocked++;continue}
+    if(e.hard.length||r.need.some(x=>ingAl(x).length))continue;
+    const urg=r.need.map(n=>[n,soonest(n)]).filter(([,d])=>d!==null&&d<=2).sort((a,b)=>a[1]-b[1]);
+    if(!miss.length)cook.push({e,need:r.need,opt:r.opt.filter(own),urg,k:e.raw+(urg.length?20-urg[0][1]*4:0)});
+    else if(miss.length<=2&&e.sc>=50)near.push({e,miss,urg,sub:miss.map(x=>{const o=(SUBS[x]||[]).filter(y=>!ingAl(y).length&&!r.need.includes(y));return {n:x,own:o.find(own)||'',o:o.slice(0,2)}}),k:(miss.every(x=>(SUBS[x]||[]).some(y=>own(y)&&!r.need.includes(y)))?40:0)-miss.length*20+(urg.length?10:0)+e.raw/100})}
+  // 만들 수 있는 메뉴는 점수 순(같은 점수면 급한 재료 먼저), 아쉬운 메뉴는 부족한 재료가 적은 순
+  cook.sort((a,b)=>b.e.sc-a.e.sc||b.k-a.k);near.sort((a,b)=>a.miss.length-b.miss.length||b.e.sc-a.e.sc||b.k-a.k);
   return {live,cook,near,blocked}}
 
 const INGSYN={계란:'달걀',쇠고기:'소고기',파:'대파',돼지:'돼지고기',닭:'닭고기',호박:'애호박'};
@@ -2048,7 +2254,7 @@ function setNone(g){const P=st.p,c=P.conf;
   c[g]='none';if(g==='meds')c.medsAt=dstr(new Date())}
 const noneChip=g=>`<button class="chip none" data-none="${g}" aria-pressed="${st.p.conf[g]==='none'}">없어요</button>`;
 const OBS=[
- {k:'intro',t:'먼저 30초만 알려 주세요',l:'건강 정보와 오늘 컨디션을 알려 주시면, 피해야 할 음식을 먼저 걸러 내고 나에게 맞는 점수를 보여 드려요.'},
+ {k:'intro',t:'알레르기·복용약·질환까지 보고 오늘 음식을 골라드려요',l:'30초만 알려 주세요. 피해야 할 음식을 먼저 걸러 내고, 나에게 맞는 점수를 보여 드려요.'},
  {k:'al',t:'음식 알레르기가 있나요?',l:'검색해서 고르거나 직접 넣어 주세요. 고른 성분이 든 메뉴는 \'위험\'으로 표시돼요.'},
  {k:'meds',t:'매일 드시는 약이 있나요?',l:'약 이름(상품명·성분명)으로 검색해 주세요. 자몽·비타민K·칼륨처럼 음식과 부딪히는 약만 따로 봐요.'},
  {k:'cond',t:'진단받은 질환이 있나요?',l:'검색해서 모두 골라 주세요. 임신 중이거나 채식이면 아래 \'그 밖에\'에서 골라 주세요.'},
@@ -2268,22 +2474,32 @@ function reasons(e,n,open){const r=[],mask=!open&&hasHealth();
   const bad=e.flags.some(f=>f.l==='h'),pos=[...new Set(e.pos.map(t=>mask&&hs.has(t)?(bad?'':'내 건강 정보와 잘 맞는 편이에요.'):t))].filter(Boolean);
   or.forEach(t=>r.push(['no','!',t,pn(t)]));pos.slice(0,Math.max(1,n-or.length)).forEach(t=>r.push(['','✓',t,pn(t)]));gr.forEach(t=>r.push(['no','!',t,pn(t)]));
   return r.slice(0,Math.max(n,or.length))}
-const okList=(e,n,open)=>{const r=reasons(e,n,open);return `<ul class="ok">${(r.length?r:[['','✓','지금 상태에서 특별히 걸리는 점이 없어요.']]).map(([c,i,t,p])=>`<li class="${c}"><b aria-hidden="true">${i}</b><span>${p?`<strong>${p}</strong> · `:''}${esc(t)}</span></li>`).join('')}</ul>`};
+const okList=(e,n,open)=>{const r=reasons(e,n,open);return `<ul class="ok">${(r.length?r:[['','✓',hasHealth()?'입력하신 정보로는 확인된 주의점이 없어요. 모든 상호작용을 확인한 것은 아니에요.':'등록된 기준으로는 확인된 주의점이 없어요. 건강 정보를 넣으면 더 자세히 봐요.']]).map(([c,i,t,p])=>`<li class="${c}"><b aria-hidden="true">${i}</b><span>${p?`<strong>${p}</strong> · `:''}${esc(t)}</span></li>`).join('')}</ul>`};
+/* 음식·음료 수는 앱 어디서나 이 값을 쓴다 */
+const FOODN=MENU.length.toLocaleString();
+/* 자료값이 실제 조리보다 낮아 설명과 어긋나면 숫자 대신 등급을 적는다(국물을 뺐거나 간을 하기 전 값이 섞여 있음) */
+function nuLine(m){const N=m.nu,lv=(v,a,b)=>v>=b?3:v>=a?2:1,T=[];let est=0;
+  const one=(l,v,u,tag,a,b,min)=>{if((tag||0)>=min&&tag>lv(v,a,b)){est=1;T.push(`${l} ${tag>=3?'많은 편':'보통 이상'}*`)}else T.push(`${l} ${v.toLocaleString()}${u}`)};
+  one('나트륨',N.na,'mg',m.na,600,1300,2);one('당류',N.sug,'g',m.su,10,20,3);one('포화지방',N.sat,'g',m.fat,5,10,2);
+  return `<p class="nu">1인분 약 ${N.g}g · ${T.join(' · ')} (식약처 영양성분DB)${est?'<br>* 자료값이 국물·양념을 뺀 듯 낮아서, 일반적인 조리법에 맞춰 더 조심스럽게 봤어요.':''}${N.kcal>=1000?'<br>자료의 1인분 양이 큰 편이에요. 덜어 드시면 수치도 그만큼 줄어요.':''}</p>`}
 const meta=m=>`<span class="tg"><span>${esc(catl(m))}</span>${m.nu?`<span>${m.nu.kcal}kcal</span>`:''}${needRice(m)?'<span>밥 곁들이기</span>':''}${canCook.has(m.n)?'<span>냉장고 재료로 가능</span>':''}</span>`;
+/* 세 가지를 따로 보여 준다: 건강 · 오늘 컨디션 · 내 취향(점수에 넣지 않음) */
+const fitBox=(e,fv)=>`<div class="fits"><div><span>건강 적합도</span><b class="${band(e.fh)[0]}">${e.fh}</b><small>${hasHealth()?'내 건강 정보':'일반 영양 기준'}</small></div><div><span>오늘 컨디션</span><b class="${band(e.fc)[0]}">${e.fc}</b><small>${condSet()?'컨디션·끼니':'끼니만 반영'}</small></div><div><span>내 취향</span><b class="t">${fv>0?'👍':fv<0?'👎':'–'}</b><small>${fv>0?'좋았어요':fv<0?'추천에서 빼요':'평가 전'}</small></div></div>`;
 function mainCard(e,o={}){const m=e.m,hard=e.hard.length,tip=withTip(e),fv=st.fb[m.n]||0,al=st.p.al.length;
   const inner=`<span class="til" aria-hidden="true">${emo(m)}</span><span class="pt"><b>${esc(m.n)}</b>${meta(m)}${o.open?'<span class="more">자세히 보기 ›</span>':''}</span>${ringL(e)}`;
   const warn=hard||e.flags.some(f=>f.lv==='orange');
   return `<article class="pk${hard?' hard':''}" id="pk"><div class="pe">${o.eb}</div>
     ${o.open?`<button class="pm" data-open="${esc(m.n)}">${inner}</button>`:`<div class="pm">${inner}</div>`}
     <div class="wy"><h2>${hard?'왜 위험한가요?':warn?'조심할 점이 있어요':'왜 이 점수예요?'}</h2>${o.open?'':'<button class="lk" data-nav="how">추천 원칙 ›</button>'}</div>
-    ${okList(e,why?6:3,why)}
+    ${hard?'':fitBox(e,fv)}${okList(e,why?6:3,why)}
     ${hasHealth()&&(secret(e)||al||st.p.etc.veg)?`<button class="lk whyb" data-why="1" aria-expanded="${why}">${why?'이유 가리기':'건강 관련 이유 보기 ›'}</button>`:''}
     ${tip?`<p class="tip">${esc(tip.t.join(', '))} → <b>${tip.sc}점 ${band(tip.sc)[1]}</b></p>`:''}
     ${m.custom?`<p class="est">${m.kw?'등록되지 않은 음식이라 이름으로 특성을 추정했어요. 결과가 대략적일 수 있어요.':'등록되지 않은 음식이고 이름에서 단서를 찾지 못해 일반적인 한 끼로 가정했어요.'}${m.al.length?` 추정 알레르기: ${esc(m.al.join('·'))}.`:''}${al?' 알레르기 성분은 원재료를 꼭 확인하세요.':''}</p>`:''}
     ${xAl().length||xDrug().length?`<p class="est">⚠️ ${[xAl().length&&'직접 넣은 알레르기는 음식 이름으로만 확인해요. 원재료를 꼭 확인하세요.',xDrug().length&&'음식과의 궁합을 확인하지 못한 약이 있어요. 약사에게 물어보세요.'].filter(Boolean).join(' ')}</p>`:''}
     ${!m.custom&&(al||st.p.etc.veg)?!why?'<p class="est">원재료를 꼭 확인하세요.</p>':`<p class="est">${hidden(m).map(esc).join(' ')} 알레르기 성분은 메뉴 이름과 일반적인 조리법으로 추정했어요. 원재료를 꼭 확인하세요.</p>`:''}
+    <p class="est med">참고용 정보이며 의료기기가 아니에요.${hasHealth()?' 약이나 질환이 있으면 드시기 전에 의사·약사와 상담하세요.':''}</p>
     ${o.open?`<div class="btns"><button class="btn g" data-next="1">다른 음식 보기</button><button class="btn" data-share="${esc(m.n)}">공유하기</button></div>`
-     :`${m.nu?`<p class="nu">1인분 약 ${m.nu.g}g · 나트륨 ${m.nu.na.toLocaleString()}mg · 당류 ${m.nu.sug}g · 포화지방 ${m.nu.sat}g (식약처 영양성분DB)${m.nu.kcal>=1000?'<br>자료의 1인분 양이 큰 편이에요. 덜어 드시면 수치도 그만큼 줄어요.':''}</p>`:''}
+     :`${m.nu?nuLine(m):''}
       ${hard?'<button class="btn w" data-other="1">다른 음식 보기</button>':`<div class="btns"><button class="btn g" data-other="1">다른 음식 보기</button><button class="btn" data-share="${esc(m.n)}">공유하기</button></div>`}
       ${hard?'':`<div class="fb"><span>먹어 봤다면</span><button data-fb="${esc(m.n)}" data-v="1" aria-pressed="${fv>0}">좋았어요</button><button data-fb="${esc(m.n)}" data-v="-1" aria-pressed="${fv<0}">별로였어요</button></div>
       ${explain(e).replace('<details','<details class="ex"').replace('왜 이 점수?','점수 자세히 보기')}`}`}</article>`}
@@ -2295,11 +2511,11 @@ function railNav(el){const max=el.scrollWidth-el.clientWidth-4;document.querySel
 const banners=()=>{const P=st.p,k=P.cond.ckd||P.cond.ckd_d?`<div class="banner">만성콩팥병은 병기와 투석 여부에 따라 식사 기준(특히 단백질·수분)이 정반대가 될 수 있어요. 점수는 주의할 음식을 가리는 참고용이며, 식단은 담당 의료진·영양사와 정해 주세요.</div>`:'',h=k+notices();
   return missingBox()+(h?`<details class="care"${careOpen?' open':''}><summary>내 건강 정보에 따른 주의 안내 보기</summary>${h}</details>`:'')};
 let careOpen=false;
-document.addEventListener('toggle',e=>{const L=e.target.classList;if(L&&L.contains('care'))careOpen=e.target.open;if(L&&L.contains('ex'))exOpen=e.target.open},true);
+document.addEventListener('toggle',e=>{const L=e.target.classList;if(L&&L.contains('care'))careOpen=e.target.open;if(L&&L.contains('ex'))exOpen=e.target.open;if(L&&L.contains('act'))actOpen[e.target.open?'add':'delete'](e.target.dataset.act)},true);
 
 /* 음식 먼저 */
-const hero=(food,{back,cat}={})=>`${top_('음식 먼저',{back:!!food||back||cat,right:food||cat||back?bsel('time'):''})}${food||cat||back?'':`<div class="h1r"><h1>오늘 뭐 드세요?</h1>${bsel('time')}</div>`}
-  <form class="sbox" id="qf">${I.find}<input id="q" type="text" enterkeyhint="search" placeholder="음식 이름 검색" autocomplete="off" aria-label="음식 이름 검색" value="${esc(food||'')}"><button type="button" class="clr" id="clr" aria-label="지우기" ${food?'':'hidden'}>×</button></form>
+const hero=(food,{back,cat}={})=>`${top_('음식 먼저',{back:!!food||back||cat,right:food||cat||back?bsel('time'):''})}${food||cat||back?'':`<div class="h1r"><h1>오늘 뭐 드세요?</h1>${bsel('time')}</div><p class="sub" id="lead">알레르기·복용약·질환까지 보고 오늘 음식을 골라드려요</p>`}
+  <form class="sbox" id="qf">${I.find}<input id="q" type="text" enterkeyhint="search" placeholder="음식 이름·증상 검색" autocomplete="off" aria-label="음식 이름 검색" value="${esc(food||'')}"><button type="button" class="clr" id="clr" aria-label="지우기" ${food?'':'hidden'}>×</button></form>
   <div class="acts">${VOICE?`<button class="sbtn" id="voice">${I.mic}음성 검색</button>`:''}<button class="sbtn" id="catb" aria-pressed="${!!cat}">${I.grid}분류/상황별 검색</button></div>`;
 function renderFoodHome(all){const recs=recList(all),L=recs.filter((x,i)=>!i||x.sc>=70).slice(0,15),k=L.length?st.off%L.length:0,e=L[k],R=st.rec;
   return hero()+mineCard()+(R.length?`<section class="sec"><details class="rc"><summary><span class="ic">${I.clock}</span><span class="rt"><b>최근 검색한 음식</b><small>${esc(R.slice(0,3).join(' · '))}</small></span><span class="sub">${R.length} ›</span></summary><div class="chips">${R.map(n=>`<button class="chip" data-open="${esc(n)}">${esc(n)}</button>`).join('')}</div></details></section>`
@@ -2307,14 +2523,14 @@ function renderFoodHome(all){const recs=recList(all),L=recs.filter((x,i)=>!i||x.
    +`<section class="sec"><div class="sh"><h2>오늘의 추천</h2>${bsel('mode')}</div><p class="sub" style="margin:-4px 0 10px">${stateTxt()} 기준</p>${e?`<button class="rec" data-open="${esc(e.m.n)}"><span class="bdg">🍽 오늘의 밥상 추천${k?` · ${k+1}번째`:''}</span><span class="bd"><span aria-hidden="true">${emo(e.m)}</span><span><small>${esc(catl(e.m))}</small><b>${esc(e.m.n)}</b><small>궁합 ${e.sc}점 · ${band(e.sc)[1]}</small></span></span>${okList(e,1)}<span class="more">자세히 보기 ›</span></button>${L.length>1?'<button class="btn g" data-more="1">다른 음식 보기</button>':''}`:'<div class="calm">조건에 맞는 메뉴가 없어요.</div>'}</section>`}
 function betterRows(e,recs){const m=e.m;if(m.drink)return `<section class="sec"><div class="calm">대신 <b>${esc(drinkLine())}</b> 어떠세요?</div></section>`;
   const used=new Set([m.n]),out=[],add=(eb,x)=>{if(x&&!used.has(x.m.n)){used.add(x.m.n);out.push(row(x,eb))}},ok=x=>!used.has(x.m.n)&&(e.hard.length||x.sc>e.sc);
-  const best=f=>recs.filter(x=>ok(x)&&f(x.m)).sort((a,b)=>b.r-a.r)[0];
+  const best=f=>recs.find(x=>ok(x)&&f(x.m));
   if(CATL[m.cat])add(`같은 ${catl(m)} 중에`,best(x=>x.cat===m.cat));add('더 가볍게',best(x=>x.light));add('오늘 가장 잘 맞는',best(()=>true));
   return out.length?`<section class="sec"><div class="sh"><h2>더 잘 맞는 메뉴</h2></div>${out.join('')}</section>`:''}
 /* 다른 음식 보기: 검색한 음식에서 시작해 오늘의 추천 15위까지 차례로 넘긴다. 위험한 음식은 다시 돌아오지 않는다 */
 const otherList=from=>{const L=recList(evalAll()).slice(0,15).map(e=>e.m.n).filter(n=>n!==from);return pair(getM(from)).hard.length?L:[from,...L]};
 function renderFood1(all,r){const e=pair(getM(r.f)),recs=recList(all),open=st.full,rk=r.from&&r.from!==r.f?recs.findIndex(x=>x.m.n===r.f)+1:0;
   return hero(r.f)+mineCard(1)+
-   `${r.note?`<p class="nt">${esc(r.note)}</p>`:''}${banners()}${mainCard(e,{eb:`오늘 ${TIME.find(t=>t[0]===st.time)[1]}으로 먹는다면${rk?` · 추천 ${rk}위`:''}${condSet()?'':'<span class="nc">컨디션 미반영</span>'}`})}${betterRows(e,recs)}
+   `${r.note?`<p class="nt">${esc(r.note)}</p>`:''}${banners()}${mainCard(e,{eb:`오늘 ${TIME.find(t=>t[0]===st.time)[1]}으로 먹는다면${rk?` · 추천 ${rk}위`:''}${condSet()?'':'<span class="nc">컨디션 미반영</span>'}`})}${e.hard.length?'':actBox(e)}${betterRows(e,recs)}
    <button class="btn g w" data-full="1" aria-expanded="${open}">${open?'추천 순위 접기':'오늘의 추천 순위 보기 (20)'}</button>${open?`<div style="margin-top:10px">${recs.slice(0,20).map((x,i)=>row(x,`${i+1}위`)).join('')}</div>`:''}`}
 
 /* 분류·상황 → 세부 분류 → 음식 */
@@ -2327,7 +2543,7 @@ function subsOf(tab,key){const L=pkBase(tab,key),g=new Map(),put=(k,m)=>(g.get(k
     const et=g.get('그 밖에');if(et){g.delete('그 밖에');g.set('그 밖에',et)}}
   return [...g].filter(x=>x[1].length)}
 function renderCat(r){const tab=r.cat,defs=tab==='sit'?PSIT:PCAT;
-  return hero('',{cat:1})+`<div class="cats" id="cats"><div class="sh" style="margin:0"><h2>${tab==='sit'?'상황으로':'분류로'} 고르기</h2><small>음식 ${MENU.filter(m=>!m.drink).length}종</small></div>
+  return hero('',{cat:1})+`<div class="cats" id="cats"><div class="sh" style="margin:0"><h2>${tab==='sit'?'상황으로':'분류로'} 고르기</h2><small>음식·음료 ${FOODN}종</small></div>
    <div class="pseg"><button data-ptab="cat" aria-pressed="${tab!=='sit'}">분류</button><button data-ptab="sit" aria-pressed="${tab==='sit'}">상황</button></div>
    <div class="pgrid">${defs.map(d=>{const n=pkBase(tab,d[0]).length;return n?`<button class="ptile" data-pk="${d[0]}" aria-expanded="false" aria-haspopup="dialog"><span aria-hidden="true">${d[1]}</span><b>${d[2]}</b><small>${n}</small></button>`:''}).join('')}</div>
    <p class="nt" style="text-align:center">${tab==='sit'?'상황을':'분류를'} 누르면 말풍선에서 음식을 고를 수 있어요</p></div>`}
@@ -2342,7 +2558,12 @@ function openTip(btn){const was=btn.getAttribute('aria-expanded')==='true';close
   const box=$('#cats'),t=document.createElement('div');t.className='ptip';t.dataset.key=btn.dataset.pk;t.innerHTML=tipHTML(cur().cat,btn.dataset.pk,null);box.appendChild(t);
   const p=box.getBoundingClientRect(),b=btn.getBoundingClientRect(),cx=b.left-p.left+b.width/2,w=Math.min(300,p.width-12),l=Math.max(5,Math.min(p.width-w-7,cx-w/2));
   t.style.cssText=`width:${w}px;left:${l}px;top:${b.bottom-p.top+6}px;--ax:${Math.max(18,Math.min(w-18,cx-l))}px`;roomTip(t)}
-function openFood(q0){const q=q0.trim();if(!q)return;const f=findMenu(q),m=f?f.m:inferMenu(q);
+/* 음식 대신 증상을 적은 경우: 컨디션에 넣고 맞는 음식으로 보낸다 */
+const symHit=q=>{const y=symOf(q);return y&&!MENU.some(m=>mNames(m).includes(nrm(q)))?y:null};
+function goSym(k){const m=MOOD.some(x=>x[0]===k),l=(m?MOOD:BODY).find(x=>x[0]===k);st.fine=false;if(m)st.mood=k;else if(!st.body.includes(k))st.body=[...st.body,k];st.mt=autoTime();st.off=0;save();foc='';nav({v:'user'});toast(`오늘 컨디션에 '${l[2]}'을(를) 넣고 맞는 음식을 찾았어요`)}
+const SOSTXT='음식으로 넘길 증상이 아닐 수 있어요. 가슴 통증·호흡 곤란·의식 저하·심한 알레르기 반응은 바로 119에 연락하세요.';
+function openFood(q0){const q=q0.trim();if(!q)return;const y=symHit(q);if(y){if(y.k)return goSym(y.k);nav({v:'food'});$('#q').value=q;$('#clr').hidden=false;return sgOpen($('#q'))}
+  const f=findMenu(q),m=f?f.m:inferMenu(q);
   const note=!f||(f.how==='exact'&&nrm(q)===nrm(m.n))?'':`"${q}" → ${m.n}${f.how==='typo'?' (오타를 고쳐 찾았어요)':'(으)로 찾았어요'}`;
   st.rec=[m.n,...st.rec.filter(x=>x!==m.n)].slice(0,12);nav({v:'food',f:m.n,note})}
 
@@ -2358,8 +2579,8 @@ const KIND=/매운탕|회덮밥|스테이크|죽$|전골|샌드위치|샐러드|
 function vary(L){const c={},a=[],b=[];for(const e of L){const k=(e.m.n.match(KIND)||[])[0];if(k&&(c[k]=(c[k]||0)+1)>3)b.push(e);else a.push(e)}return a.concat(b)}
 const NORAW=['hang','cold','indig','drain','sleep','period'];   // 몸이 약해진 날에는 날음식을 권하지 않는다
 function condRecs(recs,ks){if(!ks.length)return [];const raw=st.body.some(k=>NORAW.includes(k));
-  return spread(vary(recs.filter(e=>e.sc>=70&&!(raw&&e.m.raw>=2)).map(e=>{const h=helps(e.m,ks);if(!h.length)return null;const w=h.map(x=>x[2]).filter(t=>e.pos.includes(t));
-    return {...e,help:h.map(x=>x[0]),cr:e.r+(ks.length>1?h.length*8:h[0][1]),pos:[...new Set([...w,...e.pos])]}}).filter(Boolean).sort((a,b)=>b.cr-a.cr)))}
+  return rank(recs.filter(e=>e.sc>=70&&!(raw&&e.m.raw>=2)).map(e=>{const h=helps(e.m,ks);if(!h.length)return null;const w=h.map(x=>x[2]).filter(t=>e.pos.includes(t));
+    return {...e,help:h.map(x=>x[0]),cr:e.r+(ks.length>1?h.length*8:h[0][1]),pos:[...new Set([...w,...e.pos])]}}).filter(Boolean),e=>e.cr)}
 function renderUser(all){const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK){focK=ck;foc=''}
   const base=recBy(all,[]),ks=foc?[foc]:cl.map(x=>x[0]),fit=condRecs(base,ks),recs=fit.length?fit:base,n=recs.length,nm=k=>cl.find(x=>x[0]===k)[2],what=foc?nm(foc):cl.map(x=>x[2]).join('·');
   const key=JSON.stringify([ck,foc,st.time,st.p]);if(key!==uoK){uoK=key;uo=0}
@@ -2370,12 +2591,40 @@ function renderUser(all){const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK
   return top_('내 건강 먼저')+`<div class="h1r"><h1>지금 어떠세요?</h1>${bsel('time')}</div><p class="sub">고르는 대로 추천이 바로 바뀌어요.</p>
    <section class="mine" aria-label="오늘 컨디션">${condPick()}</section>
    ${banners()}
-   ${ws.length?rail('warns','오늘 피할 음식',`${ws.length}개 · 옆으로 넘겨 보세요`,ws.map(x=>mini(x,{alt:alt(x),neg:1})).join('')):any?'<div class="calm" style="margin-top:14px">오늘은 특별히 피할 음식이 없어요.</div>':''}
+   ${ws.length?rail('warns','오늘 피할 음식',`${ws.length}개 · 옆으로 넘겨 보세요`,ws.map(x=>mini(x,{alt:alt(x),neg:1})).join('')):any?'<div class="calm" style="margin-top:14px">등록된 기준으로는 오늘 꼭 피할 음식을 찾지 못했어요. 새로운 증상이나 약이 있으면 확인해 주세요.</div>':''}
    <div class="sh" style="margin-top:20px"><h2>지금 잘 맞는 한 끼</h2>${cl.length>1?bsel('foc'):''}</div>
    <p class="sub" style="margin:-4px 0 10px" id="fwhy">${!cl.length?(st.fine?'내 건강 정보와 끼니에 맞춰 골랐어요.':'컨디션을 고르면 그 컨디션에 도움이 되는 음식을 보여 드려요.'):fit.length?`내 건강 정보를 먼저 보고, <b>${what}</b>에 도움이 되는 음식을 골랐어요.`:`내 건강 정보와 <b>${what}</b>에 함께 맞는 음식을 찾지 못해, 건강 정보에 맞는 음식을 보여 드려요.`}</p>
    ${e?mainCard(e,{eb:`${e.help?e.help.map(nm).join('·')+'에 도움':'오늘은 이 한 끼'}${i?` · ${i+1}위`:''}`,open:1}):'<div class="calm" style="margin-top:14px">조건에 맞는 메뉴가 없어요.</div>'}
    ${n>1?rail('recs',fit.length?(foc||cl.length===1?`${what}에 도움이 되는 음식`:'컨디션에 도움이 되는 음식'):'오늘의 추천',`${Math.min(n,15)}개 · 옆으로 넘겨 보세요`,recs.slice(0,15).map((x,i)=>mini(x,{eb:`${i+1}위`})).join('')):''}
    <p class="sub" style="margin-top:16px">곁들일 음료: <b style="color:var(--ink)">${esc(drinkLine())}</b></p>`}
+
+/* 장보기 목록: '샀어요'를 누르면 냉장고로 옮긴다 */
+const shopBox=()=>st.shop.length?`<section class="sec shop"><div class="sh"><h2>장보기 목록</h2><small>${st.shop.length}개</small></div><ul>${st.shop.map(n=>`<li><b>${esc(n)}</b>${ingAl(n).length?'<span class="al">위험</span>':''}<button class="btn g" data-bought="${esc(n)}">샀어요</button><button class="rm" data-shopx="${esc(n)}" aria-label="${esc(n)} 빼기">×</button></li>`).join('')}</ul></section>`:'';
+function shopAdd(L){const add=L.filter(n=>n&&!st.shop.includes(n));st.shop=[...st.shop,...add].slice(0,60);save();render();toast(add.length?`장보기 목록에 ${add.length}개를 담았어요. 내 냉장고 탭에서 볼 수 있어요`:'이미 장보기 목록에 있어요')}
+function bought(n){st.shop=st.shop.filter(x=>x!==n);const i=ING.find(x=>x.n===n);if(i){const z=i.q==='f'||(!i.r&&i.f)?'f':'r',d=z==='r'?i.r:i.f,o=st.fridge.find(x=>x.z===z&&x.n===n);if(o)o.d=d?addDays(d):'';else st.fridge.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n,z,t:'ing',d:d?addDays(d):''})}
+  save();render();toast(i?`${n}을(를) 냉장고에 넣었어요. 소비기한을 확인해 주세요`:'장보기 목록에서 뺐어요')}
+
+/* 추천 다음 할 일: 재료·장보기 · 조리법 · 배달/외식 확인 · 편의점/마트 확인 */
+const HOME=/^(가오리|가자미|갈치|고등어|굴비|꽁치|낙지|닭고기|닭|대구|도미|동태|돼지고기|돼지갈비|두부|버섯|병어|북어|삼치|새우|소고기|양파|연근|오징어|우엉|임연수|조기|주꾸미|코다리|콩나물|김치|감자|고구마|애호박|호박|가지|무|시금치|배추|아욱|근대|냉이|미역|바지락|조개|홍합|전복|우거지|시래기|표고버섯|느타리버섯|브로콜리|당근|장어|연어|참치|명태|오리)$/;
+const STY=[[/된장국$/,['두부','대파'],['된장','다진 마늘'],'물에 된장을 조금만 풀어 끓여요;재료를 넣고 속까지 익혀요;간을 더하기 전에 맛을 먼저 보세요'],[/조림$/,['무','양파','대파'],['간장','고춧가루','다진 마늘'],'재료를 냄비에 담고 양념과 물을 넣어요;중간 불에서 졸여 속까지 익혀요;양념 국물은 적게 담아요'],[/볶음$/,['양파','당근','대파'],['간장','식용유','다진 마늘'],'재료를 한입 크기로 썰어요;기름을 조금만 두르고 볶아 속까지 익혀요;간장은 마지막에 조금만 넣어요'],[/구이$/,[],['소금'],'재료의 물기를 닦아요;중간 불에서 앞뒤로 속까지 익혀요;소금 대신 레몬이나 채소를 곁들여요'],
+ [/찜$/,['양파','대파'],['간장','다진 마늘'],'재료를 손질해 찜기나 냄비에 담아요;뚜껑을 덮고 속까지 익혀요;양념장은 따로 내어 조금만 드세요'],[/무침$/,['오이','양파'],['고춧가루','참기름','다진 마늘'],'재료를 깨끗이 씻거나 데쳐요;물기를 꼭 짜요;양념을 조금씩 넣어 무쳐요'],[/전$/,['부침가루','달걀'],['식용유'],'재료를 얇게 썰어 반죽을 입혀요;기름을 얇게 두르고 속까지 익혀요;키친타월로 기름을 덜어요'],[/찌개$/,['두부','양파','대파'],['고춧가루','간장','다진 마늘'],'재료와 물을 냄비에 넣고 끓여요;속까지 익으면 두부와 대파를 넣어요;간은 마지막에 조금만 해요'],[/국$/,['무','대파'],['간장','다진 마늘'],'재료와 물을 넣고 끓여요;속까지 익으면 대파와 마늘을 넣어요;간은 싱겁게 해요'],[/죽$/,['당근','양파'],['밥','참기름','소금'],'재료를 잘게 썰어 완전히 익혀요;밥과 물을 넣고 저어 가며 끓여요;퍼지면 간을 조금만 해요']];
+function recipe(m){if(RCT[m.n])return RCT[m.n];for(const [re,opt,sts,how] of STY){if(!re.test(m.n))continue;const x=m.n.replace(re,'').trim();return HOME.test(x)?{n:m.n,need:[x],opt:opt.filter(y=>y!==x),st:sts,how:how.split(';'),gen:1}:null}return null}
+/* 음식 특성과 내 정보에 맞춘 확인 목록. 알레르기·약 이름은 화면에 드러내지 않는다 */
+function checks(m){const c=st.p.cond,md=st.p.meds,o=[],s=[],al=st.p.al.length,na=m.na>=2,raw=(c.immu||md.imsup||st.p.etc.preg||c.liver);
+  if(al){o.push('내 알레르기 재료가 육수·양념·고명에 들어가는지 묻고, 주문 요청란에도 적기');o.push('같은 기름이나 도구로 알레르기 재료를 조리하는지 물어보기');s.push('뒷면 원재료명과 “알레르기 유발물질” 표시에서 내 알레르기 성분 찾기');s.push('“같은 시설에서 제조” 문구까지 확인하기')}
+  else s.push('뒷면 원재료명과 “알레르기 유발물질” 표시 확인하기');
+  if(m.drink){o.push('시럽·설탕을 빼거나 줄여 달라고 하기');s.push('영양성분표에서 당류와 카페인 확인하기')}
+  else{if(m.cat==='국물'||m.cat==='면')o.push('덜 짜게 요청하고 국물은 절반 넘게 남기기');else if(na)o.push('소스·양념은 따로 받아 찍어 먹기');
+    if(m.sp>=2)o.push('맵기는 가장 약한 단계로 요청하기');if(m.oil>=2||m.fat>=3)o.push('튀김옷·기름 부분은 덜어 내고 채소 반찬 곁들이기');if(m.cb>=1||m.su>=2)o.push(c.dm||c.tg?'밥·면은 2/3만 담아 달라고 하기':'밥·면은 먹을 만큼만 덜기');
+    if(m.raw)o.push('날 재료는 받은 즉시 먹고 남기지 않기');else o.push('받으면 속까지 뜨거운지 확인하고, 미지근하면 다시 데우기');o.push('두 시간 안에 먹고, 남으면 바로 냉장하기');
+    s.push('나트륨이 1일 기준치의 40%를 넘으면 나눠 먹거나 국물·소스 남기기');if(raw)s.push('바로 먹는 제품도 속까지 데워 먹기');s.push('소비기한과 냉장 보관 상태 확인하기')}
+  if(gfAny(md)||md.gfa||md.warf)s.push('음료·드레싱에 자몽이 들었는지 확인하기');
+  return {o,s}}
+const actOpen=new Set();
+const actBox=e=>{const m=e.m,r=recipe(m),{o,s}=checks(m),box=(k,t,h)=>`<details class="act" data-act="${k}"${actOpen.has(k)?' open':''}><summary>${t}</summary>${h}</details>`,li=L=>`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  const have=new Set(st.fridge.filter(x=>dleft(x.d)===null||dleft(x.d)>=0).map(x=>x.n)),it=(n,x='')=>{const w=ingAl(n).length;return `<li>${have.has(n)?'✓ ':''}<b>${esc(n)}</b>${x}${have.has(n)?' <small>냉장고에 있음</small>':''}${w?' <em>내 알레르기 재료 · 빼거나 바꾸세요</em>':''}</li>`};
+  const buy=r?r.need.filter(n=>!have.has(n)&&!ingAl(n).length):[];
+  return `<section class="sec acts2"><div class="sh"><h2>먹기로 했다면</h2></div>${r?box('ing',`🛒 재료와 장보기${buy.length?` · 살 것 ${buy.length}개`:''}`,`<ul>${r.need.map(n=>it(n)).join('')}${r.opt.map(n=>it(n,' <small>있으면 좋아요</small>')).join('')}</ul>${r.st.length?`<p>기본 양념: ${r.st.map(n=>esc(n)+(ingAl(n).length?' ⚠️':'')).join(', ')}${r.st.some(n=>ingAl(n).length)?' <em>⚠️ 내 알레르기 성분이 들었을 수 있어요</em>':''}</p>`:''}${buy.length?`<button class="btn g w" data-shop="${esc(buy.join(','))}">없는 재료 장보기에 담기</button>`:'<p>꼭 필요한 재료는 더 살 것이 없어요.</p>'}`)+box('how','🍳 간단 조리법',`<ol>${r.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p>${r.gen?'이름을 바탕으로 정리한 일반적인 조리 순서예요. ':''}양과 간은 내 상태에 맞게 줄이세요.</p>`):''}${box('ord',m.drink?'☕ 주문할 때 확인':'🛵 배달·외식할 때 확인',li(o))}${box('cvs','🏪 편의점·마트에서 확인',li(s))}</section>`};
 
 /* 내 냉장고 */
 const zoneSeg=()=>[['r','냉장'],['f','냉동']].map(([k,l])=>`<button data-zone="${k}" aria-selected="${st.zone===k}">${l} ${st.fridge.filter(x=>x.z===k).length}</button>`).join('');
@@ -2391,34 +2640,34 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
    <div class="btns fadds">${Z.map(([k,l])=>`<button class="btn" data-fropen="${k}">+ ${l}에 추가</button>`).join('')}</div>
    ${over.length?`<button class="fover" data-fover="${over[0].z}">⚠️ 소비기한 지난 것 ${over.length}개 (${esc(over.slice(0,2).map(x=>x.n).join(', '))}${over.length>2?' 등':''}) · 눌러서 확인</button>`:''}
    ${fview?`<div class="fbox">${mine.length?`<ul class="items">${items}</ul><p class="nt">소비기한은 넣은 날 기준 예시 값이니 포장에 적힌 날짜로 고쳐 주세요.</p>`:`<p class="nt">${zn}칸이 비어 있어요.</p>`}</div>`:''}`;
-  if(!n)return head+box;
-  const F=fridgeState(all),ck=F.cook.slice(0,8),dishes=F.live.filter(x=>x.t==='dish').map(x=>({x,e:pair(getM(x.n))}));
-  return head+box+statePill()+banners()
-   +(ck.length?rail('cook','지금 만들 수 있는 메뉴',`${F.cook.length}개 · 점수와 임박 재료 순`,ck.map(({e,need,urg})=>mini(e,{noWhy:!e.worst,uses:`재료: <b>${need.map(esc).join('·')}</b>${urg.length?` · <b>${esc(urg[0][0])}</b> ${urg[0][1]===0?'오늘까지':'D-'+urg[0][1]}`:''}`})).join(''))
-     :`<section class="sec"><div class="sh"><h2>지금 만들 수 있는 메뉴</h2></div><div class="calm">지금 재료로 바로 만들 메뉴가 없어요.${F.near.length?' 아래 "하나만 더 있으면"을 참고해 보세요.':''}</div></section>`)
-   +(F.cook.length>8?`<p class="nt">이 밖에 ${F.cook.slice(8).map(c=>esc(c.e.m.n)).join(', ')}도 만들 수 있어요.</p>`:'')
+  if(!n)return head+box+shopBox();
+  const F=fridgeState(all),ck=F.cook.slice(0,12),dishes=F.live.filter(x=>x.t==='dish').map(x=>({x,e:pair(getM(x.n))}));
+  return head+box+shopBox()+statePill()+banners()
+   +(ck.length?rail('cook','지금 만들 수 있는 메뉴',`${F.cook.length}개 · 점수와 임박 재료 순`,ck.map(({e,need,opt,urg})=>mini(e,{noWhy:!e.worst,uses:`재료: <b>${need.map(esc).join('·')}</b>${opt.length?` + ${opt.slice(0,3).map(esc).join('·')}`:''}${urg.length?` · <b>${esc(urg[0][0])}</b> ${urg[0][1]===0?'오늘까지':'D-'+urg[0][1]}`:''}`})).join(''))
+     :`<section class="sec"><div class="sh"><h2>지금 만들 수 있는 메뉴</h2></div><div class="calm">지금 재료로 바로 만들 메뉴가 없어요.${F.near.length?' 아래 "조금만 더 있으면"에서 부족한 재료와 바꿔 쓸 재료를 확인해 보세요.':''}</div></section>`)
+   +(F.cook.length>12?`<p class="nt">이 밖에 ${F.cook.slice(12).map(c=>esc(c.e.m.n)).join(', ')}도 만들 수 있어요.</p>`:'')
    +(F.blocked?`<p class="nt">알레르기·약·질환 기준에 걸린 메뉴 ${F.blocked}개는 뺐어요.</p>`:'')
    +(dishes.length?rail('dishes','바로 먹을 수 있는 음식','',dishes.map(({x,e})=>mini(e,{uses:`${x.z==='r'?'냉장':'냉동'}칸 · ${ddTxt(dleft(x.d))[1]}`})).join('')):'')
-   +(F.near.length?`<section class="sec"><div class="sh"><h2>하나만 더 있으면</h2><small>장 볼 때 참고하세요</small></div><ul class="near">${F.near.slice(0,5).map(({e,miss})=>`<li><button data-open="${esc(e.m.n)}"><b>${esc(e.m.n)}</b><span>${esc(miss)}만 있으면 · ${e.sc}점</span></button></li>`).join('')}</ul></section>`:'')
-   +`<p class="nt">밥과 기본 양념(간장·된장·고추장)은 늘 있다고 보고 계산해요.</p>`}
+   +(F.near.length?`<section class="sec"><div class="sh"><h2>조금만 더 있으면</h2><small>부족한 재료 · 바꿔 쓸 재료</small></div><ul class="near">${F.near.slice(0,8).map(({e,miss,sub})=>`<li><button data-open="${esc(e.m.n)}"><b>${esc(e.m.n)}</b><span>${e.sc}점</span></button><p>부족: <b>${miss.map(esc).join('·')}</b>${sub.filter(x=>x.own||x.o.length).map(x=>x.own?` · ${esc(x.n)} 대신 냉장고의 <b>${esc(x.own)}</b>`:` · ${esc(x.n)} 대신 ${x.o.map(esc).join('·')}`).join('')}</p><button class="lk" data-shop="${esc(miss.join(','))}">장보기에 담기</button></li>`).join('')}</ul></section>`:'')
+   +`<p class="nt">밥과 기본 양념(간장·된장·고추장·고춧가루·식용유·참기름·마늘 등)은 늘 있다고 보고 계산해요. 바꿔 쓰는 재료에 따라 맛과 점수가 달라질 수 있어요.</p>`}
 
 /* 설정 */
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v21';
+const APP_VERSION='2026.12-v22';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
 const wipeBtn=(k,l)=>`<button class="btn g w" data-wipe="${k}">${wipeK===k?'한 번 더 누르면 지워요':l}</button>`;
 const bkText=b=>{const P=b.p,n=P.al.length+P.drugs.filter(d=>d.unk).length+[P.cond,P.meds,P.etc].reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0);return `건강 정보 ${n?n+'가지':'없음'} · 냉장고 ${b.fridge.length}가지 · 평가 ${Object.keys(b.fb).length}개`};
 const SPOP={style:()=>`${[['style','색 테마'],['bright','밝기'],['fs','글자 크기']].map(([k,l])=>`<div class="slr"><b>${l}</b>${bsel(k)}</div>`).join('')}<p style="margin-top:12px">고르는 즉시 앱 전체에 적용돼요.</p>`,
- data:()=>`<p>앱 버전 ${APP_VERSION} · 수록 음식 ${MENU.length.toLocaleString()}종</p><p class="sl">백업 · 복원</p>
+ data:()=>`<p>앱 버전 ${APP_VERSION} · 음식·음료 ${FOODN}종</p><p class="sl">백업 · 복원</p>
    <p>모든 정보는 <b>이 휴대폰에만</b> 저장돼요. 폰을 바꾸거나 앱을 다시 설치하기 전에 백업 파일을 저장해 두세요.</p><p>백업 파일에는 <b>알레르기·약·질환이 그대로</b> 들어 있어요. 다른 사람에게 보내지 마세요.</p>
    ${IN&&!down?'<p>지금 화면에서는 파일을 저장할 수 없어요.</p>':'<button class="btn w" data-bksave="1">전체 백업 파일 저장</button>'}<button class="btn g w" data-bkload="1">백업 파일 불러오기</button>
    ${bkWait?`<div class="bkq" role="alert"><p><b>지금 정보를 이 백업으로 바꿀까요?</b></p><p>${bkText(bkWait)}</p><p>지금 저장된 정보는 사라져요.</p><div class="btns"><button class="btn g" data-bkno="1">취소</button><button class="btn" data-bkyes="1">바꾸기</button></div></div>`:''}
    <p class="sl">정리</p>${wipeBtn('rec','최근 검색 지우기')}${wipeBtn('fb','내 음식 평가 지우기')}${wipeBtn('fridge','냉장고 비우기')}${wipeBtn('all','모든 정보 지우기')}<p style="margin-top:8px">모든 정보 지우기는 건강 정보와 화면 설정까지 지워요.</p>`,
- tips:()=>`<ul class="tips">${[['초성만 입력','ㄱㅊㅉㄱ → 김치찌개, ㅂㅂㅂ → 비빔밥'],['일부 글자만 입력','된장 → 된장찌개와 된장국이 모두 나와요'],['다르게 불러도 찾아요','돈까스 → 돈가스, 치킨 → 후라이드치킨'],['목록에 없는 음식','이름으로 재료를 짐작해 점수를 보여 줘요. 재료는 꼭 확인하세요'],['말로 찾기','음성 검색을 누르고 음식 이름만 말해 주세요'],['냉장고에 넣을 때','남은 음식은 “남은 김치찌개”처럼 적어 주세요']].map(([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`).join('')}</ul>`};
+ tips:()=>`<ul class="tips">${[['초성만 입력','ㄱㅊㅉㄱ → 김치찌개, ㅂㅂㅂ → 비빔밥'],['일부 글자만 입력','된장 → 된장찌개와 된장국이 모두 나와요'],['다르게 불러도 찾아요','돈까스 → 돈가스, 치킨 → 후라이드치킨'],['목록에 없는 음식','이름으로 재료를 짐작해 점수를 보여 줘요. 재료는 꼭 확인하세요'],['증상으로 찾기','속쓰림, 체했어요, 입맛 없어요처럼 적으면 컨디션에 맞는 음식을 보여 줘요'],['말로 찾기','음성 검색을 누르고 음식 이름만 말해 주세요'],['냉장고에 넣을 때','남은 음식은 “남은 김치찌개”처럼 적어 주세요']].map(([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`).join('')}</ul>`};
 SPOP.exp=()=>`<p>앱을 열 때 하루 한 번 알려 드리고, 내 냉장고 탭에 개수를 표시해요. 앱을 닫아 둔 동안에는 알림이 가지 않아요.</p><div class="seg">${[['1','켜기'],['0','끄기']].map(([k,l])=>`<button data-expon="${k}" aria-selected="${st.exp.on===(k==='1')}">${l}</button>`).join('')}</div>${st.exp.on?`<p class="sl">며칠 전부터</p><div class="seg">${[1,2,3].map(n=>`<button data-expd="${n}" aria-selected="${st.exp.days===n}">${n}일</button>`).join('')}</div>`:''}`;
 const popRow=(k,e,t,d)=>`<button class="row" data-pop="${k}" aria-expanded="${setOpen===k}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(d)}</small></span><em>›</em></button>${setOpen===k?`<div class="spop" id="spop">${SPOP[k]()}</div>`:''}`;
 const renderSet=()=>bar_('설정',1)+setRow('prof','🩺','내 건강 정보',profTxt()?'입력한 정보 조회·수정':'알레르기·약·질환을 넣으면 점수에 반영돼요')
@@ -2426,7 +2675,7 @@ const renderSet=()=>bar_('설정',1)+setRow('prof','🩺','내 건강 정보',pr
   +setRow('how','⚖️','추천 원칙','점수를 정하는 다섯 원칙')+setRow('about','🛟','안전 안내와 출처','의료 안내 · 응급 연락처 · 자료 출처')+setRow('priv','🔒','개인정보처리방침','건강 정보는 휴대폰 안에만 저장돼요');
 /* 백업 파일: 읽을 때는 아는 항목만 골라 담는다 */
 const BKID='oneul-bapsang';
-const bkData=()=>({app:BKID,v:1,at:new Date().toISOString(),p:st.p,fb:st.fb,rec:st.rec,fridge:st.fridge,ui:st.ui});
+const bkData=()=>({app:BKID,v:1,at:new Date().toISOString(),p:st.p,fb:st.fb,rec:st.rec,fridge:st.fridge,shop:st.shop,ui:st.ui});
 function readBackup(txt){const d=JSON.parse(txt);if(!d||d.app!==BKID||!d.p||typeof d.p!=='object')throw new Error('not backup');
   const S=(x,n=40)=>typeof x==='string'?x.slice(0,n):'',DT=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)?x:'',A=x=>Array.isArray(x)?x:[],O=x=>x&&typeof x==='object'?x:{},p=d.p;
   const flags=(L,o)=>Object.fromEntries(L.map(x=>x[0]).filter(k=>O(o)[k]===true).map(k=>[k,true]));
@@ -2437,13 +2686,13 @@ function readBackup(txt){const d=JSON.parse(txt);if(!d||d.app!==BKID||!d.p||type
   // 고른 항목이 있는데 '없어요'로 적힌 파일은 고른 항목을 따른다
   for(const g in HAS){if(HAS[g](P))P.conf[g]='set';else if(P.conf[g]==='set')delete P.conf[g]}
   const fb={};for(const [k,v] of Object.entries(O(d.fb)))if((v===1||v===-1)&&k!=='__proto__')fb[S(k)]=v;
-  return {p:P,fb,rec:A(d.rec).map(x=>S(x)).filter(Boolean).slice(0,20),fridge:A(d.fridge).map(O).filter(x=>S(x.n)).slice(0,300).map((x,i)=>({id:'b'+Date.now().toString(36)+i,n:S(x.n),z:x.z==='f'?'f':'r',t:x.t==='dish'?'dish':'ing',d:DT(x.d)})),ui:cleanUi(d.ui)}}
+  return {p:P,fb,rec:A(d.rec).map(x=>S(x)).filter(Boolean).slice(0,20),fridge:A(d.fridge).map(O).filter(x=>S(x.n)).slice(0,300).map((x,i)=>({id:'b'+Date.now().toString(36)+i,n:S(x.n),z:x.z==='f'?'f':'r',t:x.t==='dish'?'dish':'ing',d:DT(x.d)})),shop:[...new Set(A(d.shop).map(x=>S(x,20)).filter(Boolean))].slice(0,60),ui:cleanUi(d.ui)}}
 async function bkSave(){const f=new File([JSON.stringify(bkData(),null,1)],`oneul-bapsang-backup-${dstr(new Date())}.json`,{type:'application/json'});
   if(IN){if(!down)return toast('여기서는 파일을 저장할 수 없어요.');try{await down.save({filename:f.name,data:f});return toast('백업 파일을 저장했어요')}catch(x){return toast('백업 파일을 저장하지 않았어요')}}
   const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('백업 파일을 저장했어요')}
 function bkLoad(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';i.id='bkfile';i.hidden=true;const o=$('#bkfile');if(o)o.remove();document.body.append(i);
   i.onchange=async()=>{const f=i.files[0];i.remove();if(!f)return;try{if(f.size>2e6)throw new Error('big');bkWait=readBackup(await f.text());render();$('.bkq').scrollIntoView({block:'center'})}catch(x){bkWait=null;render();toast('오늘밥상 백업 파일이 아니에요')}};i.click()}
-function wipeData(k){if(k==='rec'||k==='all')st.rec=[];if(k==='fb'||k==='all')st.fb={};if(k==='fridge'||k==='all')st.fridge=[];
+function wipeData(k){if(k==='rec'||k==='all')st.rec=[];if(k==='fb'||k==='all')st.fb={};if(k==='fridge'||k==='all'){st.fridge=[];st.shop=[]}
   if(k==='all'){st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.mood='';st.body=[];st.fine=false;st.mode=[];st.mt='';st.off=0;st.full=false;st.zone='r';st.exp={on:true,days:2};st.expDay='';st.ui=cleanUi();applyUi();obAuto=true;H.forEach(h=>{if(h.f){h.f='';h.from=''}})}
   save();toast(k==='all'?'모든 정보를 지웠어요':'지웠어요')}
 /* 앱 사용법 (화면 사진 위주) */
@@ -2455,10 +2704,10 @@ const HOWTO=[['food','음식 먼저 — 먹고 싶은 음식 점수 보기',[['0
 const renderHowto=()=>bar_('앱 사용법')+`<p class="sub" style="margin:0 0 10px">화면 사진의 빨간 번호를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.</p>
   <div class="chips hs hnav" id="hsh">${HOWTO.map(([k,t])=>`<button class="chip" data-j="${k}">${t.split(' — ')[0]}</button>`).join('')}</div>
   ${HOWTO.map(([k,t,F,tip],i)=>`<section class="ht" id="ht-${k}"><h2><span>${i+1}</span>${t}</h2><div class="hf${F.length>1?'':' one'}">${F.map(([f,c])=>`<figure><button data-zoom="howto/${f}.webp" aria-label="크게 보기"><img src="howto/${f}.webp" alt="${c}" width="540" height="1169" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join('')}</div>${tip?`<p>${tip}</p>`:''}</section>`).join('')}
-  <section class="ht"><h2><span>✓</span>알아 두면 좋은 것</h2><ul><li>점수는 참고용이에요. 식단과 약은 의사·약사·영양사와 상담하세요.</li><li>알레르기가 있으면 추천 음식도 원재료를 꼭 확인하세요.</li><li>휴대폰의 뒤로 가기를 누르면 언제나 직전 화면으로 돌아가요.</li><li>입력한 정보는 모두 이 휴대폰에만 저장돼요.</li></ul></section>`;
-const PRIVACY=`<p class="sub">오늘밥상 · 시행일 2026년 12월 26일</p><div class="calm" style="margin-top:12px">오늘밥상은 회원 가입이 없고, 운영자 서버도 없습니다. 알레르기·복용 중인 약·질환을 포함해 입력한 정보는 모두 사용자의 휴대폰 안에만 저장되며, 운영자는 이를 받거나 볼 수 없습니다. 광고와 이용 분석 도구를 쓰지 않습니다.</div><h2>1. 운영자가 수집하는 개인정보</h2><p>없습니다. 이름, 연락처, 이메일, 계정, 위치, 기기 식별자를 묻거나 수집하지 않습니다. 운영자가 운영하는 별도의 서버나 데이터베이스가 없습니다.</p><h2>2. 휴대폰 안에만 저장되는 정보</h2><p>아래 정보는 추천 기능을 위해 사용자의 휴대폰(브라우저 저장소)에만 저장되며 운영자에게 전송되지 않습니다.</p><ul><li>건강 정보(민감한 정보): 알레르기, 복용 중인 약과 약 이름, 질환, 임신 여부, 채식 여부, 관련 날짜</li><li>오늘 컨디션: 기분과 몸 상태 (하루가 지나면 화면에서 지워지고, 다음 저장 때 휴대폰에서도 지워집니다)</li><li>냉장고에 넣은 재료와 음식, 소비기한</li><li>최근 검색한 음식, 음식에 남긴 평가(좋았어요·별로였어요)</li><li>화면 설정(색 테마, 밝기, 글자 크기)</li></ul><h2>3. 건강 정보를 다루는 방법</h2><ul><li>입력은 선택입니다. 넣지 않아도 앱을 쓸 수 있지만, 위험한 음식을 가려내지 못할 수 있습니다.</li><li>알레르기·약·질환에 맞지 않는 음식을 가려내고 점수를 매기는 데만 씁니다. 계산은 모두 휴대폰 안에서 이루어지며, 약 이름 검색도 앱에 들어 있는 목록에서 찾습니다.</li><li>결과 화면에는 건강 정보를 바로 드러내지 않고, 사용자가 이유 보기를 눌렀을 때만 보여 줍니다.</li><li>광고, 마케팅, 보험, 신용 평가 등 다른 목적으로 쓰지 않으며 누구에게도 제공하거나 판매하지 않습니다.</li><li>이 정보는 앱에서 따로 암호화하지 않으므로 휴대폰 화면 잠금을 사용해 주세요.</li></ul><h2>4. 다른 회사로 전송될 수 있는 정보</h2><p>아래 기능을 쓸 때 필요한 정보가 휴대폰에서 해당 서비스로 직접 전송됩니다. 운영자는 이 정보를 받지 않습니다.</p><div class="trn"><b>음성 검색 (버튼을 눌렀을 때만)</b><span>전송되는 정보: 말한 음성. 건강 정보가 아니라 음식 이름만 말해 주세요</span><span>받는 곳: 사용 중인 브라우저의 음성 인식 서비스 (예: Google)</span></div><div class="trn"><b>공유하기 (버튼을 눌렀을 때만)</b><span>전송되는 정보: 음식 이름, 끼니, 분류와 열량, 궁합 점수. 건강 정보·컨디션·이유는 넣지 않습니다. 다만 점수에는 내 건강 정보와 컨디션이 반영되어 있습니다</span><span>받는 곳: 사용자가 고른 앱 (예: 카카오톡)</span></div><div class="trn"><b>글꼴과 앱 화면 불러오기</b><span>전송되는 정보: IP 주소, 브라우저 종류 등 인터넷 접속 때 생기는 기본 정보</span><span>받는 곳: 글꼴 제공처(jsDelivr), 앱을 올려 둔 웹 호스팅 서비스</span></div><h2>5. 백업 파일</h2><p>설정 › 데이터에서 [전체 백업 파일 저장]을 누르면 건강 정보를 포함한 앱 정보가 암호화되지 않은 파일로 휴대폰에 저장됩니다. 이 파일은 운영자에게 전송되지 않으며, 어디에 보관하고 누구에게 보낼지는 사용자가 정합니다. 다른 사람과 공유하지 않는 것이 안전합니다.</p><h2>6. 권한</h2><p>마이크는 음성 검색 버튼을 눌렀을 때만 쓰며 녹음을 저장하지 않습니다. 위치, 연락처, 카메라, 휴대폰의 건강 데이터(헬스 커넥트)는 사용하지 않습니다.</p><h2>7. 보관 기간과 삭제</h2><ul><li>정보는 사용자가 지울 때까지 휴대폰에 남습니다.</li><li>건강 정보만 지우기: 설정 › 내 건강 정보 › 내 정보 모두 지우기 (평가와 최근 검색도 함께 지워집니다)</li><li>모두 지우기: 설정 › 데이터 › 모든 정보 지우기</li><li>앱을 삭제해도 브라우저에 정보가 남을 수 있습니다. 앱을 삭제하기 전에 위의 모든 정보 지우기를 누르거나, 브라우저 설정에서 이 사이트의 데이터를 지워 주세요.</li><li>운영자에게는 저장된 정보가 없으므로 따로 삭제를 요청할 필요가 없습니다.</li></ul><h2>8. 아동</h2><p>만 14세 미만 아동을 대상으로 만든 앱이 아니며, 아동의 개인정보를 수집하지 않습니다.</p><h2>9. 의료 관련 안내</h2><p>오늘밥상은 의료기기가 아니며 질병의 진단, 치료, 완화, 예방을 목적으로 하지 않습니다. 식단이나 약에 관한 결정은 의사, 약사, 영양사와 상담해 주세요.</p><h2>10. 방침 변경과 문의</h2><p>이 방침이 바뀌면 이 페이지에 변경 내용과 새 시행일을 알립니다. 개인정보 관련 문의는 Google Play 스토어의 오늘밥상 등록정보에 표시된 개발자 이메일로 보내 주세요.</p>`;
+  <section class="ht"><h2><span>✓</span>알아 두면 좋은 것</h2><ul><li>점수는 참고용이에요. 식단과 약은 의사·약사·영양사와 상담하세요.</li><li>알레르기가 있으면 추천 음식도 원재료를 꼭 확인하세요. 모든 위험을 가려낼 수는 없어요.</li><li>휴대폰의 뒤로 가기를 누르면 언제나 직전 화면으로 돌아가요.</li><li>입력한 정보는 모두 이 휴대폰에만 저장돼요.</li></ul></section>`;
+const PRIVACY=`<p class="sub">오늘밥상 · 시행일 2026년 12월 26일</p><div class="calm" style="margin-top:12px">오늘밥상은 회원 가입이 없고, 운영자 서버도 없습니다. 알레르기·복용 중인 약·질환을 포함해 입력한 정보는 모두 사용자의 휴대폰 안에만 저장되며, 운영자는 이를 받거나 볼 수 없습니다. 광고와 이용 분석 도구를 쓰지 않습니다.</div><h2>1. 운영자가 수집하는 개인정보</h2><p>없습니다. 이름, 연락처, 이메일, 계정, 위치, 기기 식별자를 묻거나 수집하지 않습니다. 운영자가 운영하는 별도의 서버나 데이터베이스가 없습니다.</p><h2>2. 휴대폰 안에만 저장되는 정보</h2><p>아래 정보는 추천 기능을 위해 사용자의 휴대폰(브라우저 저장소)에만 저장되며 운영자에게 전송되지 않습니다.</p><ul><li>건강 정보(민감한 정보): 알레르기, 복용 중인 약과 약 이름, 질환, 임신 여부, 채식 여부, 관련 날짜</li><li>오늘 컨디션: 기분과 몸 상태 (하루가 지나면 화면에서 지워지고, 다음 저장 때 휴대폰에서도 지워집니다)</li><li>냉장고에 넣은 재료와 음식, 소비기한, 장보기 목록</li><li>최근 검색한 음식, 음식에 남긴 평가(좋았어요·별로였어요)</li><li>화면 설정(색 테마, 밝기, 글자 크기)</li></ul><h2>3. 건강 정보를 다루는 방법</h2><ul><li>입력은 선택입니다. 넣지 않아도 앱을 쓸 수 있지만, 위험한 음식을 가려내지 못할 수 있습니다.</li><li>알레르기·약·질환에 맞지 않는 음식을 가려내고 점수를 매기는 데만 씁니다. 계산은 모두 휴대폰 안에서 이루어지며, 약 이름 검색도 앱에 들어 있는 목록에서 찾습니다.</li><li>결과 화면에는 건강 정보를 바로 드러내지 않고, 사용자가 이유 보기를 눌렀을 때만 보여 줍니다.</li><li>광고, 마케팅, 보험, 신용 평가 등 다른 목적으로 쓰지 않으며 누구에게도 제공하거나 판매하지 않습니다.</li><li>이 정보는 앱에서 따로 암호화하지 않으므로 휴대폰 화면 잠금을 사용해 주세요.</li></ul><h2>4. 다른 회사로 전송될 수 있는 정보</h2><p>아래 기능을 쓸 때 필요한 정보가 휴대폰에서 해당 서비스로 직접 전송됩니다. 운영자는 이 정보를 받지 않습니다.</p><div class="trn"><b>음성 검색 (버튼을 눌렀을 때만)</b><span>전송되는 정보: 말한 음성. 건강 정보가 아니라 음식 이름만 말해 주세요</span><span>받는 곳: 사용 중인 브라우저의 음성 인식 서비스 (예: Google)</span></div><div class="trn"><b>공유하기 (버튼을 눌렀을 때만)</b><span>전송되는 정보: 음식 이름, 끼니, 분류와 열량, 궁합 점수. 건강 정보·컨디션·이유는 넣지 않습니다. 다만 점수에는 내 건강 정보와 컨디션이 반영되어 있습니다</span><span>받는 곳: 사용자가 고른 앱 (예: 카카오톡)</span></div><div class="trn"><b>글꼴과 앱 화면 불러오기</b><span>전송되는 정보: IP 주소, 브라우저 종류 등 인터넷 접속 때 생기는 기본 정보</span><span>받는 곳: 글꼴 제공처(jsDelivr), 앱을 올려 둔 웹 호스팅 서비스</span></div><h2>5. 백업 파일</h2><p>설정 › 데이터에서 [전체 백업 파일 저장]을 누르면 건강 정보를 포함한 앱 정보가 암호화되지 않은 파일로 휴대폰에 저장됩니다. 이 파일은 운영자에게 전송되지 않으며, 어디에 보관하고 누구에게 보낼지는 사용자가 정합니다. 다른 사람과 공유하지 마세요.</p><h2>6. 권한</h2><p>마이크는 음성 검색 버튼을 눌렀을 때만 쓰며 녹음을 저장하지 않습니다. 위치, 연락처, 카메라, 휴대폰의 건강 데이터(헬스 커넥트)는 사용하지 않습니다.</p><h2>7. 보관 기간과 삭제</h2><ul><li>정보는 사용자가 지울 때까지 휴대폰에 남습니다.</li><li>건강 정보만 지우기: 설정 › 내 건강 정보 › 내 정보 모두 지우기 (평가와 최근 검색도 함께 지워집니다)</li><li>모두 지우기: 설정 › 데이터 › 모든 정보 지우기</li><li>앱을 삭제해도 브라우저에 정보가 남을 수 있습니다. 앱을 삭제하기 전에 위의 모든 정보 지우기를 누르거나, 브라우저 설정에서 이 사이트의 데이터를 지워 주세요.</li><li>운영자에게는 저장된 정보가 없으므로 따로 삭제를 요청할 필요가 없습니다.</li></ul><h2>8. 아동</h2><p>만 14세 미만 아동을 대상으로 만든 앱이 아니며, 아동의 개인정보를 수집하지 않습니다.</p><h2>9. 의료 관련 안내</h2><p>오늘밥상은 의료기기가 아니며 질병의 진단, 치료, 완화, 예방을 목적으로 하지 않습니다. 식단이나 약에 관한 결정은 의사, 약사, 영양사와 상담해 주세요.</p><h2>10. 방침 변경과 문의</h2><p>이 방침이 바뀌면 이 페이지에 변경 내용과 새 시행일을 알립니다. 개인정보 관련 문의는 Google Play 스토어의 오늘밥상 등록정보에 표시된 개발자 이메일로 보내 주세요.</p>`;
 const renderHow=()=>bar_('추천 원칙')+`<div class="ph"><span class="eb">추천 원칙</span><h2>음식과 내 상태를 맞추는 다섯 원칙</h2><p class="sub">점수가 어떻게 정해지는지 알려 드려요</p></div><div class="panel"><div class="legend">${[['great','85점 이상 · 잘 맞아요'],['good','70~84점 · 괜찮아요'],['cond','50~69점 · 조건부'],['bad','50점 미만 · 오늘은 피하세요'],['bad','위험 · 점수 없이 표시']].map(([c,l])=>`<span><i style="background:var(--${c})"></i>${l}</span>`).join('')}</div>
-  <p>모든 음식은 72점에서 출발해 아래 다섯 원칙에 따라 더하고 빼요. '좋았어요·별로였어요'로 남긴 내 평가(±5점)도 더한 뒤 5점 단위로 반올림해요.</p></div>
+  <p>모든 음식은 72점에서 출발해 아래 다섯 원칙에 따라 더하고 빼요. 그런 다음 5점 단위로 반올림해요.</p><p>결과 화면에서는 <b>건강 적합도</b>(안전 먼저·영양 균형)와 <b>오늘 컨디션 적합도</b>(몸 상태·기분·끼니)를 따로 보여 드려요. <b>내 취향</b>(좋았어요·별로였어요)은 어느 점수에도 넣지 않아요. 점수가 같을 때 좋아한 음식을 앞에 두고, 별로였던 음식은 추천에서 빼는 데만 써요.</p><p>추천 순위는 언제나 점수가 높은 순서예요.</p></div>
   <div class="panel"><h2>추천 다섯 원칙</h2><ol class="prin">${[
    ['안전 먼저','최대 40점 감점','알레르기, 약과의 상호작용, 질환별 금기에 걸리면 점수를 매기지 않고 “위험”으로 표시해요. 그보다 가벼운 주의는 감점하고, 큰 주의가 붙으면 다른 점이 좋아도 65점을 넘지 못해요. 큰 주의가 붙은 음식은 추천하지 않아요.'],
    ['몸 상태 회복','+15 ~ −25점','숙취, 감기 기운, 소화불량, 불면처럼 오늘 고른 몸 상태에 도움이 되는지 봐요. 예: 숙취에는 따뜻한 국물, 소화불량에는 부드러운 음식. 소화불량일 때 기름진 음식은 65점을 넘지 못해요.'],
@@ -2489,7 +2738,7 @@ function render(){const r=cur(),v=r.v,rs={};document.querySelectorAll('.rail,.hs
 let shot=null,down=null;
 const LINKED=!IN&&/^https?:/.test(location.protocol);
 if(IN)window.claude.use('downloads').then(d=>{down=d}).catch(()=>{});
-const shareText=e=>`오늘 ${TIME.find(x=>x[0]===st.time)[1]}은 ${e.m.n} 어때요? 오늘밥상 궁합 ${e.sc}점 (${band(e.sc)[1]})`;
+const shareText=e=>`오늘 ${TIME.find(x=>x[0]===st.time)[1]}은 ${e.m.n} 어때요? 오늘밥상 궁합 ${e.sc}점 (${band(e.sc)[1]}) · 보내는 사람 기준의 참고 점수예요`;
 async function drawCard(e){const W=1080,HH=1350,X=84,M=W-X*2,m=e.m,F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
   try{await Promise.race([document.fonts.load('800 100px "Pretendard Variable"',m.n),new Promise(r=>setTimeout(r,1500))])}catch(x){}
   const cv=document.createElement('canvas');cv.width=W;cv.height=HH;const c=cv.getContext('2d'),g=c.createLinearGradient(0,0,W*.4,HH);g.addColorStop(0,'#4a8426');g.addColorStop(1,'#1e3f0d');c.fillStyle=g;c.fillRect(0,0,W,HH);
@@ -2572,6 +2821,7 @@ document.addEventListener('click',ev=>{
   if(D.state){openSheet('#sh-state');drawPks();return $('#sst').focus()}
   if(D.fview){fview=fview===D.fview?'':D.fview;render();const q=document.querySelector(`[data-fview="${D.fview}"]`);if(q)q.focus({preventScroll:true});return}
   if(D.fover){fview=D.fover;render();const q=$('.fbox');if(q)q.scrollIntoView({block:'nearest'});return}
+  if(D.shop)return shopAdd(D.shop.split(','));if(D.bought)return bought(D.bought);if(D.shopx){st.shop=st.shop.filter(x=>x!==D.shopx);save();return render()}
   if(D.expgo)return expGo(D.expgo);
   if(D.expon){st.exp.on=D.expon==='1';save();return render()}
   if(D.expd){st.exp.days=+D.expd;save();return render()}
@@ -2641,17 +2891,21 @@ function sgOpen(inp){sgClose();const src=SG[inp.id],v=nrm(inp.value);if(!v)retur
   const seen=new Set(),useCho=/^[ㄱ-ㅎ]+$/.test(v),hit=[];
   for(const [t,n] of src()){const k=nrm(t);if(seen.has(n))continue;
     const sc=k.startsWith(v)?0:k.includes(v)?1:useCho&&cho(k).includes(v)?2:-1;if(sc<0)continue;seen.add(n);hit.push([sc,t,n])}
-  hit.sort((a,b)=>a[0]-b[0]||a[1].length-b[1].length);if(!hit.length)return;
-  const d=document.createElement('div');d.className='sg';
-  d.innerHTML=hit.slice(0,8).map(([,,n])=>{const m=inp.id==='q'&&byName(n);return `<button type="button" data-sg="${esc(n)}"><span>${esc(n)}</span>${m?pair(m).hard.length?'<em class="rk">위험</em>':`<small>${esc(catl(m))}</small>`:''}</button>`}).join('');
+  hit.sort((a,b)=>a[0]-b[0]||a[1].length-b[1].length);
+  const d=document.createElement('div');d.className='sg';const y=inp.id==='q'&&symHit(inp.value),q=inp.value.trim();
+  const top=!y?'':y.sos?`<p class="sos" role="alert"><b>${SOSTXT}</b> <a href="tel:119">119 전화</a></p>`:y.k?`<button type="button" data-sym="${y.k}"><span>${y.l[1]} <b>${esc(y.l[2])}</b>에 맞는 음식 보기</span><small>컨디션</small></button>`:'<p>이 증상은 아직 점수에 반영하지 못해요. 심하거나 오래가면 진료를 받아 보세요. 음식 이름으로는 검색할 수 있어요.</p>';
+  if(!hit.length&&!top){if(useCho||inp.id==='fq'&&v.length<2)return;const g=inp.id==='q'&&!useCho&&findMenu(q);
+    d.innerHTML=inp.id==='fq'?`<p>등록된 재료가 없어요. ‘넣기’를 누르면 이름만 저장되고 메뉴 계산에는 쓰이지 않을 수 있어요.</p>`:g?`<p>혹시 이 음식인가요?</p><button type="button" data-sg="${esc(g.m.n)}"><span>${esc(g.m.n)}</span><small>${esc(catl(g.m))}</small></button>`:`<p>“${esc(q)}”은(는) 등록된 음식이 아니에요. 검색하면 이름으로 재료를 짐작해 대략 알려 드려요.</p><button type="button" data-sg="${esc(q)}"><span>“${esc(q)}” 추정 결과 보기</span></button><button type="button" data-sgcat="1"><span>분류에서 음식 고르기</span></button>`;
+    inp.closest('form').appendChild(d);return}
+  d.innerHTML=top+hit.slice(0,8).map(([,,n])=>{const m=inp.id==='q'&&byName(n);return `<button type="button" data-sg="${esc(n)}"><span>${esc(n)}</span>${m?pair(m).hard.length?'<em class="rk">위험</em>':`<small>${esc(catl(m))}</small>`:''}</button>`}).join('');
   inp.closest('form').appendChild(d)}
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')$('#clr').hidden=!t.value;if(t.id==='q'||t.id==='fq')sgOpen(t);if(t.id.startsWith('pq-')){pkO=t.id.slice(3);drawPks();$('#pl-'+pkO).scrollTop=0}});
 document.addEventListener('click',e=>{if(e.target.id&&e.target.id.startsWith('pq-'))pkOpen(e.target.id.slice(3))});
 document.addEventListener('focusin',e=>{if(e.target.id&&e.target.id.startsWith('pq-'))pkOpen(e.target.id.slice(3))});
 document.addEventListener('click',e=>{if(pkO&&e.target.isConnected&&!e.target.closest('.pkr')){pkO='';drawPks()}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b){const f=b.closest('form');f.querySelector('input').value=b.dataset.sg;sgClose();f.requestSubmit()}else if(!e.target.closest('.sbox,.ask'))sgClose()},true);
+document.addEventListener('click',e=>{const sy=e.target.closest('[data-sym]');if(sy){sgClose();$('#q').blur();return goSym(sy.dataset.sym)}if(e.target.closest('[data-sgcat]')){sgClose();return nav({v:'food',cat:'cat'})}const b=e.target.closest('[data-sg]');if(b){const f=b.closest('form');f.querySelector('input').value=b.dataset.sg;sgClose();f.requestSubmit()}else if(!e.target.closest('.sbox,.ask'))sgClose()},true);
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
-  if(id==='qf'){sgClose();$('#q').blur();openFood($('#q').value)}
+  if(id==='qf'){sgClose();const v=$('#q').value;$('#q').blur();openFood(v)}
   else if(id==='frf'){sgClose();addFridge($('#fq').value)}
   else if(e.target.dataset.pf)pkSubmit(e.target.dataset.pf)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const zz=document.querySelector('.zoom');if(zz)return zz.remove();if(document.querySelector('.sg'))return sgClose();if(bubO){const i=bubO;bubO='';drawBubs();return document.querySelector(`[data-bubt="${i}"]`)?.focus()}if(pkO){pkO='';return drawPks()}if(document.querySelector('.ptip'))return closeTip();if(!$('#ob').hidden)return closeOb(st.ob||'skip');if(anySheet())closeSheet()});
