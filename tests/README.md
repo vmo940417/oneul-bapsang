@@ -19,6 +19,7 @@ node tests/food-rules.js   # 하나만 돌리기
 | `category`, `result`, `rail` | 분류 검색, 결과 화면, 추천 목록 |
 | `share` | 공유 카드와 문구, 추천 이유 |
 | `settings` | 설정, 화면 스타일, 사용법, 백업·복원, 개인정보처리방침이 앱과 `privacy.html`에서 같은지 |
+| `health-search` | 알레르기·약·질환 검색 입력, 직접 넣기, 비슷한 소리로 찾기, 직접 넣은 알레르기의 위험 판정 |
 | `dark-font-voice` | 어두운 화면, 큰 글자, 음성 검색(가짜 마이크) |
 | `install` | 시작 화면, 설치 조건, 오프라인 실행, 바로가기 |
 

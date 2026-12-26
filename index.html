@@ -205,9 +205,17 @@ summary{cursor:pointer;font-size:calc(14px*var(--fs));font-weight:700;color:var(
 .obf .yes{border:0;background:var(--pick);color:var(--onp)}.obf .yes:disabled{opacity:.4}
 .obsum{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .obsum li,.obpriv{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:calc(15px*var(--fs))}.obsum b{display:inline-block;min-width:64px;color:var(--mu);font-weight:500}
-.dres{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.dr{border:1px solid var(--ln);background:var(--sf);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:calc(14px*var(--fs))}
-.dr b{font-size:calc(15px*var(--fs))}.dr small{display:block;color:var(--mu);margin-top:2px}.dr.none{color:var(--mu)}
+.pkf{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--fld);border-radius:14px;padding:0 6px 0 14px;scroll-margin-top:84px}
+.pkf:focus-within{border-color:var(--pick)}.pkf svg{width:19px;height:19px;flex:none;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round}
+.pkf input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:calc(16px*var(--fs));min-height:50px}
+.pkf button{border:0;background:none;color:var(--pick);font-weight:700;font-size:calc(14px*var(--fs));min-height:44px;padding:0 10px;white-space:nowrap}
+.pkl{margin-top:8px;border:1px solid var(--ln);background:var(--sf);border-radius:14px;max-height:min(330px,42vh);overflow-y:auto;overscroll-behavior:contain}
+.pkl button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ln);padding:10px 14px;min-height:50px;font-size:calc(16px*var(--fs));color:var(--ink)}
+.pkl button:last-child{border-bottom:0}.pkl button:hover,.pkl button:focus-visible{background:var(--soft)}.pkl button[aria-pressed=true]{background:var(--soft);font-weight:700}
+.pkl small{display:block;color:var(--mu);font-size:calc(13px*var(--fs));font-weight:400;margin-top:1px}.pkl em{font-style:normal;color:var(--pick);font-weight:700;font-size:calc(14px*var(--fs));flex:none}
+.pkl p,.panel .pkl p{margin:0;padding:11px 14px;color:var(--mu);font-size:calc(14px*var(--fs));border-bottom:1px solid var(--ln)}.pkl p:last-child{border-bottom:0}
+.pks{margin-top:12px}.pks .chip.x{background:var(--soft);border-color:transparent;font-weight:600;border-radius:22px;text-align:left}.pks .chip.x span{font-weight:400;color:var(--mu)}
+.panel .pks p,.pks p{margin:10px 0 0;color:var(--mu);font-size:calc(14px*var(--fs))}
 .go{border:1px solid var(--pick);color:var(--pick);background:none;border-radius:999px;min-height:44px;padding:6px 16px;font-weight:700;white-space:nowrap}
 .until{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:calc(14px*var(--fs));margin-top:10px;color:var(--mu)}
 input[type=date]{font:inherit;font-size:calc(16px*var(--fs));border:1px solid var(--ln);background:var(--fld);color:var(--ink);border-radius:10px;padding:2px 6px;min-height:40px}
@@ -301,13 +309,9 @@ if(seen)s.remove();else{const out=()=>{if(!s.isConnected||s.classList.contains('
 <main>
   <div id="view"></div>
   <section id="v-prof" hidden>
-    <div class="panel"><h2>알레르기</h2><p>고른 성분이 든 메뉴는 점수 없이 '위험'으로 표시돼요. 없으면 '없어요'를 눌러 확인해 주세요.</p><div class="chips" id="p-al"></div></div>
-    <div class="panel"><h2>복용 중인 약</h2><p>음식과 함께 조심해야 하는 약만 모았어요. 성분을 모르면 '성분 모름'을 고르세요. 가장 조심스러운 기준을 적용해요.</p>
-      <form class="ask" id="dsf"><input id="dq" placeholder="약 이름 (예: 리피토)" autocomplete="off" aria-label="약 상품명 또는 성분명"><button type="submit">찾기</button></form>
-      <div id="dres"></div><div id="dlist" class="dl"></div>
-      <p class="nt">약 봉투나 처방전에 적힌 상품명·성분명으로 찾으면 아래 항목이 자동으로 켜져요. 검색 목록은 자주 쓰는 약 일부를 담은 예시예요. 목록에 없으면 아래에서 직접 고르세요.</p>
-      <div class="mg" id="p-meds"></div></div>
-    <div class="panel"><h2>질환</h2><p>있는 것을 모두 골라 주세요. 점수의 '건강' 항목에 반영돼요.</p><div class="chips" id="p-cond"></div></div>
+    <div class="panel"><h2>알레르기</h2><p>검색해서 고르거나 직접 넣어 주세요. 든 메뉴는 점수 없이 '위험'으로 표시돼요. 없으면 '없어요'를 눌러 확인해 주세요.</p><div class="pkr" id="p-al" data-pk="al"></div></div>
+    <div class="panel"><h2>복용 중인 약</h2><p>약 봉투나 처방전에 적힌 이름으로 찾아 주세요. 성분을 모르면 '성분 모름'을 검색해 고르세요. 가장 조심스러운 기준을 적용해요.</p><div class="pkr" id="p-meds" data-pk="meds"></div></div>
+    <div class="panel"><h2>질환</h2><p>있는 것을 모두 검색해서 골라 주세요. 점수의 '건강' 항목에 반영돼요.</p><div class="pkr" id="p-cond" data-pk="cond"></div></div>
     <div class="panel"><h2>그 밖에</h2><p>임신 중이면 날음식·카페인 기준이, 채식이면 고기·생선 메뉴 제외가 적용돼요.</p><div class="chips" id="p-etc"></div></div>
     <div class="panel"><h2>내 정보 지우기</h2><p>건강 정보는 이 기기의 브라우저에만 저장되고 어디로도 보내지 않아요. 지우면 건강 정보, 내 평가, 최근 검색이 사라져요. 냉장고 목록은 남아요.</p><button class="go" id="reset">내 정보 모두 지우기</button></div>
     <div class="done"><button class="btn w" data-done="1">완료</button></div>
@@ -426,14 +430,62 @@ const DRUG=`조코,심바스트,심바스타틴|심바스타틴|stat_sl
 미노씬,미노사이클린|미노사이클린|abx
 테트라사이클린|테트라사이클린|abx`.split('\n').map(l=>{const [ns,ing,ks]=l.split('|');return {ns:ns.split(','),ing,keys:ks?ks.split(','):[]}});
 const norm=q=>q.replace(/\s|정$|캡슐$|서방정$|\d+(\.\d+)?\s*(mg|밀리그램)?/gi,'').replace(/정$|캡슐$/,'');
-function findDrug(q){const n=norm(q);if(!n)return [];
-  const exact=DRUG.filter(d=>d.ns.some(x=>x===n));if(exact.length)return exact.map(d=>[d,d.ns.find(x=>x===n)]);
-  return DRUG.filter(d=>d.ns.some(x=>x.startsWith(n)||(n.length>=2&&x.includes(n)))).slice(0,5).map(d=>[d,d.ns.find(x=>x.startsWith(n))||d.ns.find(x=>x.includes(n))])}
 const medLabel=k=>(MEDS.find(x=>x[0]===k)||['',''])[1].replace(/ \(.*\)$/,'');
 const EXCL=[['ckd','ckd_d'],...MEDG.filter(g=>g[1]).map(g=>g[2].map(x=>x[0]))];
 const UNTIL={rai:['cond','방사성요오드 치료 준비 끝나는 날',14],abx:['meds','항생제 마지막 복용일',7]};
 const ALG=['땅콩','견과류','갑각류','조개류','생선','우유','달걀','밀','대두','메밀','복숭아'];
 const ETC=[['preg','임신 중'],['veg','채식']];
+/* 검색 낱말: 무엇으로 불러도 아래 이름으로 등록한다 */
+const ALSYN={땅콩:'피넛,땅콩버터',견과류:'호두,잣,아몬드,캐슈넛,피스타치오,피칸,헤이즐넛,마카다미아',갑각류:'새우,게,꽃게,대게,킹크랩,랍스터,바닷가재,가재',조개류:'조개,굴,전복,홍합,바지락,가리비,관자,꼬막,소라,골뱅이',
+ 생선:'고등어,연어,참치,갈치,대구,명태,멸치,조기,삼치,꽁치,광어,우럭,장어,어류',우유:'유제품,치즈,버터,요거트,크림,유청,분유',달걀:'계란,난류,알류,난백,흰자,노른자,메추리알,마요네즈',밀:'밀가루,글루텐,빵',대두:'콩,두부,두유,간장,된장,메주',메밀:'모밀,소바',복숭아:'황도,백도,천도복숭아'};
+/* 기본 11가지 밖의 알레르기: [이름, 다른 이름, 들어 있다고 보는 메뉴 이름]. 애매하면 표시하는 쪽을 택한다 */
+const FRU='|과일|화채';
+/* 이름에 안 드러나지만 흔히 들어가는 메뉴: '들었을 수 있음'으로 주의 표시 */
+const ALMAY={돼지고기:/샌드위치|토스트|크로켓|오므라이스|카레|하이라이스|스파게티|리소토|볶이|찌개|비지|김치(?:찜|전|볶음)|울면|우동|월남쌈|주먹밥|비빔|국밥|볶음면|덮밥|스프|김말이|빵$|칼국수|수제비/,
+ 쇠고기:/샌드위치|토스트|크로켓|오므라이스|카레|스파게티|리소토|볶이|찌개|비지|우동|울면|월남쌈|김밥|주먹밥|국밥|볶음밥|볶음면|덮밥|스프|김말이|칼국수|국수|수제비|짜장|짬뽕|부대|햄|소시지|소세지|런천|마라|피자|완자|핫도그|라멘|탄탄|순대|쫄면|전골|감자탕|죽$|된장국|토란국/,
+ 닭고기:/샌드위치|토스트|크로켓|카레|스파게티|리소토|우동|울면|월남쌈|냉면|밀면|쌀국수|짬뽕|탄탄|만두|햄|소시지|소세지|핫도그|런천|미트|완자|떡갈비|함박|꼬치|샐러드|피자|버거|스프|막국수|칼국수|죽$|볶음면|덮밥/,
+ 오징어:/모둠회|회무침|^회|초밥|우동|울면|어묵|칼국수|라면|물회|매운탕|전골|파전|부침|튀김$|순두부|볶음면|피자/,참깨:/볶음|조림|구이|찜|덮밥|전골|국수|떡|빵|샐러드|쌈|국밥|죽$|냉면|쫄면|라면|탄탄/,
+ 옥수수:/샐러드|샌드위치|피자|마카로니|토스트|스프|빵|멕시컨|볶음밥|크로켓/,버섯:/찌개|스프|덮밥|피자|스파게티|리소토|죽$|탕$|만두|닭찜|찜닭|갈비|볶음밥|육개장|카레|우동|칼국수|떡국/,토마토:/스튜|카레|리소토|샐러드|돈가스|까스|가스|크로켓|떡갈비|볶이/};
+const ALX=[['돼지고기','돼지,돈육,삼겹살,햄,소시지',/돼지|돈육|삼겹|오겹|목살|족발|보쌈|수육|제육|까스|돈가스|돈카츠|카츠|탕수육|갈매기살|항정|뼈다귀|감자탕|햄|소시지|소세지|베이컨|스팸|런천|부대|순대|짜장|자장|동파육|난자완스|마파|두루치기|막창|라멘|짬뽕|만두|잡채|완자|함박|떡갈비|미트|몸국|핫도그|김밥|머릿|마라|라면|볶음밥|분짜|훠궈|피자|탄탄/],
+ ['쇠고기','소고기,한우,소',/소고기|쇠고기|한우|육회|육개장|육전|설렁탕|곰탕|떡갈비|(?<!돼지|돼지등|닭)갈비|(?<!돼지|꿩|오리|오징어)불고기|꼬리|도가니|사골|차돌|우삼겹|등심(?!돈)|안심(?!돈)|(?<!돼지고기 ?)스테이크|비프|규동|버거|함박|미트|(?<!돼지고기 ?)장조림|샤브|쌀국수|선지|선짓|소머리|(?<!돼지)사태|미역국|떡국|산적|곱창|대창|양구이|우족|해장국|만두|소간|소내장|간전|양지|냉면|밀면|무국|탕국|하이라이스|훠궈|분짜|타르타르|잡채|라면|소탕|비빔밥/],
+ ['닭고기','닭,치킨,계육',/닭|치킨|삼계|백숙|깐풍|라조기|유린기|초계|기스면|너겟|후라이드|프라이드|해신탕|라면|라멘/],
+ ['오징어','낙지,문어,주꾸미,한치,꼴뚜기,연체류',/오징어|낙지|문어|주꾸미|꼴뚜기|한치|연포탕|불낙|해물|해산물|짬뽕|잡탕|팔보채|유산슬|타코야/],
+ ['토마토','케첩,방울토마토',/토마토|스파게티|파스타|피자|케첩|미트볼|라자냐|칠리|버거|카프레제|부리토|타코(?!야)|퀘사디아|핫도그|오므라이스|하이라이스|떡꼬치|양념치킨|샌드위치|탕수|깐쇼/],
+ ['참깨','깨,참기름,들깨',/참깨|깨(?!비)|참기름|비빔|나물|무침|김밥|주먹밥|잡채|불고기|육회|갈비|흑임자|송편|유과|강정|산자|다식|약과|약식|약밥|경단|버거|생채/],
+ ['옥수수','콘,팝콘',/옥수수|콘|시리얼|타코(?!야)|나초|강냉이|또띠아/],
+ ['버섯','표고버섯,송이버섯,팽이버섯',/버섯|전골|샤브|불고기|잡채|짬뽕|팔보채|유산슬/],
+ ['사과','',/사과/],['배','',/^배$|배 ?주스|배숙|육회|냉면|불고기|갈비/],['키위','참다래',/키위/],['바나나','',/바나나/],['망고','',/망고/],['딸기','',/딸기/],['파인애플','',/파인애플|하와이안/],
+ ['오렌지','귤,감귤,레몬,자몽',/오렌지|귤|레몬|자몽|유자/],['포도','건포도',/포도/],['멜론','참외,수박',/멜론|참외|수박/],['자두','체리,살구',/자두|체리|살구(?!이)/],
+ ['마','참마',/^마$|참마|마죽|마구이/],['셀러리','',/셀러리|샐러리/],['아황산류','아황산염,이산화황',null]].map(([n,a,re],i)=>({n,a,re:re&&i>=8&&i<=18?new RegExp(re.source+FRU):re,may:ALMAY[n]||(i>=8&&i<=18?/케이크|빙수|요거트|파이|주스|스무디|샐러드|토스트|크림빵/:null)}));
+const ALLX=Object.fromEntries(ALX.map(x=>[x.n,x]));
+const MEATX=['돼지고기','쇠고기','닭고기'],reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* 알레르기 판정: 2 들어 있다고 봄 · 1 들어 있을 수 있음 · 0 이름으로는 확인 안 됨 */
+function alHit(m,a){if(ALG.includes(a))return m.al.includes(a)?2:0;const x=ALLX[a],n=m.n;
+  if(!x){const k=nrm(a);return k.length===1?new RegExp(`(?:^|\\s)${reEsc(k)}(?=$|\\s|즙|주스|국|죽|떡|전|밥|김치|조림|구이|튀김|생채|찜|빵|나물|차)`).test(n)?2:0:nrm(n).includes(k)?2:0}
+  if(x.re&&x.re.test(n))return 2;
+  if(x.may&&x.may.test(n)&&!m.drink)return 1;
+  return MEATX.includes(a)&&m.meat&&!m.seaf&&!MEATX.some(b=>ALLX[b].re.test(n))?1:0}
+const xAl=()=>st.p.al.filter(a=>!ALG.includes(a)),xDrug=()=>st.p.drugs.filter(d=>d.unk);
+const CONDSYN={dm:'당뇨병,혈당',htn:'혈압',ldl:'콜레스테롤,이상지질혈증,고콜레스테롤',tg:'이상지질혈증,트리글리세라이드',gout:'요산',gerd:'역류성식도염,역류,속쓰림',ckd:'신부전,신장병,신장질환,콩팥',ckd_d:'신부전,신장병,신장질환,콩팥,혈액투석,복막투석',hf:'심장병,심장질환,심장',liver:'간경화,간염,간질환',immu:'항암,암,장기이식,면역억제',rai:'요오드,갑상선암'};
+const MEDSYN={stat_u:'성분 모름,콜레스테롤약',bp_u:'성분 모름',raas:'ACE,ARB',ksp:'이뇨제',warf:'항응고제',noac:'항응고제',imsup:'이식약',maoi:'항우울제 MAO',sglt2:'당뇨약',levo:'갑상선약,갑상샘호르몬',abx:'항생제'};
+/* 소리가 비슷한 글자를 같게 보고 자모로 풀어 비교한다: 신지로이드 = 씬지로이드 */
+const JV=['ㅏ','ㅐ','ㅑ','ㅐ','ㅓ','ㅐ','ㅕ','ㅐ','ㅗ','ㅘ','ㅙ','ㅙ','ㅛ','ㅜ','ㅝ','ㅙ','ㅟ','ㅠ','ㅡ','ㅣ','ㅣ'],JC={ㄲ:'ㄱ',ㄸ:'ㄷ',ㅃ:'ㅂ',ㅆ:'ㅅ',ㅉ:'ㅈ'},
+ JT=['','ㄱ','ㄱ','ㄱ','ㄴ','ㄴ','ㄴ','ㄷ','ㄹ','ㄹ','ㄹ','ㄹ','ㄹ','ㄹ','ㄹ','ㄹ','ㅁ','ㅂ','ㅂ','ㄷ','ㄷ','ㅇ','ㄷ','ㄷ','ㄱ','ㄷ','ㅂ','ㅎ'];
+const snd=t=>[...t].map(c=>{const k=c.charCodeAt(0)-0xAC00;if(k<0||k>=11172)return JC[c]||c;const h=CHO[Math.floor(k/588)];return (JC[h]||h)+JV[Math.floor(k%588/28)]+JT[k%28]}).join('');
+function dist(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let d=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=t}}return r[b.length]}
+/* 0 똑같음 · 1 앞부분 · 2 일부 · 3 초성 · 4 비슷한 소리 · 9 없음 */
+function near(q,names){const v=norm(nrm(q));if(!v)return 9;const N=names.map(nrm).filter(Boolean);
+  if(N.includes(v))return 0;if(N.some(n=>n.startsWith(v)))return 1;if(N.some(n=>n.includes(v)))return 2;
+  if(/^[ㄱ-ㅎ]+$/.test(v))return N.some(n=>cho(n).startsWith(v))?3:9;
+  if(v.length<2)return 9;const w=snd(v);
+  return N.some(n=>{const x=snd(n);return x===w||(v.length>=3&&x.startsWith(w))||(v.length>=3&&dist(w,x)<=(w.length>=9?2:1))})?4:9}
+const PKD={al:()=>[...ALG.map(a=>({g:'al',k:a,n:a,s:(ALSYN[a]||'').split(','),sub:(ALSYN[a]||'').split(',').slice(0,4).join('·')})),...ALX.map(x=>({g:'al',k:x.n,n:x.n,s:x.a.split(','),sub:x.a.split(',').slice(0,4).join('·')}))],
+ meds:()=>[...MEDG.flatMap(([t,,arr])=>arr.map(([k,l])=>({g:'meds',k,n:l,s:[t,...l.split(/[·()\s]+/),...(MEDSYN[k]||'').split(',')],sub:t}))),
+   ...DRUG.flatMap(d=>d.ns.map(n=>({d:n,n,s:[],sub:(d.ing===n?'':d.ing+' · ')+(d.keys.length?d.keys.map(medLabel).join(' · ')+' 기준 적용':'음식과 함께 조심할 점이 등록돼 있지 않아요')})))],
+ cond:()=>COND.map(([k,l])=>({g:'cond',k,n:l,s:(CONDSYN[k]||'').split(','),sub:(CONDSYN[k]||'').split(',').slice(0,2).join('·')}))};
+function pkFind(kind,q){const all=PKD[kind]();if(!nrm(q))return {hit:all,sim:false};
+  const r=all.map(x=>[Math.min(near(q,[x.n]),near(q,x.s)+.5),x]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]);
+  const good=r.filter(x=>x[0]<4);return good.length?{hit:good.map(x=>x[1]),sim:false,top:good[0][0]}:{hit:r.slice(0,6).map(x=>x[1]),sim:r.length>0,top:4}}
 /* 추천 다섯 원칙: 건강 항목은 '주의할 것(안전 먼저)'과 '영양이 좋은지(영양 균형)'로 나눠 보여 준다 */
 const PRIN={safe:'안전 먼저',b:'몸 상태 회복',nut:'영양 균형',m:'기분 맞춤',c:'끼니에 알맞게',f:'내 평가'};
 const GENERAL=/^(한 끼 나트륨이 많은|포화지방이 많은 편|당이 많은 편)/;
@@ -1674,7 +1726,7 @@ function pair(m0,mods){
   const L={h:[],b:[],m:[],c:[],f:[]},hard=[],flags=[];
   const A=(l,v,why,lv)=>{if(!v)return;L[l].push([v,why]);if(lv)flags.push({l,lv,why,v})};
 
-  const al=m.al.filter(a=>P.al.includes(a));
+  const al=P.al.filter(a=>alHit(m,a)===2);
   if(al.length)hard.push(`알레르기 성분(${al.join('·')})이 들어 있어요.`);
   const gfHard=[md.stat_sl&&'심바스타틴·로바스타틴',md.stat_u&&'고지혈증약',md.ccb_fn&&'펠로디핀·니페디핀',md.bp_u&&'혈압약',md.imsup&&'면역억제제'].filter(Boolean);
   if(m.gf&&gfHard.length)hard.push(`자몽은 복용 중인 ${gfHard.join('·')}의 혈중 농도를 크게 올릴 수 있어요.${(md.stat_u||md.bp_u)?' 성분을 모르셔서 가장 조심스러운 기준을 적용했어요.':''}`);
@@ -1687,7 +1739,8 @@ function pair(m0,mods){
   else if(P.etc.preg&&m.merc>=2)hard.push('임신 중에는 수은이 많을 수 있는 대형 생선을 피하는 게 좋아요.');
   if(c.gout&&m.pu>=3)hard.push('퓨린이 매우 많아 통풍 발작 위험을 높일 수 있어요.');
 
-  if(m.alc){if(Object.values(c).some(Boolean)||Object.values(md).some(Boolean)||P.etc.preg||B.has('hang'))hard.push('질환이 있거나 약을 드시거나 임신·숙취 상태라면 술은 피하세요.');else A('h',-35,'술은 끼니로 점수를 매기지 않아요. 오늘밥상은 음식만 추천해요.','orange')}
+  if(m.alc){if(Object.values(c).some(Boolean)||Object.values(md).some(Boolean)||P.drugs.length||P.etc.preg||B.has('hang'))hard.push('질환이 있거나 약을 드시거나 임신·숙취 상태라면 술은 피하세요.');else A('h',-35,'술은 끼니로 점수를 매기지 않아요. 오늘밥상은 음식만 추천해요.','orange')}
+  {const mb=P.al.filter(a=>alHit(m,a)===1);if(mb.length)A('h',-15,`알레르기 재료(${mb.join('·')})가 들었을 수 있어요. 이름만으로는 알 수 없으니 꼭 확인하세요.`,'orange')}
   if(m.custom&&!m.kw&&hasHealth())A('h',-12,'이름만으로는 재료를 알 수 없어 알레르기·약·질환과 맞는지 확인하지 못했어요. 재료를 꼭 확인하세요.','orange');
   // ① 건강
   if(m.tyr===1&&md.maoi)A('h',-15,'발효 음식이라 티라민이 들어 있어요. 복용 중인 MAO 억제제와 맞지 않을 수 있어요.','orange');
@@ -1934,7 +1987,7 @@ function addFridge(name){
   $('#fq').value='';save();render()}
 
 /* 건강 정보 확인 상태: 'set'(입력함) · 'none'(없음 확인) · 없음(아직 확인 안 함) */
-const HAS={al:P=>P.al.length>0,meds:P=>Object.values(P.meds).some(Boolean),cond:P=>Object.values(P.cond).some(Boolean)};
+const HAS={al:P=>P.al.length>0,meds:P=>P.drugs.length>0||Object.values(P.meds).some(Boolean),cond:P=>Object.values(P.cond).some(Boolean)};
 function syncConf(){const P=st.p,c=P.conf;for(const g in HAS){if(HAS[g](P)){if(c[g]!=='set'&&g==='meds')c.medsAt=dstr(new Date());c[g]='set'}else if(c[g]==='set')delete c[g]}}
 function setNone(g){const P=st.p,c=P.conf;
   if(c[g]==='none'){delete c[g];return}
@@ -1943,9 +1996,9 @@ function setNone(g){const P=st.p,c=P.conf;
 const noneChip=g=>`<button class="chip none" data-none="${g}" aria-pressed="${st.p.conf[g]==='none'}">없어요</button>`;
 const OBS=[
  {k:'intro',t:'먼저 30초만 알려 주세요',l:'건강 정보와 오늘 컨디션을 알려 주시면, 피해야 할 음식을 먼저 걸러 내고 나에게 맞는 점수를 보여 드려요.'},
- {k:'al',t:'음식 알레르기가 있나요?',l:'있는 것을 모두 골라 주세요. 고른 성분이 든 메뉴는 \'위험\'으로 표시돼요.'},
- {k:'meds',t:'매일 드시는 약이 있나요?',l:'약 이름(상품명·성분명)으로 찾거나 아래에서 골라 주세요. 자몽·비타민K·칼륨처럼 음식과 부딪히는 약만 따로 봐요.'},
- {k:'cond',t:'진단받은 질환이 있나요?',l:'있는 것을 모두 골라 주세요. 임신 중이거나 채식이면 아래 \'그 밖에\'에서 골라 주세요.'},
+ {k:'al',t:'음식 알레르기가 있나요?',l:'검색해서 고르거나 직접 넣어 주세요. 고른 성분이 든 메뉴는 \'위험\'으로 표시돼요.'},
+ {k:'meds',t:'매일 드시는 약이 있나요?',l:'약 이름(상품명·성분명)으로 검색해 주세요. 자몽·비타민K·칼륨처럼 음식과 부딪히는 약만 따로 봐요.'},
+ {k:'cond',t:'진단받은 질환이 있나요?',l:'검색해서 모두 골라 주세요. 임신 중이거나 채식이면 아래 \'그 밖에\'에서 골라 주세요.'},
  {k:'today',t:'오늘 컨디션은 어떠세요?',l:'해당하는 것을 골라 주세요. 하루가 지나면 지워지고, 음식 먼저 화면에서 언제든 바꿀 수 있어요.'},
  {k:'done',t:'준비됐어요',l:'언제든 오른쪽 위 설정의 \'내 건강 정보\'에서 고칠 수 있어요.'}];
 let obStep=0;
@@ -1960,13 +2013,11 @@ function renderOb(){if($('#ob').hidden)return;const S=OBS[obStep],P=st.p,c=P.con
   let b='',f='';
   if(S.k==='intro'){b=`<p class="obpriv">🔒 입력한 정보는 이 휴대폰의 브라우저에만 저장되고 어디로도 보내지 않아요. 오늘밥상은 의료기기가 아니며 진단·치료를 대신하지 않는 참고용 서비스예요. 식단과 약은 의사·약사·영양사와 상담하세요. <button class="lk" data-nav="priv" style="padding:0">개인정보처리방침 보기</button></p>`;
     f=`<button class="yes" data-ob="next">시작하기</button>`}
-  else if(S.k==='al'){b=`<div class="chips">${ALG.map(a=>`<button class="chip" data-g="al" data-k="${a}" aria-pressed="${P.al.includes(a)}">${a}</button>`).join('')}</div>`;
+  else if(S.k==='al'){b='<div class="pkr" data-pk="al"></div>';
     f=`<button class="no" data-ob="none">없어요</button><button class="yes" data-ob="next" ${P.al.length?'':'disabled'}>다음</button>`}
-  else if(S.k==='meds'){b=`<form class="ask" id="odsf"><input id="odq" placeholder="약 이름 (예: 리피토, 노바스크)" autocomplete="off" aria-label="약 상품명 또는 성분명"><button type="submit">찾기</button></form><div id="odres"></div>
-      ${P.drugs.length?`<div class="dl"><h3>등록한 약</h3><div class="chips">${P.drugs.map(d=>`<button class="chip x" data-drm="${esc(d.n)}">${esc(d.n)}<span style="color:var(--mu);margin-left:4px">${esc(d.ing)}</span><b aria-hidden="true">×</b></button>`).join('')}</div></div>`:''}
-      ${MEDG.map(([t,ex,arr])=>`<h3>${t}${ex?' · 하나만':''}</h3><div class="chips">${arr.map(([k,l])=>`<button class="chip" data-g="meds" data-k="${k}" aria-pressed="${!!P.meds[k]}">${l}</button>`).join('')}</div>`).join('')}`;
+  else if(S.k==='meds'){b='<div class="pkr" data-pk="meds"></div>';
     f=`<button class="no" data-ob="none">없어요</button><button class="yes" data-ob="next" ${HAS.meds(P)?'':'disabled'}>다음</button>`}
-  else if(S.k==='cond'){b=`<div class="chips">${COND.map(([k,l])=>`<button class="chip" data-g="cond" data-k="${k}" aria-pressed="${!!P.cond[k]}">${l}</button>`).join('')}</div>
+  else if(S.k==='cond'){b=`<div class="pkr" data-pk="cond"></div>
       <h3>그 밖에</h3><div class="chips">${ETC.map(([k,l])=>`<button class="chip" data-g="etc" data-k="${k}" aria-pressed="${!!P.etc[k]}">${l}</button>`).join('')}</div>`;
     f=`<button class="no" data-ob="none">없어요</button><button class="yes" data-ob="next" ${HAS.cond(P)?'':'disabled'}>다음</button>`}
   else if(S.k==='today'){b=`<h3>몸 상태</h3><div class="chips">${chipsOf('body',BODY,k=>st.body.includes(k))}</div><h3>기분</h3><div class="chips">${chipsOf('mood',MOOD,k=>st.mood===k)}</div>`;
@@ -1974,43 +2025,62 @@ function renderOb(){if($('#ob').hidden)return;const S=OBS[obStep],P=st.p,c=P.con
   else{const row=(lab,g,txt)=>`<li><b>${lab}</b> ${c[g]==='none'?'없음 확인':c[g]==='set'?esc(txt):'<span style="color:var(--cond)">아직 안 정했어요</span>'}</li>`;
     b=`<ul class="obsum">${row('알레르기','al',P.al.join('·'))}${row('약','meds',[...P.drugs.map(d=>d.n),...MEDS.filter(([k])=>P.meds[k]&&!P.drugs.some(d=>(DRUG.find(y=>y.ns.includes(d.n))||{keys:[]}).keys.includes(k))).map(x=>x[1].replace(/ \(.*\)$/,''))].join(', '))}${row('질환','cond',COND.filter(([k])=>P.cond[k]).map(x=>x[1]).join(', '))}<li><b>컨디션</b> ${condSet()?esc(stateTxt().split(' · ').slice(1).join(' · ')):'<span style="color:var(--cond)">아직 안 정했어요</span>'}</li></ul>`;
     f=`<button class="yes" data-ob="finish">오늘밥상 시작하기</button>`}
-  $('#obb').innerHTML=b;$('#obf').innerHTML=f;
-  const fm=$('#odsf');if(fm){fm.addEventListener('submit',e=>{e.preventDefault();const q=$('#odq').value,r=findDrug(q);if(r.length===1&&norm(q)===r[0][1])return addDrug(r[0][1]);drugSearch(q)});
-    $('#odq').addEventListener('input',e=>{if(norm(e.target.value).length>=2)drugSearch(e.target.value);else $('#odres').innerHTML=''})}}
+  // 검색 목록을 쓰는 단계는 다시 그려도 입력창과 목록 위치를 지킨다
+  const o=$('#obb'),same=o.dataset.k===S.k&&o.querySelector('.pkr');if(same){const t=document.createElement('div');t.innerHTML=b;const h=t.querySelector('h3'),e=o.querySelector('h3');if(h&&e)e.nextElementSibling.replaceWith(h.nextElementSibling)}else{o.innerHTML=b;if(o.querySelector('.pkr'))pkO=''}
+  o.dataset.k=S.k;$('#obf').innerHTML=f;drawPks()}
 function missingBox(where){const c=st.p.conf,P=st.p;const miss=[['al','알레르기'],['meds','복용 약']].filter(([g])=>!c[g]);
   const stale=c.meds==='set'&&c.medsAt&&dleft(c.medsAt)<-90;
   if(miss.length)return `<div class="miss"><span>⚠️ ${miss.map(x=>x[1]).join('·')} 정보를 아직 확인하지 않아 <b>위험 음식 판정이 빠져 있을 수 있어요.</b></span><button data-obopen="${miss[0][0]}">30초 입력</button></div>`;
   if(stale)return `<div class="miss"><span>💊 3개월 전에 등록한 약을 지금도 그대로 드시나요?</span><span style="display:flex;gap:8px"><button class="alt2" data-medsok="1">그대로예요</button><button data-obopen="meds">바꿀게요</button></span></div>`;
   return ''}
 
-function renderProfile(){
-  const P=st.p;
-  $('#p-cond').innerHTML=noneChip('cond')+COND.map(([k,l])=>`<button class="chip" data-g="cond" data-k="${k}" aria-pressed="${!!P.cond[k]}">${l}</button>`).join('');
-  const untilRow=(g,keys)=>keys.filter(k=>UNTIL[k]&&UNTIL[k][0]===g&&P[g][k]).map(k=>`<label class="until">${UNTIL[k][1]} <input type="date" data-until="${k}" value="${esc(P.until[k]||'')}"> <span>지나면 자동으로 꺼져요</span></label>`).join('');
-  $('#p-cond').insertAdjacentHTML('beforeend',untilRow('cond',COND.map(x=>x[0])));
-  $('#dlist').innerHTML=P.drugs.length?`<div class="dl"><h3>내가 등록한 약</h3><div class="chips">${P.drugs.map(d=>`<button class="chip x" data-drm="${esc(d.n)}" aria-label="${esc(d.n)} 빼기">${esc(d.n)}<span style="color:var(--mu);margin-left:4px">${esc(d.ing)}</span><b aria-hidden="true">×</b></button>`).join('')}</div></div>`:'';
-  $('#p-meds').innerHTML=`<div class="chips" style="margin-top:8px">${noneChip('meds')}</div>`+MEDG.map(([t,ex,arr])=>`<h3>${t}${ex?' · 하나만':''}</h3><div class="chips">${arr.map(([k,l])=>`<button class="chip" data-g="meds" data-k="${k}" aria-pressed="${!!P.meds[k]}">${l}</button>`).join('')}</div>`).join('')
-    +untilRow('meds',MEDS.map(x=>x[0]));
-  $('#p-al').innerHTML=noneChip('al')+ALG.map(a=>`<button class="chip" data-g="al" data-k="${a}" aria-pressed="${P.al.includes(a)}">${a}</button>`).join('');
-  $('#p-etc').innerHTML=ETC.map(([k,l])=>`<button class="chip" data-g="etc" data-k="${k}" aria-pressed="${!!P.etc[k]}">${l}</button>`).join('');
-}
-
-function drugSearch(q){const box=$('#ob').hidden?$('#dres'):$('#odres');const r=findDrug(q);
-  if(!q.trim()){box.innerHTML='';return}
-  if(!r.length){box.innerHTML=`<div class="dres"><div class="dr none">"${esc(q.trim())}"은(는) 검색 목록에 없어요. 약 봉투의 성분명으로 다시 찾아보거나, 아래에서 '성분 모름'을 골라 주세요.</div></div>`;return}
-  box.innerHTML=`<div class="dres">${r.map(([d,n])=>{const has=st.p.drugs.some(x=>x.n===n);
-    const eff=d.keys.length?d.keys.map(medLabel).join(' · ')+' 기준 적용':'음식과 함께 조심할 점이 등록돼 있지 않아요';
-    return `<div class="dr${d.keys.length?'':' none'}"><div><b>${esc(n)}</b> <span>${esc(d.ing)}</span><small>${esc(eff)}</small></div>
-      <button class="go" data-dadd="${esc(n)}" ${has?'disabled':''}>${has?'등록됨':'등록'}</button></div>`}).join('')}</div>`}
-function addDrug(n){const d=DRUG.find(x=>x.ns.includes(n));if(!d||st.p.drugs.some(x=>x.n===n))return;
+const untilRow=g=>Object.keys(UNTIL).filter(k=>UNTIL[k][0]===g&&st.p[g][k]).map(k=>`<label class="until">${UNTIL[k][1]} <input type="date" data-until="${k}" value="${esc(st.p.until[k]||'')}"> <span>지나면 자동으로 꺼져요</span></label>`).join('');
+function renderProfile(){const P=st.p;
+  $('#p-etc').innerHTML=ETC.map(([k,l])=>`<button class="chip" data-g="etc" data-k="${k}" aria-pressed="${!!P.etc[k]}">${l}</button>`).join('');drawPks()}
+/* 검색해서 고르기 (오늘술상과 같은 방식): 입력창을 누르면 전체 목록이 열리고, 글자를 넣으면 좁혀진다. 고른 것만 아래에 남는다 */
+const PKH={al:'재료 검색 (예: 새우, 키위)',meds:'약 이름 검색 (예: 리피토)',cond:'질환 검색 (예: 당뇨)'},PKN={al:'알레르기',meds:'복용 중인 약',cond:'질환'};
+let pkO='';
+const drugKeys=n=>(DRUG.find(y=>y.ns.includes(n))||{keys:[]}).keys;
+function pkRows(kind,q){const P=st.p,{hit,sim}=pkFind(kind,q),t=q.trim(),on=x=>x.d?P.drugs.some(y=>y.n===x.d):x.g==='al'?P.al.includes(x.k):!!P[x.g][x.k];
+  const via=x=>{const v=nrm(q);return v&&x.g==='al'&&!nrm(x.n).includes(v)?x.s.find(y=>nrm(y).startsWith(v)):''};
+  let h=sim?`<p>“${esc(t)}”은(는) 없지만 이름이 비슷해요. <b>성분이 맞는지 확인하고</b> 골라 주세요.</p>`.replace('<b>성분이 맞는지 확인하고</b>',kind==='meds'?'<b>약 봉투의 성분과 같은지 확인하고</b>':'<b>맞는지 확인하고</b>'):'';
+  h+=hit.map(x=>{const o=on(x),y=via(x);return `<button type="button" ${x.d?(o?`data-drm="${esc(x.d)}"`:`data-dadd="${esc(x.d)}"`):`data-g="${x.g}" data-k="${esc(x.k)}"`} aria-pressed="${o}"><span>${y?`${esc(y)} → `:''}${esc(x.n)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span>${o?'<em>✓ 넣음</em>':''}</button>`}).join('');
+  const have=hit.some(x=>[x.n,...(x.g==='al'?x.s:[])].some(n=>nrm(n)===nrm(t)))||(kind==='al'?P.al:P.drugs.map(d=>d.n)).some(n=>nrm(n)===nrm(t));
+  if(nrm(t)&&!have&&kind==='al')h+=`<button type="button" data-cadd="al" data-v="${esc(t)}"><span>“${esc(t)}” 직접 넣기<small>이름에 이 재료가 들어간 음식을 위험으로 표시해요</small></span><em>＋</em></button>`;
+  if(nrm(t)&&!have&&kind==='meds'&&(!hit.length||sim))h+=`<button type="button" data-cadd="meds" data-v="${esc(t)}"><span>“${esc(t)}” 직접 넣기<small>음식과의 궁합은 확인하지 못해요. 약사에게 물어보세요</small></span><em>＋</em></button>`;
+  if(!hit.length&&kind==='cond')h+=`<p>“${esc(t)}”은(는) 아직 점수에 반영하지 못해요. 식단은 의사·영양사와 상담해 주세요.</p>`;
+  return h}
+function pkSel(kind){const P=st.p,chip=(at,n,sub)=>`<button class="chip x" ${at} aria-label="${esc(n)} 빼기">${esc(n)}${sub?`<span>${esc(sub)}</span>`:''}<b aria-hidden="true">×</b></button>`;let c='',note='';
+  if(kind==='al'){c=P.al.map(a=>chip(`data-g="al" data-k="${esc(a)}"`,a)).join('');
+    if(xAl().length)note=`<p>⚠️ ${esc(xAl().join('·'))}: 음식 이름과 일반적인 조리법으로만 걸러요. 이름에 드러나지 않으면 놓칠 수 있으니 원재료를 꼭 확인하세요.</p>`}
+  else if(kind==='meds'){const cov=new Set(P.drugs.flatMap(d=>drugKeys(d.n)));
+    c=P.drugs.map(d=>chip(`data-drm="${esc(d.n)}"`,d.n,d.unk?'궁합 확인 안 됨':d.ing===d.n?'':d.ing)).join('')+MEDS.filter(([k])=>P.meds[k]&&!cov.has(k)).map(([k,l])=>chip(`data-g="meds" data-k="${k}"`,l)).join('');
+    if(xDrug().length)note=`<p>⚠️ ${esc(xDrug().map(d=>d.n).join('·'))}: 음식과의 궁합을 알지 못해 점수에 반영하지 않았어요. 약사에게 물어보세요.</p>`}
+  else c=COND.filter(([k])=>P.cond[k]).map(([k,l])=>chip(`data-g="cond" data-k="${k}"`,l)).join('');
+  return `<div class="chips">${c||noneChip(kind)}</div>${note}${kind==='al'?'':untilRow(kind)}`}
+function drawPks(){document.querySelectorAll('.pkr').forEach(h=>{const k=h.dataset.pk,ob=!!h.closest('.ob'),id=(ob?'ob-':'')+k,o=pkO===id;
+  if(!h.firstChild)h.innerHTML=`<form class="pkf" data-pf="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="pq-${id}" placeholder="${PKH[k]}" aria-label="${PKN[k]} 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" data-pkt="${id}"></button></form><div class="pkl" id="pl-${id}" hidden></div><div class="pks"></div>`;
+  const L=h.querySelector('.pkl'),q=h.querySelector('input').value,y=L.scrollTop;L.hidden=!o;L.innerHTML=o?pkRows(k,q):'';L.scrollTop=y;
+  const b=h.querySelector('[data-pkt]');b.textContent=o?'닫기':'목록';b.setAttribute('aria-expanded',o);b.setAttribute('aria-controls','pl-'+id);
+  const S=h.querySelector('.pks');S.innerHTML=pkSel(k);if(ob){const n=S.querySelector('[data-none]');if(n)n.remove()}})}
+function pkOpen(id){if(pkO===id)return;pkO=id;drawPks();const f=document.querySelector(`[data-pf="${id}"]`);if(f)f.scrollIntoView({block:id.startsWith('ob-')?'nearest':'start',behavior:'auto'})}
+function pkClear(kind){document.querySelectorAll(`.pkr[data-pk="${kind}"] input[id^=pq]`).forEach(i=>i.value='')}
+function pkSubmit(id){const kind=id.replace('ob-',''),q=$('#pq-'+id).value,t=q.trim();if(!nrm(t))return;const {hit,top}=pkFind(kind,q);
+  const ex=hit.filter(x=>nrm(x.n)===norm(nrm(t))||(x.g==='al'&&x.s.some(y=>nrm(y)===nrm(t))));
+  if(ex.length===1){const x=ex[0];if(x.d)return addDrug(x.d);if(x.g==='al'){if(!st.p.al.includes(x.k))st.p.al.push(x.k);return pkDone('al')}if(!st.p[x.g][x.k])return document.querySelector(`#pl-${id} [data-k="${x.k}"]`).click();return}
+  if(!hit.length&&kind==='al')return addCustom('al',t);pkO=id;drawPks()}
+function pkDone(kind){pkClear(kind);syncConf();save();renderProfile();renderOb()}
+function addCustom(kind,v){const t=v.replace(/[<>"]/g,'').replace(/\s+/g,' ').trim().slice(0,20);if(!nrm(t))return;
+  if(kind==='al'){if(!st.p.al.some(a=>nrm(a)===nrm(t)))st.p.al.push(t)}else if(!st.p.drugs.some(d=>nrm(d.n)===nrm(t)))st.p.drugs.push({n:t,ing:'',unk:1});
+  pkDone(kind)}
+function addDrug(n){const d=DRUG.find(x=>x.ns.includes(n));if(!d)return;if(st.p.drugs.some(x=>x.n===n))return pkDone('meds');
   for(const k of d.keys){for(const grp of EXCL)if(grp.includes(k))for(const o of grp)if(o!==k&&st.p.meds[o]){st.p.meds[o]=false;
-      st.p.drugs=st.p.drugs.filter(x=>!(DRUG.find(y=>y.ns.includes(x.n))||{keys:[]}).keys.includes(o))}
+      st.p.drugs=st.p.drugs.filter(x=>!drugKeys(x.n).includes(o))}
     st.p.meds[k]=true;if(UNTIL[k]&&!st.p.until[k])st.p.until[k]=addDays(UNTIL[k][2])}
-  st.p.drugs.push({n,ing:d.ing});$('#dq').value='';syncConf();save();renderProfile();renderOb();drugSearch(n)}
-function removeDrug(n){const d=DRUG.find(x=>x.ns.includes(n));st.p.drugs=st.p.drugs.filter(x=>x.n!==n);
-  const still=new Set(st.p.drugs.flatMap(x=>(DRUG.find(y=>y.ns.includes(x.n))||{keys:[]}).keys));
-  if(d)for(const k of d.keys)if(!still.has(k)){st.p.meds[k]=false;delete st.p.until[k]}
-  syncConf();save();renderProfile();renderOb();$('#dres').innerHTML=''}
+  st.p.drugs.push({n,ing:d.ing});pkDone('meds')}
+function removeDrug(n){st.p.drugs=st.p.drugs.filter(x=>x.n!==n);const still=new Set(st.p.drugs.flatMap(x=>drugKeys(x.n)));
+  for(const k of drugKeys(n))if(!still.has(k)){st.p.meds[k]=false;delete st.p.until[k]}
+  syncConf();save();renderProfile();renderOb()}
 
 /* ───────── 화면 (오늘술상 v370과 같은 구성: 검색 하나 → 바로 결과 카드) ───────── */
 const PCAT=[['밥','🍚','밥'],['국물','🍲','국·찌개'],['면','🍜','면'],['죽','🥣','죽'],['구이','🥩','구이'],['요리','🍳','주요리'],
@@ -2088,7 +2158,7 @@ const ring=e=>e.hard.length?'<span class="dng">위험</span>':`<span class="rw $
 const ringL=e=>e.hard.length?'<span class="dng">위험</span>':`<span class="rw ${band(e.sc)[0]}"><span class="ring"><b>${e.sc}</b><small>점</small></span>${band(e.sc)[1]}</span>`;
 /* 건강 정보에서 나온 이유는 화면에 바로 드러내지 않고, 결과 카드에서 '이유 보기'를 눌렀을 때만 보여 준다 */
 let why=false;
-const hasHealth=()=>{const P=st.p,on=o=>Object.values(o).some(Boolean);return P.al.length>0||on(P.cond)||on(P.meds)||on(P.etc)};
+const hasHealth=()=>{const P=st.p,on=o=>Object.values(o).some(Boolean);return P.al.length>0||P.drugs.length>0||on(P.cond)||on(P.meds)||on(P.etc)};
 function secret(e){return e.hard.length>0||(hasHealth()&&e.L.h.some(x=>x[1]))}
 function reasons(e,n,open){const r=[],mask=!open&&hasHealth();
   if(e.hard.length)return mask?[['hd','!','내 건강 정보와 맞지 않는 음식이에요. 드시지 마세요.',PRIN.safe]]:e.hard.map(t=>['hd','!',t,PRIN.safe]);
@@ -2110,6 +2180,7 @@ function mainCard(e,o={}){const m=e.m,hard=e.hard.length,tip=withTip(e),fv=st.fb
     ${hasHealth()&&(secret(e)||al||st.p.etc.veg)?`<button class="lk whyb" data-why="1" aria-expanded="${why}">${why?'이유 가리기':'건강 관련 이유 보기 ›'}</button>`:''}
     ${tip?`<p class="tip">${esc(tip.t.join(', '))} → <b>${tip.sc}점 ${band(tip.sc)[1]}</b></p>`:''}
     ${m.custom?`<p class="est">${m.kw?'등록되지 않은 음식이라 이름으로 특성을 추정했어요. 결과가 대략적일 수 있어요.':'등록되지 않은 음식이고 이름에서 단서를 찾지 못해 일반적인 한 끼로 가정했어요.'}${m.al.length?` 추정 알레르기: ${esc(m.al.join('·'))}.`:''}${al?' 알레르기 성분은 원재료를 꼭 확인하세요.':''}</p>`:''}
+    ${xAl().length||xDrug().length?`<p class="est">⚠️ ${[xAl().length&&'직접 넣은 알레르기는 음식 이름으로만 확인해요. 원재료를 꼭 확인하세요.',xDrug().length&&'음식과의 궁합을 확인하지 못한 약이 있어요. 약사에게 물어보세요.'].filter(Boolean).join(' ')}</p>`:''}
     ${!m.custom&&(al||st.p.etc.veg)?!why?'<p class="est">원재료를 꼭 확인하세요.</p>':`<p class="est">${hidden(m).map(esc).join(' ')} 알레르기 성분은 메뉴 이름과 일반적인 조리법으로 추정했어요. 원재료를 꼭 확인하세요.</p>`:''}
     ${o.open?`<div class="btns"><button class="btn g" data-next="1">다른 음식 보기</button><button class="btn" data-share="${esc(m.n)}">공유하기</button></div>`
      :`${m.nu?`<p class="nu">1인분 약 ${m.nu.g}g · 나트륨 ${m.nu.na.toLocaleString()}mg · 당류 ${m.nu.sug}g · 포화지방 ${m.nu.sat}g (식약처 영양성분DB)</p>`:''}
@@ -2212,16 +2283,16 @@ function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
       :`<li style="display:block;color:var(--mu)">${z==='r'?'냉장':'냉동'}칸이 비어 있어요.</li>`}</ul><p class="nt">밥과 기본 양념(간장·된장·고추장)은 늘 있다고 보고 계산해요. 소비기한은 넣은 날 기준 예시 값이니 포장에 적힌 날짜로 고쳐 주세요.</p></section>`}
 
 /* 설정 */
-function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
+function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v4';
+const APP_VERSION='2026.12-v5';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const pick=(k,a)=>a.map(([v,l])=>`<button class="chip" data-ui="${k}" data-k="${v}" aria-pressed="${st.ui[k]===v}">${l}</button>`).join('');
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
 const wipeBtn=(k,l)=>`<button class="btn g w" data-wipe="${k}">${wipeK===k?'한 번 더 누르면 지워요':l}</button>`;
-const bkText=b=>{const P=b.p,n=P.al.length+[P.cond,P.meds,P.etc].reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0);return `건강 정보 ${n?n+'가지':'없음'} · 냉장고 ${b.fridge.length}가지 · 평가 ${Object.keys(b.fb).length}개`};
+const bkText=b=>{const P=b.p,n=P.al.length+P.drugs.filter(d=>d.unk).length+[P.cond,P.meds,P.etc].reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0);return `건강 정보 ${n?n+'가지':'없음'} · 냉장고 ${b.fridge.length}가지 · 평가 ${Object.keys(b.fb).length}개`};
 const SPOP={style:()=>`<p class="sl">색 테마</p><div class="sgd">${UIS.style.map(([k,l,g])=>`<button data-ui="style" data-k="${k}" aria-pressed="${st.ui.style===k}"><i style="background:${g}"></i>${l}</button>`).join('')}</div>
    <p class="sl">밝기</p><div class="chips">${pick('bright',UIS.bright)}</div><p class="sl">글자 크기</p><div class="chips">${pick('fs',UIS.fs)}</div><p style="margin-top:12px">고르는 즉시 앱 전체에 적용돼요.</p>`,
  data:()=>`<p>앱 버전 ${APP_VERSION} · 수록 음식 ${MENU.length.toLocaleString()}종</p><p class="sl">백업 · 복원</p>
@@ -2240,9 +2311,9 @@ const bkData=()=>({app:BKID,v:1,at:new Date().toISOString(),p:st.p,fb:st.fb,rec:
 function readBackup(txt){const d=JSON.parse(txt);if(!d||d.app!==BKID||!d.p||typeof d.p!=='object')throw new Error('not backup');
   const S=(x,n=40)=>typeof x==='string'?x.slice(0,n):'',DT=x=>/^\d{4}-\d{2}-\d{2}$/.test(x)?x:'',A=x=>Array.isArray(x)?x:[],O=x=>x&&typeof x==='object'?x:{},p=d.p;
   const flags=(L,o)=>Object.fromEntries(L.map(x=>x[0]).filter(k=>O(o)[k]===true).map(k=>[k,true]));
-  const P={cond:flags(COND,p.cond),meds:flags(MEDS,p.meds),etc:flags(ETC,p.etc),al:ALG.filter(a=>A(p.al).includes(a)),until:{},drugs:[],conf:{}};
+  const P={cond:flags(COND,p.cond),meds:flags(MEDS,p.meds),etc:flags(ETC,p.etc),al:[...new Set(A(p.al).map(x=>S(x,20).trim()).filter(x=>x&&!/[<>"]/.test(x)))].slice(0,30),until:{},drugs:[],conf:{}};
   for(const k in UNTIL)if(DT(O(p.until)[k]))P.until[k]=DT(p.until[k]);
-  for(const x of A(p.drugs)){const g=DRUG.find(y=>y.ns.includes(O(x).n));if(g&&!P.drugs.some(y=>y.n===x.n))P.drugs.push({n:x.n,ing:g.ing})}
+  for(const x of A(p.drugs)){const g=DRUG.find(y=>y.ns.includes(O(x).n));if(g&&!P.drugs.some(y=>y.n===x.n))P.drugs.push({n:x.n,ing:g.ing});else if(!g&&O(x).unk&&!/[<>"]/.test(S(x.n,20))&&S(O(x).n,20).trim()&&!P.drugs.some(y=>y.n===S(x.n,20)))P.drugs.push({n:S(x.n,20),ing:'',unk:1})}
   for(const k of ['al','meds','cond'])if(['set','none'].includes(O(p.conf)[k]))P.conf[k]=p.conf[k];if(DT(O(p.conf).medsAt))P.conf.medsAt=p.conf.medsAt;
   // 고른 항목이 있는데 '없어요'로 적힌 파일은 고른 항목을 따른다
   for(const g in HAS){if(HAS[g](P))P.conf[g]='set';else if(P.conf[g]==='set')delete P.conf[g]}
@@ -2259,7 +2330,7 @@ function wipeData(k){if(k==='rec'||k==='all')st.rec=[];if(k==='fb'||k==='all')st
 /* 앱 사용법 (화면 사진 위주) */
 const HOWTO=[['food','음식 먼저 — 먹고 싶은 음식 점수 보기',[['01-home','① 음식을 검색하거나 ② 추천 음식을 눌러요. ③ 오늘 컨디션도 골라 주세요'],['02-result','점수와 이유가 나와요. ① 다른 음식 보기 ② 공유하기 ③ 추천 원칙']],'점수 자세히 보기를 누르면 다섯 원칙마다 몇 점인지 볼 수 있어요. 건강과 관련된 이유는 눌러야 보여요.'],
  ['cat','분류/상황별로 찾기',[['03-cat','① 음식 종류나 ② 해장·저염 같은 상황으로 골라요']],'먹고 싶은 음식이 떠오르지 않을 때 편해요.'],
- ['user','내 건강 먼저 — 지금 상태로 추천받기',[['04-user','① 기분과 ② 몸 상태를 고르면 추천이 바로 바뀌어요'],['05-prof','알레르기·약·질환은 설정의 내 건강 정보에서 한 번만 넣어요']],'오늘 피할 음식도 함께 보여 드려요. 컨디션은 하루가 지나면 지워져요.'],
+ ['user','내 건강 먼저 — 지금 상태로 추천받기',[['04-user','① 기분과 ② 몸 상태를 고르면 추천이 바로 바뀌어요'],['05-prof','알레르기·약·질환은 설정의 내 건강 정보에서 ① 검색하고 ② 골라요. ③ 고른 것만 아래에 남아요']],'오늘 피할 음식도 함께 보여 드려요. 컨디션은 하루가 지나면 지워져요.'],
  ['fridge','내 냉장고 — 있는 재료로 만들기',[['06-fridge','지금 만들 수 있는 메뉴를 점수 순으로 보여 줘요'],['07-add','① 냉장·냉동을 고르고 ② 재료나 남은 음식을 넣어요']],'소비기한이 가까운 재료를 쓰는 메뉴가 먼저 나와요.'],
  ['set','공유 · 설정',[['08-share','그림 카드에 건강 정보와 컨디션은 넣지 않아요'],['09-set','화면 스타일, 데이터(백업·복원), 검색 팁']],'']];
 const renderHowto=()=>bar_('앱 사용법')+`<p class="sub" style="margin:0 0 10px">화면 사진의 빨간 번호를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.</p>
@@ -2389,6 +2460,8 @@ document.addEventListener('click',ev=>{
   if(D.zone){st.zone=D.zone;$('#fnote').textContent='';save();return render()}
   if(D.fadd!==undefined)return addFridge(D.fadd);
   if(D.frm!==undefined){st.fridge=st.fridge.filter(x=>x.id!==D.frm);save();return render()}
+  if(D.pkt)return pkO===D.pkt?(pkO='',drawPks()):pkOpen(D.pkt);
+  if(D.cadd)return addCustom(D.cadd,D.v);
   if(D.dadd!==undefined)return addDrug(D.dadd);
   if(D.drm!==undefined)return removeDrug(D.drm);
   if(D.fb){const v=+D.v;st.fb[D.fb]=(st.fb[D.fb]||0)===v?0:v;save();return render()}
@@ -2404,7 +2477,7 @@ document.addEventListener('click',ev=>{
         if(UNTIL[k]&&!st.p.until[k])st.p.until[k]=addDays(UNTIL[k][2])}
       else{delete st.p.until[k];if(g==='meds')st.p.drugs=st.p.drugs.filter(x=>!(DRUG.find(y=>y.ns.includes(x.n))||{keys:[]}).keys.includes(k))}
       if(on&&g==='meds')for(const grp of EXCL)if(grp.includes(k))for(const o of grp)if(o!==k)st.p.drugs=st.p.drugs.filter(x=>!(DRUG.find(y=>y.ns.includes(x.n))||{keys:[]}).keys.includes(o))}
-    syncConf();save();renderProfile();renderOb()}
+    if(b.closest('.pkl'))pkClear(g);syncConf();save();renderProfile();renderOb()}
 });
 
 /* 입력 자동완성: 글자를 입력한 뒤에만, 그 글자가 들어간 항목을 보여 줌 */
@@ -2419,14 +2492,15 @@ function sgOpen(inp){sgClose();const src=SG[inp.id],v=nrm(inp.value);if(!v)retur
   const d=document.createElement('div');d.className='sg';
   d.innerHTML=hit.slice(0,8).map(([,,n])=>{const m=inp.id==='q'&&byName(n);return `<button type="button" data-sg="${esc(n)}"><span>${esc(n)}</span>${m?pair(m).hard.length?'<em class="rk">위험</em>':`<small>${esc(catl(m))}</small>`:''}</button>`}).join('');
   inp.closest('form').appendChild(d)}
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')$('#clr').hidden=!t.value;if(t.id==='q'||t.id==='fq')sgOpen(t)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')$('#clr').hidden=!t.value;if(t.id==='q'||t.id==='fq')sgOpen(t);if(t.id.startsWith('pq-')){pkO=t.id.slice(3);drawPks();$('#pl-'+pkO).scrollTop=0}});
+document.addEventListener('focusin',e=>{if(e.target.id&&e.target.id.startsWith('pq-'))pkOpen(e.target.id.slice(3))});
+document.addEventListener('click',e=>{if(pkO&&e.target.isConnected&&!e.target.closest('.pkr')){pkO='';drawPks()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b){const f=b.closest('form');f.querySelector('input').value=b.dataset.sg;sgClose();f.requestSubmit()}else if(!e.target.closest('.sbox,.ask'))sgClose()},true);
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   if(id==='qf'){sgClose();$('#q').blur();openFood($('#q').value)}
   else if(id==='frf'){sgClose();addFridge($('#fq').value)}
-  else if(id==='dsf'){const q=$('#dq').value,r=findDrug(q);if(r.length===1&&norm(q)===r[0][1])return addDrug(r[0][1]);drugSearch(q)}});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const zz=document.querySelector('.zoom');if(zz)return zz.remove();if(document.querySelector('.sg'))return sgClose();if(document.querySelector('.ptip'))return closeTip();if(!$('#ob').hidden)return closeOb(st.ob||'skip');if(anySheet())closeSheet()});
-$('#dq').addEventListener('input',e=>{if(norm(e.target.value).length>=2)drugSearch(e.target.value);else $('#dres').innerHTML=''});
+  else if(e.target.dataset.pf)pkSubmit(e.target.dataset.pf)});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const zz=document.querySelector('.zoom');if(zz)return zz.remove();if(document.querySelector('.sg'))return sgClose();if(pkO){pkO='';return drawPks()}if(document.querySelector('.ptip'))return closeTip();if(!$('#ob').hidden)return closeOb(st.ob||'skip');if(anySheet())closeSheet()});
 document.addEventListener('change',e=>{const uk=e.target.dataset.until;if(uk){if(e.target.value)st.p.until[uk]=e.target.value;return save()}
   const id=e.target.dataset.date;if(!id)return;const x=st.fridge.find(y=>y.id===id);if(x){x.d=e.target.value;save();render()}});
 
