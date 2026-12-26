@@ -53,6 +53,8 @@ const r=await p.evaluate(T=>{const {MENU,DRUG,MEDS,pair,st,findMenu,getM,recList
  const keys=new Set(MEDS.map(x=>x[0])),bad=DRUG.filter(d=>d.keys.some(k=>!keys.has(k)));o.push((bad.length?'FAIL ':'ok ')+'약 사전 기준 이름 '+bad.map(d=>d.ing));
  // 추천 목록에는 위험·큰 주의 음식이 없다
  for(const [k] of MEDS){st.p=P(k);const L=recList(evalAll()),x=L.filter(e=>e.hard.length||e.flags.some(f=>f.lv==='orange'));o.push((x.length||L.length<20?'FAIL ':'ok ')+k+' 추천 목록 안전 ('+L.length+')')}
+ // 칼륨 소금 안내: 칼륨을 올릴 수 있는 약이나 콩팥병이면 고혈압·심부전을 고르지 않아도 나온다
+ for(const [k,want] of [['raas',1],['ksp',1],['bp_u',1],['imsup',1],['c:ckd',1],['c:ckd_d',1],['ccb_am',0],['warf',0],['c:htn',0]]){st.p=P(k);const has=/칼륨 소금/.test(__i.notices());o.push((has===!!want?'ok ':'FAIL ')+k+' 칼륨 소금 안내 '+(want?'있음':'없음'))}
  // 성분을 모르는 약 + 자몽
  st.p={...Z,drugs:[{n:'모르는약',ing:'',unk:1}]};o.push((ev('자몽주스').sc<=65?'ok ':'FAIL ')+'모르는 약 × 자몽은 65점 이하');
  o.push((n>=100?'ok ':'FAIL ')+'조합 '+n+'개');return o},T);
