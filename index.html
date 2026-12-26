@@ -2659,7 +2659,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v25';
+const APP_VERSION='2026.12-v26';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2675,8 +2675,9 @@ const SPOP={style:()=>`${[['style','색 테마'],['bright','밝기'],['fs','글�
 SPOP.exp=()=>`<p>앱을 열 때 하루 한 번 알려 드리고, 내 냉장고 탭에 개수를 표시해요. 앱을 닫아 둔 동안에는 알림이 가지 않아요.</p><div class="seg">${[['1','켜기'],['0','끄기']].map(([k,l])=>`<button data-expon="${k}" aria-selected="${st.exp.on===(k==='1')}">${l}</button>`).join('')}</div>${st.exp.on?`<p class="sl">며칠 전부터</p><div class="seg">${[1,2,3].map(n=>`<button data-expd="${n}" aria-selected="${st.exp.days===n}">${n}일</button>`).join('')}</div>`:''}`;
 const popRow=(k,e,t,d)=>`<button class="row" data-pop="${k}" aria-expanded="${setOpen===k}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(d)}</small></span><em>›</em></button>${setOpen===k?`<div class="spop" id="spop">${SPOP[k]()}</div>`:''}`;
 const renderSet=()=>bar_('설정',1)+setRow('prof','🩺','내 건강 정보',profTxt()?'입력한 정보 조회·수정':'알레르기·약·질환을 넣으면 점수에 반영돼요')
-  +setRow('howto','📖','앱 사용법','화면 사진으로 보는 기능 안내')+popRow('style','🎨','화면 스타일',`${uiLab('style')} · ${uiLab('bright')}`)+popRow('data','💾','데이터',`백업·복원 · 앱 버전 ${APP_VERSION}`)+popRow('exp','⏰','소비기한 알림',st.exp.on?`켜짐 · ${st.exp.days}일 전부터`:'꺼짐')+popRow('tips','💡','검색 팁','초성 · 일부 글자 · 다른 이름')
-  +setRow('how','⚖️','추천 원칙','점수를 정하는 다섯 원칙')+setRow('about','🛟','안전 안내와 출처','의료 안내 · 응급 연락처 · 자료 출처')+setRow('priv','🔒','개인정보처리방침','건강 정보는 휴대폰 안에만 저장돼요');
+  +setRow('priv','🔒','개인정보처리방침','건강 정보는 휴대폰 안에만 저장돼요')+setRow('about','🛟','안전 안내와 출처','의료 안내 · 응급 연락처 · 자료 출처')
+  +setRow('howto','📖','앱 사용법','화면 사진으로 보는 기능 안내')+setRow('how','⚖️','추천 원칙','점수를 정하는 다섯 원칙')
+  +popRow('style','🎨','화면 스타일',`${uiLab('style')} · ${uiLab('bright')}`)+popRow('data','💾','데이터',`백업·복원 · 앱 버전 ${APP_VERSION}`)+popRow('tips','💡','검색 팁','초성 · 일부 글자 · 다른 이름')+popRow('exp','⏰','소비기한 알림',st.exp.on?`켜짐 · ${st.exp.days}일 전부터`:'꺼짐');
 /* 백업 파일: 읽을 때는 아는 항목만 골라 담는다 */
 const BKID='oneul-bapsang';
 const bkData=()=>({app:BKID,v:1,at:new Date().toISOString(),p:st.p,fb:st.fb,rec:st.rec,fridge:st.fridge,shop:st.shop,ui:st.ui});
