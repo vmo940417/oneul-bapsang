@@ -1,5 +1,5 @@
 require('./env');
-const {run}=require('./lib');const day=(()=>{const d=new Date(Date.now()-4*36e5);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`})();const h=new Date().getHours(),slot=h>=21||h<5?'night':h<10?'am':h<15?'noon':'eve',other=slot==='am'?'night':'am';
+const {run}=require('./lib');const day=(()=>{const d=new Date(Date.now()-4*36e5);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`})();const h=new Date().getHours(),slot=h>=21||h<5?'night':h<11?'am':h<16?'noon':'eve',other=slot==='am'?'night':'am';
 const S=(mt,x)=>Object.assign({day,body:['hang'],mt},x);(async()=>{await Promise.all([
 run('ask',async({p,ok,w,T,S})=>{ok('asked',/고른 숙취, 아직 그대로인가요/.test(await T()));await S('w1');await p.click('[data-still]');await w();ok('gone, kept',!/아직 그대로/.test(await T())&&!!(await p.$('.mine .chip.x[data-k="hang"]')));await p.reload();await w(400);ok('not again',!/아직 그대로/.test(await T()))},S(other)),
 run('better',async({p,ok,w,T,S})=>{await p.fill('#q','라면');await p.press('#q','Enter');await w();ok('asked on result',/아직 그대로/.test(await T()));await S('w2');const a=await p.$eval('.pk .ring b',e=>+e.textContent);await p.click('[data-better]');await w();ok('rescored',await p.$eval('.pk .ring b',e=>+e.textContent)>a);ok('fine',/괜찮아요/.test(await T())&&!/아직 그대로/.test(await T()))},S(other)),

@@ -1713,7 +1713,7 @@ const KEY='oneulsiktak.v1';
 /* 컨디션의 하루는 새벽 4시에 바뀐다(자정 넘긴 야식 때 방금 고른 컨디션이 지워지지 않게) */
 const condDay=()=>{const d=new Date(Date.now()-4*36e5);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
-const autoTime=()=>{const h=new Date().getHours();return h>=21||h<5?'night':h<10?'am':h<15?'noon':'eve'};
+const autoTime=()=>{const h=new Date().getHours();return h>=21||h<5?'night':h<11?'am':h<16?'noon':'eve'};
 const st={ob:'',p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],mode:[],time:autoTime(),off:0,rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],zone:'r',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
 /* 화면 스타일 */
 const UIS={style:[['sprout','새싹 연두','linear-gradient(140deg,#2f5f17,#5a9a2c 55%,#8cc152)'],['forest','포레스트 그린','linear-gradient(140deg,#0f2a1f,#24503b 55%,#4f8a68)'],['navy','미드나잇 네이비','linear-gradient(140deg,#0f2340,#1f3f6e 55%,#3f6aa3)'],['wine','와인 레드','linear-gradient(140deg,#4a0d22,#7a1f3d 55%,#a3385a)']],
@@ -1827,8 +1827,9 @@ function pair(m0,mods){
   if(B.has('hang')){A('b',m.hang?15:0,(m.cat==='국물'||m.warm)&&!c.hf&&!c.ckd_d?'따뜻한 국물이 숙취로 빠진 수분을 채워 줘요':'숙취로 지친 속을 편하게 달래 줘요');A('b',m.hyd&&!c.hf&&!c.ckd_d?5:0,m.hang&&(m.cat==='국물'||m.warm)?'따뜻한 국물이 숙취로 빠진 수분을 채워 줘요':'수분이 많아 숙취로 마른 목을 달래 줘요');
     if(m.oil>=2||m.fat>=3)A('b',-15,'기름진 음식은 숙취로 지친 속을 더 불편하게 해요.','orange');
     if(m.caf)A('b',-10,'카페인은 탈수를 심하게 할 수 있어요.','grey');if(m.sp>=2)A('b',-5,'자극적인 맛이라 지친 속에 부담이 될 수 있어요')}
-  if(B.has('cold')){A('b',m.warm?10:0,'따뜻해서 으슬으슬한 몸을 데워 줘요');A('b',m.vc>=2?10:0,'비타민 C가 들어 있어 감기 기운이 있을 때 먹기 좋아요');
+  if(B.has('cold')){A('b',m.warm?10:0,'따뜻해서 으슬으슬한 몸을 데워 줘요');A('b',m.vc>=2&&!/햄|소시지|소세지|베이컨|스팸|핫도그/.test(m.n)?10:0,'비타민 C가 들어 있어 감기 기운이 있을 때 먹기 좋아요');
     if(m.cold)A('b',-10,'차가운 음식은 감기 기운이 있을 때 부담이 될 수 있어요.','grey');if(m.sp>=2)A('b',-5,'자극적인 맛이라 지친 속에 부담이 될 수 있어요')}
+  if((B.has('cold')||B.has('hang'))&&!B.has('indig')&&m.raw>=2)A('b',-12,'날음식이라 약해진 몸에 부담이 될 수 있어요.','grey');
   if(B.has('cold')&&(m.oil>=2||m.rich))A('b',-8,'기름진 음식은 감기 기운이 있을 때 소화에 부담이 돼요.','grey');
   if(B.has('sleep')&&m.big)A('b',-8,'양과 열량이 많아 자기 전에는 부담이 돼요.','grey');
   const fry=m.oil>=2||m.fat>=3||(DEEP.test(m.n)&&!(mods&&mods.oil<2)),fatty=m.rich||(m.nu&&m.nu.fat>=15)||PANFRY.test(m.n),slow=B.has('indig')&&(fry||fatty||m.big);
@@ -1906,13 +1907,15 @@ const thin=m=>m.cat==='국물'&&!!m.nu&&m.nu.kcal<150;
 /* 100kcal도 안 되는 국·찌개는 한 끼로 추천하지 않는다(검색하면 점수와 '밥 곁들이기'는 보여 준다) */
 const broth=m=>m.cat==='국물'&&!!m.nu&&m.nu.kcal<100;
 const ODD=/홍어|잉어|붕어|메기|숭어|송어|망둥어|도루묵|볼락|번데기|소간|몸국|게국지|뱅어|고디|곰치|꿩|양태|적어|서대|밴댕이|세발|칠면조|미더덕|선지|소라|섞어|가오리|간재미|도가니|선짓국|해신탕|소내장|양미리|알탕/;
-function recList(all){
+function recList(all){return recBy(all,st.mode)}
+function recBy(all,mode){
   const d=today();
   const pool=all.filter(e=>!e.hard.length&&mealOK(e.m)&&!(e.worst&&e.worst.lv==='orange')&&!e.m.nx&&!(st.p.etc.veg&&e.m.mq)&&!(st.p.etc.veg&&e.m.meat)
-    &&(!st.mode.length||st.mode.some(x=>e.m.modes.includes(x))));
+    &&(!mode.length||mode.some(x=>e.m.modes.includes(x))));
   pool.forEach(e=>e.r=e.raw+hash(e.m.n+d)*2+(e.m.db?0:2)-(ODD.test(e.m.n)?6:0)-(thin(e.m)?5:0));
-  pool.sort((a,b)=>b.r-a.r);
-  const out=[],rest=pool.slice();
+  return spread(pool.sort((a,b)=>b.r-a.r))}
+/* 같은 분류가 잇따라 나오지 않게 섞는다 */
+function spread(pool){const out=[],rest=pool.slice();
   while(rest.length){const used=new Set(out.slice(-2).map(e=>e.m.cat));
     const i=rest.findIndex(e=>!used.has(e.m.cat));out.push(rest.splice(i<0?0:i,1)[0])}
   return out}
@@ -2081,6 +2084,7 @@ function drawPks(){document.querySelectorAll('.pkr').forEach(h=>{const k=h.datas
 /* 눌러서 여는 말풍선 목록: 끼니·먹는 방법·화면 설정처럼 몇 개 중에 고를 때 쓴다 */
 const BUB={time:{t:'끼니',L:()=>TIME.map(([k,l])=>[`data-s="time" data-k="${k}"`,l,st.time===k])},
  mode:{t:'먹는 방법',L:()=>[['','전체 메뉴'],...MODE].map(([k,l])=>[`data-s="mode" data-k="${k}"`,l,(st.mode[0]||'')===k])},
+ foc:{t:'컨디션',L:()=>[['','','모든 컨디션'],...condL()].map(([k,,l])=>[`data-foc="${k}"`,l,foc===k])},
  etc:{t:'임신·채식',none:'해당 없음',L:()=>ETC.map(([k,l])=>[`data-g="etc" data-k="${k}"`,l,!!st.p.etc[k]])},
  ...Object.fromEntries([['style','색 테마'],['bright','밝기'],['fs','글자 크기']].map(([k,t])=>[k,{t,L:()=>UIS[k].map(([v,l,g])=>[`data-ui="${k}" data-k="${v}"`,l,st.ui[k]===v,g])}]))};
 let bubO='';
@@ -2125,7 +2129,7 @@ const SUBR={국물:[['찌개',/찌개|순두부/],['전골·샤브샤브',/전�
  요리:[['탕수·튀김',/튀김|탕수|강정|까스|가스|튀각|부각|깐풍|깐쇼|라조기|멘보샤|치즈볼|치즈스틱|감바스/],['전·부침',/전$|빈대떡|부침|장떡|산적|화양적/],['찜',/찜|볼찜/],['조림',/조림/],['볶음',/볶음|볶이|잡채|닭도리/]],
  간식:[['빵·케이크',/빵|케이크|도넛|머핀|베이글|크로와상|카스텔라|파이|페이스트리|프레즐|츄러스|토스트|마카롱|다쿠아즈|비스킷/],['떡·한과',/떡|송편|경단|편$|설기|절편|약과|약식|유과|인절미|다식|산자|매작과|부꾸미|개피/],['샌드위치·간단식',/샌드위치|핫도그|크로켓|만두/]]};
 const CATL=Object.fromEntries(PCAT.map(x=>[x[0],x[2]])),CATE=Object.fromEntries(PCAT.map(x=>[x[0],x[1]]));
-const emo=m=>m.cat==='반찬'&&/계란|달걀/.test(m.n)?'🥚':m.cat==='구이'&&m.shell?'🦪':m.cat==='구이'&&m.al.includes('갑각류')?'🦐':m.cat==='구이'&&m.seaf?'🐟':CATE[m.cat]||'🍽️',catl=m=>CATL[m.cat]||m.cat;
+const emo=m=>m.cat==='간식'&&/^(군|찐|삶은 )?(고구마|감자|옥수수)$/.test(m.n)?/고구마/.test(m.n)?'🍠':/감자/.test(m.n)?'🥔':'🌽':m.cat==='반찬'&&/계란|달걀/.test(m.n)?'🥚':m.cat==='구이'&&m.shell?'🦪':m.cat==='구이'&&m.al.includes('갑각류')?'🦐':m.cat==='구이'&&m.seaf?'🐟':CATE[m.cat]||'🍽️',catl=m=>CATL[m.cat]||m.cat;
 const SUGG=['김치찌개','비빔밥','칼국수','제육볶음 정식','초밥','삼겹살','떡볶이','닭가슴살 샐러드'].filter(byName);
 const I={gear:'<svg viewBox="0 0 24 24"><path d="M10.3 2.6h3.4l.5 2.6a7.4 7.4 0 0 1 1.9 1.1l2.5-.9 1.7 2.9-2 1.8a7.6 7.6 0 0 1 0 2.2l2 1.8-1.7 2.9-2.5-.9a7.4 7.4 0 0 1-1.9 1.1l-.5 2.6h-3.4l-.5-2.6a7.4 7.4 0 0 1-1.9-1.1l-2.5.9-1.7-2.9 2-1.8a7.6 7.6 0 0 1 0-2.2l-2-1.8 1.7-2.9 2.5.9a7.4 7.4 0 0 1 1.9-1.1z"/><circle cx="12" cy="12" r="3"/></svg>',
  find:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
@@ -2273,18 +2277,32 @@ function openFood(q0){const q=q0.trim();if(!q)return;const f=findMenu(q),m=f?f.m
   const note=!f||(f.how==='exact'&&nrm(q)===nrm(m.n))?'':`"${q}" → ${m.n}${f.how==='typo'?' (오타를 고쳐 찾았어요)':'(으)로 찾았어요'}`;
   st.rec=[m.n,...st.rec.filter(x=>x!==m.n)].slice(0,12);nav({v:'food',f:m.n,note})}
 
-/* 내 건강 먼저 */
-function renderUser(all){const recs=recList(all),n=recs.length,e=n?recs[st.off%Math.min(n,15)]:null;
+/* 내 건강 먼저: 건강 정보와 오늘 컨디션을 모두 반영한 점수로 먼저 거른 뒤(위험·주의 제외, 70점 이상),
+   고른 컨디션에 실제로 도움이 되는 이유가 있는 음식만 남긴다 */
+let foc='',focK='',uo=0,uoK='';
+const condL=()=>[...BODY.filter(x=>st.body.includes(x[0])),...MOOD.filter(x=>x[0]===st.mood)];
+function helps(m,ks){const b=st.body,d=st.mood,out=[];
+  try{for(const k of ks){const bd=BODY.some(x=>x[0]===k);st.body=bd?[k]:[];st.mood=bd?'':k;const L=pair(m).L[bd?'b':'m'],v=L.reduce((a,x)=>a+x[0],0),w=L.filter(x=>x[0]>=3).sort((x,y)=>y[0]-x[0])[0];if(v>=5&&w)out.push([k,v,w[1]])}}
+  finally{st.body=b;st.mood=d}return out}
+const NORAW=['hang','cold','indig','drain','sleep','period'];   // 몸이 약해진 날에는 날음식을 권하지 않는다
+function condRecs(recs,ks){if(!ks.length)return [];const raw=st.body.some(k=>NORAW.includes(k));
+  return spread(recs.filter(e=>e.sc>=70&&!(raw&&e.m.raw>=2)).map(e=>{const h=helps(e.m,ks);if(!h.length)return null;const w=h.map(x=>x[2]).filter(t=>e.pos.includes(t));
+    return {...e,help:h.map(x=>x[0]),cr:e.r+(ks.length>1?h.length*8:h[0][1]),pos:[...new Set([...w,...e.pos])]}}).filter(Boolean).sort((a,b)=>b.cr-a.cr))}
+function renderUser(all){const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK){focK=ck;foc=''}
+  const base=recBy(all,[]),ks=foc?[foc]:cl.map(x=>x[0]),fit=condRecs(base,ks),recs=fit.length?fit:base,n=recs.length,nm=k=>cl.find(x=>x[0]===k)[2],what=foc?nm(foc):cl.map(x=>x[2]).join('·');
+  const key=JSON.stringify([ck,foc,st.time,st.p]);if(key!==uoK){uoK=key;uo=0}
+  const i=n?uo%Math.min(n,15):0,e=recs[i];
   const ws=all.filter(x=>x.hard.length||(x.worst&&x.worst.lv==='orange')||x.sc<50).sort((a,b)=>(b.hard.length?1:0)-(a.hard.length?1:0)||(b.m.pop||0)-(a.m.pop||0)||a.raw-b.raw).slice(0,10);
-  const alt=x=>{if(x.m.drink)return `대신 <b>${esc(drinkLine())}</b> 어떠세요?`;const a=recs.find(y=>y.m.cat===x.m.cat&&y.sc>=70)||recs[0];return a&&a.m.n!==x.m.n?`대신 <b>${esc(a.m.n)}</b> (${a.sc}점)`:''};
+  const alt=x=>{if(x.m.drink)return `대신 <b>${esc(drinkLine())}</b> 어떠세요?`;const a=base.find(y=>y.m.cat===x.m.cat&&y.sc>=70)||base[0];return a&&a.m.n!==x.m.n?`대신 <b>${esc(a.m.n)}</b> (${a.sc}점)`:''};
   const any=st.mood||st.body.length;
   return top_('내 건강 먼저')+`<div class="h1r"><h1>지금 어떠세요?</h1>${bsel('time')}</div><p class="sub">고르는 대로 추천이 바로 바뀌어요.</p>
    <section class="mine" aria-label="오늘 컨디션">${condPick()}</section>
    ${banners()}
    ${ws.length?rail('warns','오늘 피할 음식',`${ws.length}개 · 옆으로 넘겨 보세요`,ws.map(x=>mini(x,{alt:alt(x),neg:1})).join('')):any?'<div class="calm" style="margin-top:14px">오늘은 특별히 피할 음식이 없어요.</div>':''}
-   <div class="sh" style="margin-top:20px"><h2>지금 잘 맞는 한 끼</h2>${bsel('mode')}</div>
-   ${e?mainCard(e,{eb:`오늘은 이 한 끼${st.off%Math.min(n,15)?` · ${st.off%Math.min(n,15)+1}위`:''}`,open:1}):'<div class="calm" style="margin-top:14px">조건에 맞는 메뉴가 없어요. 먹는 방법 선택을 풀어 보세요.</div>'}
-   ${n>1?rail('recs','오늘의 추천','점수 높은 순 15개',recs.slice(0,15).map((x,i)=>mini(x,{eb:`${i+1}위`})).join('')):''}
+   <div class="sh" style="margin-top:20px"><h2>지금 잘 맞는 한 끼</h2>${cl.length>1?bsel('foc'):''}</div>
+   <p class="sub" style="margin:-4px 0 10px" id="fwhy">${!cl.length?(st.fine?'내 건강 정보와 끼니에 맞춰 골랐어요.':'컨디션을 고르면 그 컨디션에 도움이 되는 음식을 보여 드려요.'):fit.length?`내 건강 정보를 먼저 보고, <b>${what}</b>에 도움이 되는 음식을 골랐어요.`:`내 건강 정보와 <b>${what}</b>에 함께 맞는 음식을 찾지 못해, 건강 정보에 맞는 음식을 보여 드려요.`}</p>
+   ${e?mainCard(e,{eb:`${e.help?e.help.map(nm).join('·')+'에 도움':'오늘은 이 한 끼'}${i?` · ${i+1}위`:''}`,open:1}):'<div class="calm" style="margin-top:14px">조건에 맞는 메뉴가 없어요.</div>'}
+   ${n>1?rail('recs',fit.length?(foc||cl.length===1?`${what}에 도움이 되는 음식`:'컨디션에 도움이 되는 음식'):'오늘의 추천',`${Math.min(n,15)}개 · 옆으로 넘겨 보세요`,recs.slice(0,15).map((x,i)=>mini(x,{eb:`${i+1}위`})).join('')):''}
    <p class="sub" style="margin-top:16px">곁들일 음료: <b style="color:var(--ink)">${esc(drinkLine())}</b></p>`}
 
 /* 내 냉장고 */
@@ -2311,7 +2329,7 @@ function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v13';
+const APP_VERSION='2026.12-v14';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2491,7 +2509,8 @@ document.addEventListener('click',ev=>{
   if(D.pk)return openTip(b);
   if(D.ps!==undefined||D.psb){const t=b.closest('.ptip');t.innerHTML=tipHTML(cur().cat,t.dataset.key,D.psb?null:D.ps);return roomTip(t)}
   if(D.more){st.off++;render();const q=document.querySelector('[data-more]');if(q){q.focus({preventScroll:true});q.scrollIntoView({block:'nearest'})}return}
-  if(D.next){st.off++;render();return $('#pk').scrollIntoView({block:'nearest'})}
+  if(D.foc!==undefined){foc=D.foc;render();return document.querySelector('[data-bubt=foc]')?.focus({preventScroll:true})}
+  if(D.next){uo++;render();return $('#pk').scrollIntoView({block:'nearest'})}
   if(D.other){const c=cur(),from=c.from||c.f,L=otherList(from),n=L[(L.indexOf(c.f)+1)%L.length];
     if(!n||n===c.f)return toast('조건에 맞는 다른 음식이 없어요.');
     H[hi]={v:'food',f:n,from};why=false;render();$('#pk').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return document.querySelector('[data-other]').focus({preventScroll:true})}

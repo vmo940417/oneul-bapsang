@@ -13,7 +13,7 @@ run('time',async({p,ok,w,T,S})=>{ok('next to title',await p.$eval('.h1r',e=>/오
 run('mode',async({p,ok,w,T,S})=>{await p.click('[data-bubt=mode]');await w();ok('4 choices',await p.$$eval('.bub button',e=>e.length)===4);await S('e3');
  await p.click('.bub [data-k=o]');await w();ok('closes on pick',!(await p.$('.bub')));ok('pill shows it',(await p.$eval('[data-bubt=mode]',e=>e.innerText)).trim()==='외식');
  await p.click('[data-bubt=mode]');await p.click('.bub [data-k=d]');await w();ok('only one',(await sv(p)).mode.join()==='d'&&(await T()).includes('배달 기준'));
- await p.click('#t-user');await w();await S('e4',1);ok('same in user tab',(await p.$eval('[data-bubt=mode]',e=>e.innerText)).trim()==='배달');
+ await p.click('#t-user');await w();ok('no mode in user tab',!(await p.$('[data-bubt=mode]')));await p.click('#t-food');await w();
  await p.click('[data-bubt=mode]');await p.click('.bub [data-k=""]');await w();ok('back to all',!(await sv(p)).mode.length)},E),
 run('more',async({p,ok,w,S})=>{const name=()=>p.$eval('.rec b',e=>e.innerText),seen=[await name()];await p.$eval('[data-more]',e=>e.scrollIntoView({block:'center'}));
  for(let i=0;i<20;i++){await p.click('[data-more]');await w(60);const n=await name();if(n===seen[0])break;seen.push(n);ok('70+ '+n,+(await p.$eval('.rec .bd',e=>e.innerText.match(/궁합 (\d+)점/)[1]))>=70);if(i===0)await S('e10')}
@@ -22,6 +22,12 @@ run('clock',async({p,ok,w})=>{const pill=()=>p.$eval('[data-bubt=time]',e=>e.inn
  const away=ms=>p.evaluate(ms=>{const R=Date.now,v=x=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>x});document.dispatchEvent(new Event('visibilitychange'))};v('hidden');Date.now=()=>R()+ms;v('visible');Date.now=R},ms);
  await p.click('[data-bubt=time]');await p.click(`.bub button:has-text("${other}")`);await w();ok('picked by hand',await pill()===other);
  await away(5000);await w();ok('short trip keeps it',await pill()===other);await away(9e4);await w();ok('later visit follows the clock',await pill()===auto)},E),
+run('focus',async({p,ok,w,S})=>{await p.click('#t-user');await w();const why=()=>p.$eval('#fwhy',e=>e.innerText);ok('hint before picking',/컨디션을 고르면/.test(await why())&&!(await p.$('[data-bubt=foc]')));
+ const add=async k=>{await p.click('#pq-today');await p.click(`#pl-today [data-k=${k}]`);await w()};await add('hang');ok('one condition, no pill',/숙취에 도움/.test(await why())&&!(await p.$('[data-bubt=foc]')));
+ await add('cold');await add('tired');await S('e4',1);await p.click('[data-bubt=foc]');await w();ok('picked ones to choose from',await p.$$eval('.bub button',e=>e.map(x=>x.innerText.replace(/\s*✓/,'').trim()).join())==='모든 컨디션,숙취,감기 기운,지침');await S('e11');
+ await p.click('.bub [data-foc=cold]');await w();ok('pill',(await p.$eval('[data-bubt=foc]',e=>e.innerText)).trim()==='감기 기운');ok('card says so',/감기 기운에 도움/.test(await p.$eval('#pk .pe',e=>e.innerText)));ok('reason first',/감기|으슬으슬/.test(await p.$eval('#pk .ok li',e=>e.innerText)));await S('e12',1);
+ const n=()=>p.$eval('#pk .pt b',e=>e.innerText),a=await n();await p.click('[data-next]');await w();ok('next',await n()!==a&&/2위/.test(await p.$eval('#pk .pe',e=>e.innerText)));
+ await p.click('.mine .chip.x[data-k=cold]');await w();ok('dropped condition resets',(await p.$eval('[data-bubt=foc]',e=>e.innerText)).trim()==='모든 컨디션')},E),
 run('old-mode',async({p,ok})=>{ok('several saved → all',(await p.$eval('[data-bubt=mode]',e=>e.innerText)).trim()==='전체 메뉴')},{...E,mode:['o','d']}),
 run('cond',async({p,ok,w,T,S})=>{ok('one search box',!!(await p.$('.mine #pq-today'))&&!(await p.$('.mine .hs')));await p.click('#pq-today');await w();ok('all 14',await p.$$eval('#pl-today button',e=>e.length)===14);ok('no meals inside',!/아침|점심|저녁/.test(await p.$eval('#pl-today',e=>e.innerText)));await S('e5');
  for(const [q,k] of [['과음','hang'],['체했','indig'],['피로','drain'],['몸살','cold'],['짜증','stress'],['ㅅㅌㄹㅅ','stress'],['생리통','period'],['숙치','hang']]){await p.fill('#pq-today',q);ok(q+' → '+k,await p.$eval('#pl-today button',e=>e.dataset.k)===k)}
