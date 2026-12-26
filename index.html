@@ -2371,7 +2371,7 @@ function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v17';
+const APP_VERSION='2026.12-v18';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2490,20 +2490,20 @@ function voice(){if(dict){if($('#voice').getAttribute('aria-pressed')==='true'){
   r.onend=()=>{if(!got)toast('음성을 알아듣지 못했어요. 다시 말씀해 주세요')};toast('🎤 듣고 있어요… 음식 이름을 말씀해 주세요');try{r.start()}catch(e){}}
 
 /* 좌우로 밀어서 탭 이동 (오늘술상과 같은 방식): 손가락을 따라 움직이고, 놓으면 지금 화면은 밀려나고 옆 화면이 이어서 들어온다 */
-{const view=$('#view'),EASE='transform .32s cubic-bezier(.22,.61,.36,1)';let sx=0,sy=0,t0=0,on=false,lock='',dx=0,idx=-1,busy=false,sc=null;
+{const view=$('#view'),EASE='transform .32s cubic-bezier(.22,.61,.36,1)';let sx=0,sy=0,t0=0,on=false,lock='',dx=0,idx=-1,busy=false,sc=null,sub=false;
 const reset=()=>{view.style.transition=view.style.transform=view.style.willChange=''};
 const settle=()=>{view.style.transition=EASE;view.style.transform='translateX(0)';setTimeout(()=>{if(!on&&!busy)reset()},340)};
 const scrollerX=el=>{for(;el&&el!==view;el=el.parentElement)if(el.scrollWidth>el.clientWidth+2&&/auto|scroll/.test(getComputedStyle(el).overflowX))return el;return null};
 document.addEventListener('touchstart',e=>{on=false;lock='';dx=0;if(busy||e.touches.length!==1||anySheet())return;const t=e.target,c=cur(),x=e.touches[0].clientX;
   if(t.closest('input,.bub')||x<18||x>innerWidth-18)return;   // 가장자리는 휴대폰의 뒤로 가기 동작에 양보
-  idx=ROOT.indexOf(c.v);if(idx<0||c.f||c.cat)return;sc=scrollerX(t);sx=x;sy=e.touches[0].clientY;t0=Date.now();on=true},{passive:true});
+  idx=ROOT.indexOf(c.v);if(idx<0)return;sub=!!(c.f||c.cat); /* 검색 결과·분류 화면에서도 옆 탭으로 */ sc=scrollerX(t);sx=x;sy=e.touches[0].clientY;t0=Date.now();on=true},{passive:true});
 document.addEventListener('touchmove',e=>{if(!on)return;const mx=e.touches[0].clientX-sx,my=e.touches[0].clientY-sy;
   if(!lock){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lock=Math.abs(mx)>Math.abs(my)*1.3?'x':'y';
     if(lock==='x'&&sc&&(mx<0?sc.scrollLeft<sc.scrollWidth-sc.clientWidth-1:sc.scrollLeft>1))lock='y';   // 옆으로 넘기는 줄은 끝까지 간 뒤에만 탭을 옮긴다
     if(lock==='y'){on=false;return}view.style.willChange='transform'}
-  if(e.cancelable)e.preventDefault();dx=(mx>0&&idx===0)||(mx<0&&idx===ROOT.length-1)?mx*.25:mx;view.style.transition='none';view.style.transform=`translateX(${dx}px)`},{passive:false});
+  if(e.cancelable)e.preventDefault();dx=(mx>0&&idx===0&&!sub)||(mx<0&&idx===ROOT.length-1)?mx*.25:mx;view.style.transition='none';view.style.transform=`translateX(${dx}px)`},{passive:false});
 document.addEventListener('touchend',()=>{if(!on)return;on=false;if(lock!=='x')return reset();
-  const w=innerWidth,j=idx+(dx<0?1:-1);if(!(Math.abs(dx)>w*.28||(Math.abs(dx)>40&&Date.now()-t0<300))||!ROOT[j])return settle();
+  const w=innerWidth,j=Math.max(sub?0:-1,idx+(dx<0?1:-1)); /* 첫 탭의 결과 화면에서 오른쪽은 그 탭 첫 화면 */ if(!(Math.abs(dx)>w*.28||(Math.abs(dx)>40&&Date.now()-t0<300))||!ROOT[j])return settle();
   busy=true;const dir=dx<0?-1:1,r=view.getBoundingClientRect(),g=view.cloneNode(true),L=[...view.querySelectorAll('.rail,.hs,.pkl')].map(x=>[x.scrollLeft,x.scrollTop]);
   g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));g.removeAttribute('id');g.setAttribute('aria-hidden','true');g.className='ghost';
   g.style.cssText=`left:${r.left-dx}px;top:${r.top}px;width:${r.width}px;height:${Math.max(0,innerHeight-r.top)}px;transform:translateX(${dx}px)`;
