@@ -374,7 +374,7 @@ if(seen)s.remove();else{const m=s.querySelector('img'),go=()=>s.classList.add('p
 <div id="sh-share" class="ob" hidden role="dialog" aria-modal="true" aria-labelledby="sct"><div class="obc">
   <h2 id="sct" tabindex="-1">이 음식 공유하기</h2>
   <div class="scp" id="scp"></div>
-  <button class="btn w" id="scimg" disabled></button><button class="btn g w" id="sctxt"></button>
+  <button class="btn w" id="sctxt"></button>
   <p class="nt" style="text-align:center">건강 정보와 컨디션은 카드에 넣지 않아요.</p>
   <button class="btn g w" data-close="1">닫기</button></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -2659,7 +2659,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v29';
+const APP_VERSION='2026.12-v30';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2757,18 +2757,12 @@ async function drawCard(e){const W=1080,HH=1350,X=84,M=W-X*2,m=e.m,F='"Pretendar
   c.globalAlpha=.85;c.font=`500 40px ${F}`;c.fillText([catl(m),m.nu&&`1인분 ${m.nu.kcal}kcal`].filter(Boolean).join(' · '),X,y);y+=66;c.fillText(band(e.sc)[1],X,y);
   c.globalAlpha=.7;c.textAlign='right';c.font=`700 36px ${F}`;c.fillText('오늘밥상',W-X,HH-60);return cv}
 async function share(n){const e=pair(getM(n));if(e.hard.length)return;
-  const b=$('#scimg'),t=$('#sctxt'),box=$('#scp'),me=shot={e,file:null};
-  box.replaceChildren();b.disabled=true;b.hidden=false;b.textContent='카드 만드는 중…';t.textContent=LINKED?'링크 보내기':SHARE?'문구 보내기':'문구 복사';
+  const t=$('#sctxt'),box=$('#scp'),me=shot={e};
+  box.replaceChildren();t.textContent=LINKED?'링크 보내기':SHARE?'문구 보내기':'문구 복사';
   openSheet('#sh-share');$('#sct').focus();
   try{const cv=await drawCard(e),blob=await new Promise((ok,no)=>cv.toBlob(x=>x?ok(x):no(new Error('no image')),'image/jpeg',.92));if(shot!==me)return;
-    cv.setAttribute('role','img');cv.setAttribute('aria-label',shareText(e));box.replaceChildren(cv);me.file=new File([blob],'oneul-bapsang.jpg',{type:'image/jpeg'});
-    me.can=SHARE&&!!navigator.canShare&&navigator.canShare({files:[me.file]});b.disabled=false;b.textContent=me.can?'카드 이미지 보내기':'카드 이미지 저장';
-    if(IN&&!me.can&&!down)b.hidden=true}
-  catch(x){if(shot===me){b.hidden=true;box.innerHTML='<p class="nt">그림을 만들지 못했어요. 문구로 보내 주세요.</p>'}}}
-async function sendImg(){const s=shot;if(!s||!s.file)return;const text=shareText(s.e);
-  if(s.can)try{return await navigator.share({files:[s.file],title:'오늘밥상',text})}catch(x){if(x.name==='AbortError')return}
-  if(IN){if(!down)return toast('여기서는 이미지를 저장할 수 없어요. 문구를 복사해 주세요.');try{await down.save({filename:s.file.name,data:s.file});return toast('이미지를 저장했어요')}catch(x){return toast('이미지를 저장하지 않았어요')}}
-  const a=document.createElement('a'),u=URL.createObjectURL(s.file);a.href=u;a.download=s.file.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('이미지를 저장했어요')}
+    cv.setAttribute('role','img');cv.setAttribute('aria-label',shareText(e));box.replaceChildren(cv)}
+  catch(x){if(shot===me){box.innerHTML='<p class="nt">그림을 만들지 못했어요. 문구로 보내 주세요.</p>'}}}
 async function sendText(){const s=shot;if(!s)return;const text=shareText(s.e),url=LINKED?location.origin+location.pathname+'#f='+encodeURIComponent(s.e.m.n):'';
   if(SHARE)try{return await navigator.share({title:'오늘밥상',text,...(url?{url}:{})})}catch(x){if(x.name==='AbortError')return}
   const all=text+(url?'\n'+url:'');try{await navigator.clipboard.writeText(all);toast(url?'링크를 복사했어요. 대화창에 붙여 넣어 주세요':'문구를 복사했어요. 대화창에 붙여 넣어 주세요')}catch(x){toast(all)}}
@@ -2841,7 +2835,7 @@ document.addEventListener('click',ev=>{
   if(D.fine){st.fine=!st.fine;if(st.fine){st.mood='';st.body=[]}st.off=0;save();render();const q=document.querySelector(`${anySheet()?'#sh-state':'#view'} [data-fine]`);if(q)q.focus({preventScroll:true});return}
   if(D.clear){st.fine=false;st.mood='';st.body=[];st.off=0;save();return render()}
   if(b.id==='catb'){if(cur().cat)return back();return nav({v:'food',cat:'cat'})}
-  if(b.id==='scimg')return sendImg();if(b.id==='sctxt')return sendText();
+  if(b.id==='sctxt')return sendText();
   if(b.id==='voice')return voice();
   if(b.id==='clr'){$('#q').value='';sgClose();if(cur().f)return nav({v:'food'});b.hidden=true;return $('#q').focus()}
   if(D.ptab){H[hi]={...cur(),cat:D.ptab};return render()}
