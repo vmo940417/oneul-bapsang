@@ -246,7 +246,7 @@ input[type=date]{font:inherit;font-size:calc(16px*var(--fs));border:1px solid va
 .fadds{margin-top:8px}@media (max-width:360px){.fz span{display:none}}
 .fover{display:block;width:100%;margin-top:8px;min-height:44px;text-align:left;border:1px solid var(--bad);border-radius:12px;background:var(--sf);color:var(--bad);font-weight:700;padding:8px 12px;font-size:calc(14px*var(--fs))}.fbox{margin-top:8px;background:var(--sf);border:2px solid var(--pick);border-radius:14px;padding:2px 14px}
 .expl{list-style:none;margin:6px 0;padding:0}.expl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}.expl small{display:block;color:var(--mu);font-size:calc(12.5px*var(--fs))}
-.tb button{position:relative}.bdg{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:999px;background:var(--bad);color:light-dark(#fff,#111);font:800 11px/18px var(--sans);text-align:center;padding:0 4px;font-style:normal}
+.tb button{position:relative}.tb .bdg{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:999px;background:var(--bad);color:light-dark(#fff,#111);font:800 11px/18px var(--sans);text-align:center;padding:0 4px;font-style:normal}
 .near li{flex-wrap:wrap}.near li p{margin:2px 0 0;font-size:calc(13.5px*var(--fs));color:var(--mu)}.near li p b{color:var(--ink)}
 .act{background:var(--sf);border:1px solid var(--ln);border-radius:14px;margin-top:8px;padding:0 14px}.act summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}.act summary::-webkit-details-marker{display:none}.act summary:after{content:'▾';margin-left:auto;color:var(--mu);padding-left:8px}.act[open] summary:after{content:'▴'}.act ul,.act ol{margin:0 0 10px;padding-left:20px}.act li{margin:5px 0;line-height:1.5}.act p{margin:0 0 12px;color:var(--mu);font-size:calc(13.5px*var(--fs))}.act em{font-style:normal;color:var(--bad);font-weight:700;font-size:calc(12.5px*var(--fs))}.act small{color:var(--mu)}.act .btn{margin:0 0 12px}
 .shop ul{list-style:none;margin:0;padding:2px 14px;background:var(--sf);border:1px solid var(--ln);border-radius:14px}.shop li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln)}.shop li:first-child{border-top:0}.shop li b{flex:1}.shop .btn{min-height:40px;padding:4px 14px;width:auto;flex:none;margin:0}.shop .al{color:var(--bad);font-weight:700;font-size:calc(12.5px*var(--fs))}.shop .rm{width:40px;height:40px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--mu);font-size:20px;line-height:1}
@@ -2658,7 +2658,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v23';
+const APP_VERSION='2026.12-v24';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
