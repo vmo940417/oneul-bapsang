@@ -2311,7 +2311,7 @@ function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v12';
+const APP_VERSION='2026.12-v13';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2557,9 +2557,11 @@ document.addEventListener('change',e=>{const uk=e.target.dataset.until;if(uk){if
   const id=e.target.dataset.date;if(!id)return;const x=st.fridge.find(y=>y.id===id);if(x){x.d=e.target.value;save();render()}});
 
 /* 앱을 켜 둔 채 날이 바뀌면 어제 컨디션을 지운다 */
-let dayNow=condDay(),slotNow=autoTime();
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;
-  if(autoTime()!==slotNow){slotNow=st.time=autoTime();if(condDay()===dayNow)return render()}
+let dayNow=condDay(),slotNow=autoTime(),hidAt=0;
+/* 끼니는 볼 때의 시간에 맞춘다: 직접 고른 끼니는 1분 넘게 다른 화면에 다녀오거나 시간대가 바뀌면 지금 시간으로 돌아온다 */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'){hidAt=Date.now();return}
+  const now=autoTime(),fresh=now!==slotNow||(hidAt&&Date.now()-hidAt>=6e4);slotNow=now;hidAt=0;
+  if(fresh&&st.time!==now){st.time=now;st.off=0;if(condDay()===dayNow)return render()}
   if(condDay()===dayNow)return;dayNow=condDay();st.mood='';st.body=[];st.fine=false;save();render()});
 
 /* 시작: 새 버전으로 다시 열려도 보던 화면과 입력 중이던 글자를 되살린다 */

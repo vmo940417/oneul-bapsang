@@ -18,6 +18,10 @@ run('mode',async({p,ok,w,T,S})=>{await p.click('[data-bubt=mode]');await w();ok(
 run('more',async({p,ok,w,S})=>{const name=()=>p.$eval('.rec b',e=>e.innerText),seen=[await name()];await p.$eval('[data-more]',e=>e.scrollIntoView({block:'center'}));
  for(let i=0;i<20;i++){await p.click('[data-more]');await w(60);const n=await name();if(n===seen[0])break;seen.push(n);ok('70+ '+n,+(await p.$eval('.rec .bd',e=>e.innerText.match(/궁합 (\d+)점/)[1]))>=70);if(i===0)await S('e10')}
  ok('cycles '+seen.length,seen.length>1&&seen.length<=15&&await name()===seen[0]);ok('no repeat',new Set(seen).size===seen.length)},E),
+run('clock',async({p,ok,w})=>{const pill=()=>p.$eval('[data-bubt=time]',e=>e.innerText.trim()),auto=await pill(),other=auto==='아침'?'저녁':'아침';
+ const away=ms=>p.evaluate(ms=>{const R=Date.now,v=x=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>x});document.dispatchEvent(new Event('visibilitychange'))};v('hidden');Date.now=()=>R()+ms;v('visible');Date.now=R},ms);
+ await p.click('[data-bubt=time]');await p.click(`.bub button:has-text("${other}")`);await w();ok('picked by hand',await pill()===other);
+ await away(5000);await w();ok('short trip keeps it',await pill()===other);await away(9e4);await w();ok('later visit follows the clock',await pill()===auto)},E),
 run('old-mode',async({p,ok})=>{ok('several saved → all',(await p.$eval('[data-bubt=mode]',e=>e.innerText)).trim()==='전체 메뉴')},{...E,mode:['o','d']}),
 run('cond',async({p,ok,w,T,S})=>{ok('one search box',!!(await p.$('.mine #pq-today'))&&!(await p.$('.mine .hs')));await p.click('#pq-today');await w();ok('all 14',await p.$$eval('#pl-today button',e=>e.length)===14);ok('no meals inside',!/아침|점심|저녁/.test(await p.$eval('#pl-today',e=>e.innerText)));await S('e5');
  for(const [q,k] of [['과음','hang'],['체했','indig'],['피로','drain'],['몸살','cold'],['짜증','stress'],['ㅅㅌㄹㅅ','stress'],['생리통','period'],['숙치','hang']]){await p.fill('#pq-today',q);ok(q+' → '+k,await p.$eval('#pl-today button',e=>e.dataset.k)===k)}
