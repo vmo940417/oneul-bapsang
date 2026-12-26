@@ -2407,6 +2407,21 @@ if(IN)window.claude.use('dictation').then(d=>{if(!d)return;dict=d;VOICE=true;
   const q=$('#q');if(!anySheet()&&!(q&&document.activeElement===q))render()}).catch(()=>{});
 let tt=0;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)};
 
+/* 휴대폰 '뒤로'를 이어서 네 번 누르면 앱이 꺼진다(술상과 같음). 세 번째에 안내 팝업을 띄우고, 보던 화면을 기록 맨 앞 칸으로 옮겨 다음 '뒤로'가 곧 종료가 되게 한다.
+   화면을 누르거나 글을 쓰거나 새 화면을 열면 다시 센다. 앱이 스스로 되돌리는 것은 세지 않는다. hx는 기록의 실제 칸 번호(새로 고쳐도 이어짐) */
+const BACK_EXIT=4,hP=history.pushState.bind(history),hR=history.replaceState.bind(history),hG=history.go.bind(history);
+let hx=(history.state||{}).x||0,backN=0,selfBack=false,jump=null;
+history.pushState=(s,t,u)=>{hP({...s,x:hx+1},t,u);hx++;backN=0};history.replaceState=(s,t,u)=>hR({...s,x:hx},t,u);
+history.back=()=>{selfBack=true;hG(-1)};history.go=n=>{selfBack=true;hG(n)};
+for(const ev of ['click','input'])document.addEventListener(ev,()=>{backN=0;selfBack=false},true);
+const exitTip=()=>toast('한 번 더 누르면 앱이 종료돼요');
+function backEnd(){if(backN<BACK_EXIT-1||jump)return;if(!hx){if(backN===BACK_EXIT-1)exitTip();return}
+  const j=jump={y:scrollY};setTimeout(()=>{if(jump===j)jump=null},1000);hG(-hx)}
+addEventListener('popstate',e=>{const s=e.state||{},j=jump,self=selfBack;jump=null;selfBack=false;
+  if(j&&s.x===0){e.stopImmediatePropagation();hx=0;{const {sheet,...r}=cur();H=[r];hi=0}hR({hi:0,x:0},'');scrollTo(0,j.y);requestAnimationFrame(()=>scrollTo(0,j.y));exitTip();return}
+  if(s.x===undefined){const n=++hx;backN=0;setTimeout(()=>{const c=history.state||{};if(hx===n&&c.x===undefined)hR({...c,x:n},'')},300);return}   // 주소를 직접 바꿔 생긴 칸은 잠시 뒤 번호를 적는다
+  const fwd=s.x>=hx;hx=s.x;if(fwd){backN=0;return}
+  if(!self)backN++;setTimeout(backEnd,0)},true);
 /* 이동: '뒤로'는 언제나 직전 화면. 화면 안의 ‹ 버튼과 휴대폰 뒤로 가기가 같은 기록(H)을 쓴다 */
 const ROOT=['food','user','fridge'];
 let H=[{v:ROOT.includes(st.view)?st.view:'food'}],hi=0,hist=true;
@@ -2659,7 +2674,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v30';
+const APP_VERSION='2026.12-v31';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
