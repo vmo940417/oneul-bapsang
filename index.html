@@ -50,7 +50,7 @@ svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-l
 .sbox:focus-within{border-color:var(--pick)}
 .sbox input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(18px*var(--fs));padding:12px 10px;min-height:50px;outline:0}
 .sbox input::placeholder{color:var(--mu)}
-.clr{border:0;background:var(--soft);color:var(--ink);width:40px;height:40px;border-radius:50%;margin-right:5px;font-size:calc(20px*var(--fs));line-height:1;flex:none}
+.clr{border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;margin-right:5px;font-size:calc(20px*var(--fs));line-height:1;flex:none}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px;margin-top:8px}
 .sbtn{border:0;border-radius:12px;min-height:44px;padding:8px 10px;background:var(--gybg);display:flex;align-items:center;justify-content:center;gap:8px;font-size:calc(15px*var(--fs));font-weight:700;line-height:1.25}
 .sbtn svg{color:var(--pick)}
@@ -74,10 +74,12 @@ svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-l
 .row em{font-style:normal;color:var(--mu);font-size:calc(20px*var(--fs))}
 .rec{position:relative;display:block;width:100%;text-align:left;border:0;background:var(--sf);border-radius:20px;box-shadow:var(--sh);padding:16px 18px 16px 22px;overflow:hidden}
 .rec+.btn{margin-top:10px;width:100%}
-.recw{position:relative}
-.rnext{position:absolute;top:12px;right:12px;z-index:1;border:0;border-radius:999px;background:var(--soft);color:var(--pick);font:inherit;font-weight:700;font-size:calc(12.5px*var(--fs));padding:5px 10px;cursor:pointer}
+.rh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px}
+.rnext{position:relative;border:0;border-radius:999px;background:var(--soft);color:var(--pick);font:inherit;font-weight:700;font-size:calc(13px*var(--fs));padding:4px 12px;margin-left:auto;white-space:nowrap}
+.rnext::after{content:"";position:absolute;inset:-9px -12px}   /* 보이는 크기는 작게, 눌리는 자리는 넓게 */
+.recb{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:0}
 .rec::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--pick)}
-.rec .bdg{display:inline-block;background:var(--soft);color:var(--pick);font-weight:700;font-size:calc(13px*var(--fs));border-radius:999px;padding:4px 10px}
+.rec .bdg{display:inline-block;white-space:nowrap;background:var(--soft);color:var(--pick);font-weight:700;font-size:calc(13px*var(--fs));border-radius:999px;padding:4px 10px}
 .rec .bd{display:flex;align-items:center;gap:16px;margin:12px 0 10px}
 .rec .bd>span:first-child{font-size:calc(44px*var(--fs));line-height:1}
 .rec .bd small{color:var(--mu);font-size:calc(14px*var(--fs));display:block}.rec .bd b{font-size:calc(19px*var(--fs));display:block;line-height:1.35}
@@ -117,7 +119,7 @@ svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-l
 .sm .ring{width:48px;height:48px;border-width:2px}.sm .ring b{font-size:calc(18px*var(--fs))}.sm .dng{font-size:calc(13px*var(--fs));padding:4px 10px}
 .wy{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--ln)}
 .wy .lk{font-size:calc(13px*var(--fs))}
-.lk{border:0;background:none;color:var(--pick);padding:6px 0;min-height:32px;font-size:calc(14px*var(--fs));text-decoration:underline}
+.lk{border:0;background:none;color:var(--pick);padding:6px 0;min-height:44px;font-size:calc(14px*var(--fs));text-decoration:underline}
 .prin{margin:8px 0 0;padding:0;list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:14px}.prin li{counter-increment:p}.prin b::before{content:counter(p) '. '}.prin b{color:var(--pick)}.prin small{margin-left:8px;color:var(--mu);font-size:calc(13px*var(--fs))}.prin p{margin-top:2px;font-size:calc(15px*var(--fs))}
 .scp{display:flex;justify-content:center;min-height:200px;margin-top:10px}.scp canvas{width:min(230px,70%);height:auto;border-radius:16px;box-shadow:var(--sh)}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
@@ -142,7 +144,7 @@ summary{cursor:pointer;font-size:calc(14px*var(--fs));font-weight:700;color:var(
 .facts .pv{color:var(--great);text-align:right}.facts .mv{color:var(--bad);text-align:right}
 .base{font-size:calc(13px*var(--fs));color:var(--mu);margin-top:8px}
 .fb{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap;font-size:calc(13px*var(--fs));color:var(--mu)}
-.fb button{border:1px solid var(--ln);background:none;border-radius:999px;padding:6px 12px;min-height:40px;font-size:calc(14px*var(--fs));color:var(--ink)}
+.fb button{border:1px solid var(--ln);background:none;border-radius:999px;padding:6px 14px;min-height:44px;font-size:calc(14px*var(--fs));color:var(--ink)}
 .fb button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--onp)}
 .rail{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:2px 16px 14px;scroll-padding-left:16px;overscroll-behavior-x:contain;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
@@ -229,7 +231,7 @@ summary{cursor:pointer;font-size:calc(14px*var(--fs));font-weight:700;color:var(
 .bub button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:50px;padding:10px 16px;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--ink);text-align:left;font-size:calc(16px*var(--fs));white-space:nowrap}
 .bub button:last-child{border-bottom:0}.bub button[aria-pressed=true]{background:var(--soft);font-weight:700}.bub em{font-style:normal;color:var(--pick)}.bub u{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:10px;vertical-align:-4px;text-decoration:none}
 .slr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.slr b{font-size:calc(15px*var(--fs))}
-.pkl .e{margin-right:8px}.sh .bsw{margin-left:auto}.sh .bsb{min-height:40px;font-size:calc(14px*var(--fs));padding:4px 12px}.mcond .pkf{margin-top:8px}.mcond .pks{margin-bottom:6px}
+.pkl .e{margin-right:8px}.sh .bsw{margin-left:auto}.sh .bsb{min-height:44px;font-size:calc(14px*var(--fs));padding:4px 12px}.mcond .pkf{margin-top:8px}.mcond .pks{margin-bottom:6px}
 .pks{margin-top:12px}.pks .chip.x{background:var(--soft);border-color:transparent;font-weight:600;border-radius:22px;text-align:left}.pks .chip.x span{font-weight:400;color:var(--mu)}
 .panel .pks p,.pks p{margin:10px 0 0;color:var(--mu);font-size:calc(14px*var(--fs))}
 .go{border:1px solid var(--pick);color:var(--pick);background:none;border-radius:999px;min-height:44px;padding:6px 16px;font-weight:700;white-space:nowrap}
@@ -269,7 +271,7 @@ details.rc .rt{flex:1;line-height:1.35}details.rc .rt b{display:block;font-size:
 details.rc .chips{padding:0 14px 8px}
 details.rc .rcx{text-align:right;padding:0 14px 8px}details.rc .rcx .lk{min-height:44px;padding:6px 4px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:50;background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:calc(14px*var(--fs));width:max-content;max-width:calc(100% - 32px)}
-footer{font-size:calc(12.5px*var(--fs));color:var(--mu);line-height:1.6;margin-top:28px}footer .lk{font-size:calc(12.5px*var(--fs));padding:8px 0;min-height:0}
+footer{font-size:calc(12.5px*var(--fs));color:var(--mu);line-height:1.6;margin-top:28px}footer .lk{font-size:calc(12.5px*var(--fs));padding:0;min-height:44px}
 @media(prefers-reduced-motion:no-preference){.pk,.rec,.ptip{animation:in .22s ease both}@keyframes in{from{opacity:0;transform:translateY(5px)}}}
 /* 하위 화면 상단 막대: 오늘술상처럼 가운데 제목 */
 .tbar{position:sticky;top:0;z-index:12;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;margin:-12px -16px 14px;padding:4px 8px;min-height:56px;background:var(--bg);border-bottom:1px solid var(--ln)}
@@ -2524,7 +2526,7 @@ const hero=(food,{back,cat}={})=>`${top_('음식 먼저',{back:!!food||back||cat
 function renderFoodHome(all){const recs=recList(all),L=recs.filter((x,i)=>!i||x.sc>=70).slice(0,15),k=L.length?st.off%L.length:0,e=L[k],R=st.rec;
   return hero()+mineCard()+(R.length?`<section class="sec"><details class="rc"><summary><span class="ic">${I.clock}</span><span class="rt"><b>최근 검색한 음식</b><small>${esc(R.slice(0,3).join(' · '))}</small></span><span class="sub">${R.length} ›</span></summary><div class="chips">${R.map(n=>`<button class="chip" data-open="${esc(n)}">${esc(n)}</button>`).join('')}</div><div class="rcx"><button class="lk" data-clr="rec">모두 지우기</button></div></details></section>`
    :'')
-   +`<section class="sec"><div class="sh"><h2>오늘의 추천</h2>${bsel('mode')}</div><p class="sub" style="margin:-4px 0 10px">${stateTxt()} 기준</p>${e?`<div class="recw"><button class="rec" data-open="${esc(e.m.n)}"><span class="bdg">🍽 오늘의 밥상 추천${k?` · ${k+1}번째`:''}</span><span class="bd"><span aria-hidden="true">${emo(e.m)}</span><span><small>${esc(catl(e.m))}</small><b>${esc(e.m.n)}</b><small>궁합 ${e.sc}점 · ${band(e.sc)[1]}</small></span></span>${okList(e,1)}<span class="more">자세히 보기 ›</span></button>${L.length>1?'<button class="rnext" data-more="1" aria-label="다른 음식 보기">다른 음식 ›</button>':''}</div>`:'<div class="calm">조건에 맞는 메뉴가 없어요.</div>'}</section>`}
+   +`<section class="sec"><div class="sh"><h2>오늘의 추천</h2>${bsel('mode')}</div><p class="sub" style="margin:-4px 0 10px">${stateTxt()} 기준</p>${e?`<div class="rec"><div class="rh"><span class="bdg">🍽 오늘의 밥상 추천${k?` · ${k+1}번째`:''}</span>${L.length>1?'<button class="rnext" data-more="1" aria-label="다른 음식 보기">다른 음식 ›</button>':''}</div><button class="recb" data-open="${esc(e.m.n)}"><span class="bd"><span aria-hidden="true">${emo(e.m)}</span><span><small>${esc(catl(e.m))}</small><b>${esc(e.m.n)}</b><small>궁합 ${e.sc}점 · ${band(e.sc)[1]}</small></span></span>${okList(e,1)}<span class="more">자세히 보기 ›</span></button></div>`:'<div class="calm">조건에 맞는 메뉴가 없어요.</div>'}</section>`}
 function betterRows(e,recs){const m=e.m;if(m.drink)return `<section class="sec"><div class="calm">대신 <b>${esc(drinkLine())}</b> 어떠세요?</div></section>`;
   const used=new Set([m.n]),out=[],add=(eb,x)=>{if(x&&!used.has(x.m.n)){used.add(x.m.n);out.push(row(x,eb))}},ok=x=>!used.has(x.m.n)&&(e.hard.length||x.sc>e.sc);
   const best=f=>recs.find(x=>ok(x)&&f(x.m));
@@ -2659,7 +2661,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v30';
+const APP_VERSION='2026.12-v31';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2701,11 +2703,11 @@ function wipeData(k){if(k==='rec'||k==='all')st.rec=[];if(k==='fb'||k==='all')st
   if(k==='all'){st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.mood='';st.body=[];st.fine=false;st.mode=[];st.mt='';st.off=0;st.full=false;st.zone='r';st.exp={on:true,days:2};st.expDay='';st.ui=cleanUi();applyUi();obAuto=true;H.forEach(h=>{if(h.f){h.f='';h.from=''}})}
   save();toast(k==='all'?'모든 정보를 지웠어요':'지웠어요')}
 /* 앱 사용법 (화면 사진 위주) */
-const HOWTO=[['food','음식 먼저 — 먹고 싶은 음식 점수 보기',[['01-home','① 음식을 검색하거나 ② 추천 음식을 눌러요. ③ 오늘 컨디션과 ④ 끼니도 골라 주세요'],['02-result','점수와 이유가 나와요. ① 다른 음식 보기 ② 공유하기 ③ 추천 원칙']],'점수 자세히 보기를 누르면 다섯 원칙마다 몇 점인지 볼 수 있어요. 건강과 관련된 이유는 눌러야 보여요.'],
+const HOWTO=[['food','음식 먼저 — 먹고 싶은 음식 점수 보기',[['01-home','① 음식을 검색하거나 ② 오늘의 추천을 눌러요. ③ 오늘 컨디션과 ④ 끼니도 골라 주세요'],['02-result','점수와 이유가 나와요. ① 다른 음식 보기 ② 공유하기 ③ 추천 원칙']],'점수 자세히 보기를 누르면 다섯 원칙마다 몇 점인지 볼 수 있어요. 건강과 관련된 이유는 눌러야 보여요.'],
  ['cat','분류/상황별로 찾기',[['03-cat','① 음식 종류나 ② 해장·저염 같은 상황으로 골라요']],'먹고 싶은 음식이 떠오르지 않을 때 편해요.'],
  ['user','내 건강 먼저 — 지금 상태로 추천받기',[['04-user','① 끼니와 ② 컨디션을 고르면 추천이 바로 바뀌어요'],['05-prof','알레르기·약·질환은 설정의 내 건강 정보에서 ① 검색하고 ② 골라요. ③ 고른 것만 아래에 남아요']],'오늘 피할 음식도 함께 보여 드려요. 컨디션은 하루가 지나면 지워져요.'],
  ['fridge','내 냉장고 — 있는 재료로 만들기',[['06-fridge','냉장고·냉동고를 누르면 든 것이 보이고, 만들 수 있는 메뉴를 점수 순으로 보여 줘요'],['07-add','① 냉장·냉동을 고르고 ② 재료나 남은 음식을 넣어요']],'소비기한이 2일 안으로 남거나 지난 것이 있으면 앱을 열 때 알려 드려요. 설정의 소비기한 알림에서 바꿀 수 있어요.'],
- ['set','공유 · 설정',[['08-share','그림 카드에 건강 정보와 컨디션은 넣지 않아요'],['09-set','화면 스타일, 데이터(백업·복원), 검색 팁']],'']];
+ ['set','공유 · 설정',[['08-share','링크나 문구로 보내요. 건강 정보와 컨디션은 넣지 않아요'],['09-set','화면 스타일, 데이터(백업·복원), 검색 팁']],'']];
 const renderHowto=()=>bar_('앱 사용법')+`<p class="sub" style="margin:0 0 10px">화면 사진의 빨간 번호를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.</p>
   <div class="chips hs hnav" id="hsh">${HOWTO.map(([k,t])=>`<button class="chip" data-j="${k}">${t.split(' — ')[0]}</button>`).join('')}</div>
   ${HOWTO.map(([k,t,F,tip],i)=>`<section class="ht" id="ht-${k}"><h2><span>${i+1}</span>${t}</h2><div class="hf${F.length>1?'':' one'}">${F.map(([f,c])=>`<figure><button data-zoom="howto/${f}.webp" aria-label="크게 보기"><img src="howto/${f}.webp" alt="${c}" width="540" height="1169" loading="lazy"></button><figcaption>${c}</figcaption></figure>`).join('')}</div>${tip?`<p>${tip}</p>`:''}</section>`).join('')}
