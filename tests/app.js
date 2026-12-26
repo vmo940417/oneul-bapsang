@@ -7,6 +7,7 @@ run('search',async({p,ok,w,T,S})=>{await S('s1');ok('title',(await T()).includes
  const after=await p.$eval('.pk .ring b',e=>+e.textContent);ok('live rescoring '+before+'->'+after,before!==after);await p.click('.mine [data-state]');await w();await p.click('#sh-state [data-close]');await w();ok('sheet closed',await p.$eval('#sh-state',e=>e.hidden));ok('still food',!!(await p.$('.pk')));
  const n1=await p.$eval('.pk .pt b',e=>e.textContent);await p.click('.row[data-open]');await w();const n2=await p.$eval('.pk .pt b',e=>e.textContent);ok('better row opens '+n1+'->'+n2,n1!==n2);
  await p.click('[data-back]');await w();ok('back to prev food',(await p.$eval('.pk .pt b',e=>e.textContent))===n1);await p.goBack();await w();ok('hw back to home',(await T()).includes('오늘 뭐 드세요?'));ok('recent row',(await T()).includes('최근 검색한 음식'));await S('s5');
+ await p.click('details.rc summary');await p.click('[data-clr]');ok('clear asks twice',!!(await p.$('details.rc[open] [data-clr]'))&&(await T()).includes('한 번 더 누르면 지워요'));await p.click('[data-clr]');await w();ok('recent cleared',!(await p.$('details.rc'))&&(await T()).includes('이런 음식은 어때요?'));await p.reload();await w();ok('stays cleared',!(await p.$('details.rc')));
  await p.fill('#q','김치찌게');await p.press('#q','Enter');await w();ok('typo',/김치찌개/.test(await T()));
  await p.click('#clr');await w();ok('clear->home',(await T()).includes('오늘 뭐 드세요?'));
  await p.fill('#q','외계인파이프');await p.press('#q','Enter');await w();ok('unknown est',/등록되지 않은/.test(await T()))}),
