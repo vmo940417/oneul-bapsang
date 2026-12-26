@@ -16,6 +16,6 @@ try{
  [c,p]=await mk({serviceWorkers:'block'},1);await p.goto(V);await p.waitForTimeout(300);await p.click('#splash');await p.waitForTimeout(600);ok('tap skips',!(await p.$('#splash')));await c.close();
  [c,p]=await mk({serviceWorkers:'block',colorScheme:'dark'});await p.goto(V);await p.waitForSelector('#view .top');ok('theme colour follows dark',await p.$eval('meta[name=theme-color]',e=>e.content)==='rgb(16, 20, 11)');
  ok('default style',await p.evaluate(()=>document.documentElement.dataset.style)==='sprout');
- for(const [u,w] of [[{style:'forest'},'sprout'],[{style:'forest',v:2},'forest'],[{style:'wine'},'wine']]){await p.evaluate(u=>localStorage.setItem('oneulsiktak.v1',JSON.stringify({ob:'skip',ui:u})),u);await p.reload();await p.waitForSelector('#view .top');ok('saved style '+JSON.stringify(u)+'→'+w,await p.evaluate(()=>document.documentElement.dataset.style)===w)}
+ for(const [u,w] of [[{style:'forest'},'sprout'],[{style:'forest',v:2},'forest'],[{style:'wine'},'wine']]){await p.evaluate(u=>localStorage.setItem('oneulsiktak.v1',JSON.stringify({ack:1,ob:'skip',ui:u})),u);await p.reload();await p.waitForSelector('#view .top');ok('saved style '+JSON.stringify(u)+'→'+w,await p.evaluate(()=>document.documentElement.dataset.style)===w)}
  await c.close();
 }catch(e){console.log('FAIL '+e.message.slice(0,400))}srv.closeAllConnections();srv.close();await b.close()})()
