@@ -236,6 +236,9 @@ input[type=date]{font:inherit;font-size:calc(16px*var(--fs));border:1px solid va
 .panel h2{margin-bottom:6px;font-size:calc(18px*var(--fs))}.panel p{color:var(--mu);font-size:calc(14px*var(--fs));margin-bottom:12px}.panel p:last-child{margin-bottom:0}
 .legend{display:flex;flex-direction:column;gap:6px;font-size:calc(15px*var(--fs));margin-bottom:12px}
 .legend span{display:flex;gap:8px;align-items:center}.legend i{width:12px;height:12px;border-radius:4px}
+.fzs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.fz{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;border:2px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--ink);font-size:calc(16px*var(--fs))}.fz em{font-style:normal;font-weight:800;color:var(--pick)}.fz i{font-style:normal;font-size:10px;color:var(--mu)}.fz[aria-expanded=true]{border-color:var(--pick);background:var(--soft)}
+.fadds{margin-top:8px}.fbox{margin-top:8px;background:var(--sf);border:2px solid var(--pick);border-radius:14px;padding:2px 14px}
 .items{list-style:none;margin:4px 0 0;padding:0}
 .items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
 .items .in{font-weight:700}.items .ty{font-size:calc(12.5px*var(--fs));color:var(--mu);margin-left:6px}.items .al{font-size:calc(12.5px*var(--fs));color:var(--bad);margin-left:6px;font-weight:700}
@@ -2349,29 +2352,33 @@ function renderUser(all){const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK
 
 /* 내 냉장고 */
 const zoneSeg=()=>[['r','냉장'],['f','냉동']].map(([k,l])=>`<button data-zone="${k}" aria-selected="${st.zone===k}">${l} ${st.fridge.filter(x=>x.z===k).length}</button>`).join('');
-function renderFrSheet(){$('#zone1').innerHTML=zoneSeg();const z=st.zone;
+let fview='';   // 펼쳐 보는 칸
+function renderFrSheet(){$('#zone1').innerHTML=zoneSeg();const z=st.zone;$('#sft').textContent=(z==='r'?'냉장고':'냉동고')+'에 추가';
   $('#fquick').innerHTML=ING.filter(i=>i.q.includes(z)&&!st.fridge.some(x=>x.z===z&&x.n===i.n)).map(i=>`<button data-fadd="${esc(i.n)}"><span>${esc(i.n)}</span><em>＋</em></button>`).join('')||'<p>자주 넣는 것은 모두 들어 있어요.</p>'}
-function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
-  const head=top_('내 냉장고')+`<div class="h1r"><h1>${n?`냉장고에 ${n}가지 있어요`:'냉장고가 비어 있어요'}</h1>${n?bsel('time'):''}</div><p class="sub">${n?'지금 상태에 맞춰 만들 수 있는 메뉴를 골라 드려요.':'재료나 남은 음식을 넣으면 만들 수 있는 메뉴를 점수 순으로 골라 드려요.'}</p><button class="btn w" data-fropen="1">+ 냉장고에 추가</button>`;
-  if(!n)return head;
+function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','🧊'],['f','냉동고','❄️']];
+  const mine=st.fridge.filter(x=>x.z===fview).sort((a,b)=>(dleft(a.d)??9999)-(dleft(b.d)??9999)),zn=fview==='f'?'냉동':'냉장';
+  const head=top_('내 냉장고')+`<div class="h1r"><h1>${n?`냉장·냉동 ${n}가지 있어요`:'냉장고가 비어 있어요'}</h1>${n?bsel('time'):''}</div><p class="sub">${n?'지금 상태에 맞춰 만들 수 있는 메뉴를 골라 드려요.':'재료나 남은 음식을 넣으면 만들 수 있는 메뉴를 점수 순으로 골라 드려요.'}</p>`;
+  const items=mine.map(x=>{const [c,t]=ddTxt(dleft(x.d)),ing=ING.find(i=>i.n===x.n),al=(ing?ing.al:x.t==='dish'?getM(x.n).al:[]).filter(a=>P.al.includes(a));
+      return `<li><div><span class="in">${esc(x.n)}</span><span class="ty">${x.t==='dish'?'남은 음식':'재료'}</span>${al.length?'<span class="al">위험</span>':''}<label>소비기한 <input type="date" data-date="${esc(x.id)}" value="${esc(x.d||'')}"></label></div><span class="dday ${c}">${t}</span><button class="rm" data-frm="${esc(x.id)}" aria-label="${esc(x.n)} 빼기">×</button></li>`}).join('');
+  const box=`<div class="fzs">${Z.map(([k,l,ic])=>`<button class="fz" data-fview="${k}" aria-expanded="${fview===k}"><span aria-hidden="true">${ic}</span><b>${l}</b><em>${st.fridge.filter(x=>x.z===k).length}</em><i aria-hidden="true">${fview===k?'▲':'▼'}</i></button>`).join('')}</div>
+   <div class="btns fadds">${Z.map(([k,l])=>`<button class="btn" data-fropen="${k}">+ ${l}에 추가</button>`).join('')}</div>
+   ${fview?`<div class="fbox">${mine.length?`<ul class="items">${items}</ul><p class="nt">소비기한은 넣은 날 기준 예시 값이니 포장에 적힌 날짜로 고쳐 주세요.</p>`:`<p class="nt">${zn}칸이 비어 있어요.</p>`}</div>`:''}`;
+  if(!n)return head+box;
   const F=fridgeState(all),ck=F.cook.slice(0,8),dishes=F.live.filter(x=>x.t==='dish').map(x=>({x,e:pair(getM(x.n))}));
-  const mine=st.fridge.filter(x=>x.z===z).sort((a,b)=>(dleft(a.d)??9999)-(dleft(b.d)??9999));
-  return head+statePill()+banners()
+  return head+box+statePill()+banners()
    +(ck.length?rail('cook','지금 만들 수 있는 메뉴',`${F.cook.length}개 · 점수와 임박 재료 순`,ck.map(({e,need,urg})=>mini(e,{noWhy:!e.worst,uses:`재료: <b>${need.map(esc).join('·')}</b>${urg.length?` · <b>${esc(urg[0][0])}</b> ${urg[0][1]===0?'오늘까지':'D-'+urg[0][1]}`:''}`})).join(''))
      :`<section class="sec"><div class="sh"><h2>지금 만들 수 있는 메뉴</h2></div><div class="calm">지금 재료로 바로 만들 메뉴가 없어요.${F.near.length?' 아래 "하나만 더 있으면"을 참고해 보세요.':''}</div></section>`)
    +(F.cook.length>8?`<p class="nt">이 밖에 ${F.cook.slice(8).map(c=>esc(c.e.m.n)).join(', ')}도 만들 수 있어요.</p>`:'')
    +(F.blocked?`<p class="nt">알레르기·약·질환 기준에 걸린 메뉴 ${F.blocked}개는 뺐어요.</p>`:'')
    +(dishes.length?rail('dishes','바로 먹을 수 있는 음식','',dishes.map(({x,e})=>mini(e,{uses:`${x.z==='r'?'냉장':'냉동'}칸 · ${ddTxt(dleft(x.d))[1]}`})).join('')):'')
    +(F.near.length?`<section class="sec"><div class="sh"><h2>하나만 더 있으면</h2><small>장 볼 때 참고하세요</small></div><ul class="near">${F.near.slice(0,5).map(({e,miss})=>`<li><button data-open="${esc(e.m.n)}"><b>${esc(e.m.n)}</b><span>${esc(miss)}만 있으면 · ${e.sc}점</span></button></li>`).join('')}</ul></section>`:'')
-   +`<section class="sec"><div class="sh"><h2>넣어 둔 것</h2></div><div class="seg" style="margin-top:0">${zoneSeg()}</div><ul class="items">${mine.length?mine.map(x=>{const [c,t]=ddTxt(dleft(x.d)),ing=ING.find(i=>i.n===x.n),al=(ing?ing.al:x.t==='dish'?getM(x.n).al:[]).filter(a=>P.al.includes(a));
-      return `<li><div><span class="in">${esc(x.n)}</span><span class="ty">${x.t==='dish'?'남은 음식':'재료'}</span>${al.length?'<span class="al">위험</span>':''}<label>소비기한 <input type="date" data-date="${esc(x.id)}" value="${esc(x.d||'')}"></label></div><span class="dday ${c}">${t}</span><button class="rm" data-frm="${esc(x.id)}" aria-label="${esc(x.n)} 빼기">×</button></li>`}).join('')
-      :`<li style="display:block;color:var(--mu)">${z==='r'?'냉장':'냉동'}칸이 비어 있어요.</li>`}</ul><p class="nt">밥과 기본 양념(간장·된장·고추장)은 늘 있다고 보고 계산해요. 소비기한은 넣은 날 기준 예시 값이니 포장에 적힌 날짜로 고쳐 주세요.</p></section>`}
+   +`<p class="nt">밥과 기본 양념(간장·된장·고추장)은 늘 있다고 보고 계산해요.</p>`}
 
 /* 설정 */
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v18';
+const APP_VERSION='2026.12-v19';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2414,7 +2421,7 @@ function wipeData(k){if(k==='rec'||k==='all')st.rec=[];if(k==='fb'||k==='all')st
 const HOWTO=[['food','음식 먼저 — 먹고 싶은 음식 점수 보기',[['01-home','① 음식을 검색하거나 ② 추천 음식을 눌러요. ③ 오늘 컨디션과 ④ 끼니도 골라 주세요'],['02-result','점수와 이유가 나와요. ① 다른 음식 보기 ② 공유하기 ③ 추천 원칙']],'점수 자세히 보기를 누르면 다섯 원칙마다 몇 점인지 볼 수 있어요. 건강과 관련된 이유는 눌러야 보여요.'],
  ['cat','분류/상황별로 찾기',[['03-cat','① 음식 종류나 ② 해장·저염 같은 상황으로 골라요']],'먹고 싶은 음식이 떠오르지 않을 때 편해요.'],
  ['user','내 건강 먼저 — 지금 상태로 추천받기',[['04-user','① 끼니와 ② 컨디션을 고르면 추천이 바로 바뀌어요'],['05-prof','알레르기·약·질환은 설정의 내 건강 정보에서 ① 검색하고 ② 골라요. ③ 고른 것만 아래에 남아요']],'오늘 피할 음식도 함께 보여 드려요. 컨디션은 하루가 지나면 지워져요.'],
- ['fridge','내 냉장고 — 있는 재료로 만들기',[['06-fridge','지금 만들 수 있는 메뉴를 점수 순으로 보여 줘요'],['07-add','① 냉장·냉동을 고르고 ② 재료나 남은 음식을 넣어요']],'소비기한이 가까운 재료를 쓰는 메뉴가 먼저 나와요.'],
+ ['fridge','내 냉장고 — 있는 재료로 만들기',[['06-fridge','냉장고·냉동고를 누르면 든 것이 보이고, 만들 수 있는 메뉴를 점수 순으로 보여 줘요'],['07-add','① 냉장·냉동을 고르고 ② 재료나 남은 음식을 넣어요']],'소비기한이 가까운 재료를 쓰는 메뉴가 먼저 나와요.'],
  ['set','공유 · 설정',[['08-share','그림 카드에 건강 정보와 컨디션은 넣지 않아요'],['09-set','화면 스타일, 데이터(백업·복원), 검색 팁']],'']];
 const renderHowto=()=>bar_('앱 사용법')+`<p class="sub" style="margin:0 0 10px">화면 사진의 빨간 번호를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.</p>
   <div class="chips hs hnav" id="hsh">${HOWTO.map(([k,t])=>`<button class="chip" data-j="${k}">${t.split(' — ')[0]}</button>`).join('')}</div>
@@ -2534,7 +2541,8 @@ document.addEventListener('click',ev=>{
   if(D.zoom){const z=document.createElement('button');z.className='zoom';z.setAttribute('aria-label','닫기');const m=new Image();m.src=D.zoom;m.alt='';z.append(m);z.onclick=()=>z.remove();document.body.append(z);return z.focus()}
   if(D.open!==undefined)return openFood(D.open);
   if(D.state){openSheet('#sh-state');drawPks();return $('#sst').focus()}
-  if(D.fropen){$('#fnote').textContent='';openSheet('#sh-fr');renderFrSheet();return $('#sft').focus()}
+  if(D.fview){fview=fview===D.fview?'':D.fview;render();const q=document.querySelector(`[data-fview="${D.fview}"]`);if(q)q.focus({preventScroll:true});return}
+  if(D.fropen){st.zone=D.fropen;save();$('#fnote').textContent='';openSheet('#sh-fr');renderFrSheet();return $('#sft').focus()}
   if(D.close)return closeSheet();
   if(D.why){why=!why;render();const q=$('.whyb');if(q)q.focus({preventScroll:true});return}
   if(D.still){st.mt=autoTime();save();return render()}
