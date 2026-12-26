@@ -293,6 +293,10 @@ footer{font-size:calc(12.5px*var(--fs));color:var(--mu);line-height:1.6;margin-t
 /* 원칙별 점수 */
 .lay.pp{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}.ppr>div{display:flex;justify-content:space-between;gap:8px;font-size:calc(14px*var(--fs))}.ppr>div b{font-weight:700}.ppr .v{font-variant-numeric:tabular-nums;font-weight:700}
 .ppr .v.pv{color:var(--great)}.ppr .v.mv{color:var(--bad)}.ppr .v.z{color:var(--mu);font-weight:400}.ppr .track{display:block;margin:6px 0}.ppr small{display:block;color:var(--mu);font-size:calc(13px*var(--fs));line-height:1.5}
+/* 의료 고지 */
+.medbox{margin-top:12px;border:1.5px solid var(--cond);border-radius:14px;padding:11px 14px;background:color-mix(in srgb,var(--cond) 9%,var(--sf));font-size:calc(14px*var(--fs));line-height:1.55;color:var(--ink)}.medbox b{color:var(--cond)}
+#ack{border:0;border-radius:24px;padding:22px 20px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink)}#ack::backdrop{background:rgba(0,0,0,.6)}
+#ack h2{font-size:calc(20px*var(--fs));margin:0 0 12px;outline:0;text-wrap:balance}#ack ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}#ack li{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:11px 14px;font-size:calc(15px*var(--fs));line-height:1.5}#ack li b{color:var(--cond)}#ack .btn{margin-top:16px}
 /* 앱 사용법 */
 .hnav{margin-bottom:4px}.ht{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:16px 14px;margin-top:12px;scroll-margin-top:72px}
 .ht h2{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:calc(17px*var(--fs))}.ht h2 span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pick);color:var(--onp);font-size:15px}
@@ -336,9 +340,15 @@ footer{font-size:calc(12.5px*var(--fs));color:var(--mu);line-height:1.6;margin-t
 {const s=document.getElementById('splash');let seen=navigator.webdriver;try{seen=seen||sessionStorage.getItem('oneulsiktak.splashed');sessionStorage.setItem('oneulsiktak.splashed','1')}catch(e){}
 if(seen)s.remove();else{const m=s.querySelector('img'),go=()=>s.classList.add('play');if(m.complete)go();else{m.onload=m.onerror=go;setTimeout(go,900)}const out=()=>{if(!s.isConnected||s.classList.contains('out'))return;s.classList.add('out');setTimeout(()=>s.remove(),460)};setTimeout(out,matchMedia('(prefers-reduced-motion: reduce)').matches?1400:3000);s.addEventListener('click',out)}}
 </script>
+<dialog id="ack" aria-labelledby="ackt"><h2 id="ackt" tabindex="-1">⚠️ 시작하기 전에 꼭 읽어 주세요</h2><ul>
+<li><b>오늘밥상은 의료기기가 아니에요.</b> 질병을 진단, 치료, 완화, 예방하지 않아요.</li>
+<li><b>약이나 질환이 있으면 먼저 상담하세요.</b> 식단과 약은 의사·약사·영양사와 정하고, 앱을 보고 드시던 약을 끊거나 바꾸지 마세요.</li>
+<li><b>주의 표시가 없어도 안전하다는 뜻이 아니에요.</b> 약·질환 기준은 일반적으로 알려진 정보를 정리한 것으로, 의사·약사의 검수를 받지 않았어요.</li>
+<li><b>알레르기는 원재료를 직접 확인하세요.</b> 심한 알레르기 반응, 가슴 통증, 저혈당 증상이 있으면 바로 119에 연락하세요.</li></ul><button class="btn w" id="ackb">읽었어요, 참고용으로만 쓸게요</button></dialog>
 <main>
   <div id="view"></div>
   <section id="v-prof" hidden>
+    <p class="medbox"><b>의료기기가 아닌 참고용 앱이에요.</b> 여기에 넣은 약과 질환으로 모든 위험을 가려낼 수는 없어요. 드시는 약과 음식이 맞는지는 의사·약사에게 꼭 확인하세요.</p>
     <div class="panel"><h2>알레르기</h2><p>검색해서 고르거나 직접 넣어 주세요. 든 메뉴는 점수 없이 '위험'으로 표시돼요. 없으면 '없어요'를 눌러 확인해 주세요.</p><div class="pkr" id="p-al" data-pk="al"></div></div>
     <div class="panel"><h2>복용 중인 약</h2><p>약 봉투나 처방전에 적힌 이름으로 찾아 주세요. 성분을 모르면 '성분 모름'을 검색해 고르세요. 가장 조심스러운 기준을 적용해요.</p><div class="pkr" id="p-meds" data-pk="meds"></div></div>
     <div class="panel"><h2>질환</h2><p>있는 것을 모두 검색해서 골라 주세요. 점수의 '건강' 항목에 반영돼요.</p><div class="pkr" id="p-cond" data-pk="cond"></div></div>
@@ -346,7 +356,7 @@ if(seen)s.remove();else{const m=s.querySelector('img'),go=()=>s.classList.add('p
     <div class="panel"><h2>내 정보 지우기</h2><p>건강 정보는 이 기기의 브라우저에만 저장되고 어디로도 보내지 않아요. 지우면 건강 정보, 내 평가, 최근 검색이 사라져요. 냉장고 목록은 남아요.</p><button class="go" id="reset">내 정보 모두 지우기</button></div>
     <div class="done"><button class="btn w" data-done="1">완료</button></div>
   </section>
-  <footer id="foot">오늘밥상의 점수는 음식과 오늘 상태의 궁합을 정리한 참고 지표이며 의료기기가 아니고 진단·치료를 대신하지 않아요. 식단과 약은 의사·약사·영양사와 상담하세요. 가슴 통증, 식은땀·떨림 같은 저혈당 증상이 있으면 바로 119에 연락하세요. <button class="lk" data-nav="about">안전 안내와 출처</button> · <button class="lk" data-nav="priv">개인정보처리방침</button></footer>
+  <footer id="foot"><b>오늘밥상은 의료기기가 아니에요.</b> 점수는 음식과 오늘 상태의 궁합을 정리한 참고 지표이며 진단·치료를 대신하지 않아요. 식단과 약은 꼭 의사·약사·영양사와 상담하세요. 가슴 통증, 식은땀·떨림 같은 저혈당 증상이 있으면 바로 119에 연락하세요. <button class="lk" data-nav="about">안전 안내와 출처</button> · <button class="lk" data-nav="priv">개인정보처리방침</button></footer>
 </main>
 
 <nav class="tb" role="tablist" aria-label="화면">
@@ -1909,7 +1919,7 @@ const KEY='oneulsiktak.v1';
 const condDay=()=>{const d=new Date(Date.now()-4*36e5);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const autoTime=()=>{const h=new Date().getHours();return h>=21||h<5?'night':h<11?'am':h<16?'noon':'eve'};
-const st={ob:'',p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],mode:[],time:autoTime(),off:0,rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],shop:[],zone:'r',exp:{on:true,days:2},expDay:'',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
+const st={ob:'',ack:0,p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],mode:[],time:autoTime(),off:0,rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],shop:[],zone:'r',exp:{on:true,days:2},expDay:'',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
 /* 화면 스타일 */
 const UIS={style:[['sprout','새싹 연두','linear-gradient(140deg,#2f5f17,#5a9a2c 55%,#8cc152)'],['forest','포레스트 그린','linear-gradient(140deg,#0f2a1f,#24503b 55%,#4f8a68)'],['navy','미드나잇 네이비','linear-gradient(140deg,#0f2340,#1f3f6e 55%,#3f6aa3)'],['wine','와인 레드','linear-gradient(140deg,#4a0d22,#7a1f3d 55%,#a3385a)']],
  bright:[['system','시스템 따라'],['light','라이트'],['dark','다크']],fs:[[1,'작게'],[1.125,'보통'],[1.25,'크게'],[1.4,'아주 크게']]};
@@ -1917,12 +1927,12 @@ const cleanUi=u=>{const o={bright:'system',fs:1.125,style:'sprout',v:2};if(u&&ty
 const applyUi=()=>{const r=document.documentElement,u=st.ui;if(u.bright==='system')delete r.dataset.bright;else r.dataset.bright=u.bright;r.dataset.style=u.style;r.style.setProperty('--fs',u.fs);const t=document.querySelector('meta[name=theme-color]');if(t&&document.body)t.content=getComputedStyle(document.body).backgroundColor};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyUi());
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st.p=Object.assign(st.p,s.p||{});st.ob=s.ob||'skip';st.fb=s.fb||{};st.mode=Array.isArray(s.mode)&&s.mode.length===1?s.mode:[];
-  if(s.view)st.view=s.view;if(Array.isArray(s.fridge))st.fridge=s.fridge;if(s.zone)st.zone=s.zone;if(s.exp)st.exp={on:s.exp.on!==false,days:[1,2,3].includes(s.exp.days)?s.exp.days:2};st.expDay=s.expDay||'';const SL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];st.rec=SL(s.rec);st.shop=SL(s.shop);st.full=!!s.full;st.ui=cleanUi(s.ui);
+  st.ack=s.ack===1?1:0;if(s.view)st.view=s.view;if(Array.isArray(s.fridge))st.fridge=s.fridge;if(s.zone)st.zone=s.zone;if(s.exp)st.exp={on:s.exp.on!==false,days:[1,2,3].includes(s.exp.days)?s.exp.days:2};st.expDay=s.expDay||'';const SL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];st.rec=SL(s.rec);st.shop=SL(s.shop);st.full=!!s.full;st.ui=cleanUi(s.ui);
   if(s.day===condDay()){st.mood=s.mood||'';st.body=s.body||[];st.fine=!!s.fine&&!st.mood&&!st.body.length;st.mt=s.mt||'';}}}catch(e){}
 {const md=st.p.meds;if(md.statin){md.stat_u=true;delete md.statin}if(md.ccb){md.bp_u=true;delete md.ccb}
   st.p.until=st.p.until||{};st.p.drugs=st.p.drugs||[];st.p.conf=st.p.conf||{};for(const [k,[g]] of Object.entries(UNTIL)){const u=st.p.until[k];if(st.p[g][k]&&u&&dleft(u)<0){st.p[g][k]=false;delete st.p.until[k]}}}
 applyUi();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:st.p,fb:st.fb,mode:st.mode,day:condDay(),mood:st.mood,body:st.body,fine:st.fine,mt:st.mt,rec:st.rec,full:st.full,view:st.view,fridge:st.fridge,shop:st.shop,zone:st.zone,exp:st.exp,expDay:st.expDay,ob:st.ob,ui:st.ui}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ack:st.ack,p:st.p,fb:st.fb,mode:st.mode,day:condDay(),mood:st.mood,body:st.body,fine:st.fine,mt:st.mt,rec:st.rec,full:st.full,view:st.view,fridge:st.fridge,shop:st.shop,zone:st.zone,exp:st.exp,expDay:st.expDay,ob:st.ob,ui:st.ui}))}catch(e){}};
 
 /* 페어링 점수: 하드 필터 → 층별 가감(상한) → 건강 '주의' 시 65점 상한 → 5점 반올림 */
 /* 소화불량일 때 부담이 되는 음식: 튀긴 음식은 '주의', 부침·지방 15g 이상·양이 많은 음식은 65점 상한 */
@@ -2272,6 +2282,9 @@ let obStep=0;
 function openOb(step){obStep=step||0;openSheet('#ob');renderOb();setTimeout(()=>$('#obt').focus(),0)}
 let obAuto=false;
 /* 알레르기·약이 아직 확인되지 않았으면 빠진 단계부터 30초 입력 시트를 연다. 한 번 열면 이 화면에서는 다시 열지 않는다. */
+/* 의료 고지: 처음 한 번, 읽었다고 누르기 전에는 닫히지 않는다 */
+{const d=$('#ack'),show=()=>{if(st.ack||d.open)return;if(document.getElementById('splash'))return setTimeout(show,200);d.showModal();$('#ackt').focus()};
+d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('close',()=>{if(!st.ack)show()});$('#ackb').onclick=()=>{st.ack=1;save();d.close()};setTimeout(show,0)}
 function autoOb(){if(obAuto||!st.ob||anySheet())return;const c=st.p.conf;const i=!c.al?1:!c.meds?2:-1;if(i<0)return;obAuto=true;openOb(i)}
 function closeOb(mode){if(mode)st.ob=mode;save();closeSheet()}
 function renderOb(){if($('#ob').hidden)return;const S=OBS[obStep],P=st.p,c=P.conf;
@@ -2282,7 +2295,7 @@ function renderOb(){if($('#ob').hidden)return;const S=OBS[obStep],P=st.p,c=P.con
     f=`<button class="yes" data-ob="next">시작하기</button>`}
   else if(S.k==='al'){b='<div class="pkr" data-pk="al"></div>';
     f=`<button class="no" data-ob="none">없어요</button><button class="yes" data-ob="next" ${P.al.length?'':'disabled'}>다음</button>`}
-  else if(S.k==='meds'){b='<div class="pkr" data-pk="meds"></div>';
+  else if(S.k==='meds'){b='<div class="pkr" data-pk="meds"></div><p class="medbox">모든 약과 음식의 조합을 확인하지는 못해요. 드시는 약은 <b>의사·약사와 상담</b>하세요.</p>';
     f=`<button class="no" data-ob="none">없어요</button><button class="yes" data-ob="next" ${HAS.meds(P)?'':'disabled'}>다음</button>`}
   else if(S.k==='cond'){b=`<div class="pkr" data-pk="cond"></div>
       <h3>그 밖에 (임신·채식)</h3>${bsel('etc','ob-etc','l')}`;
@@ -2514,11 +2527,11 @@ function mainCard(e,o={}){const m=e.m,hard=e.hard.length,tip=withTip(e),fv=st.fb
     <div class="wy"><h2>${hard?'왜 위험한가요?':warn?'조심할 점이 있어요':'왜 이 점수예요?'}</h2>${o.open?'':'<button class="lk" data-nav="how">추천 원칙 ›</button>'}</div>
     ${hard?'':fitBox(e,fv)}${okList(e,why?6:3,why)}
     ${hasHealth()&&(secret(e)||al||st.p.etc.veg)?`<button class="lk whyb" data-why="1" aria-expanded="${why}">${why?'이유 가리기':'건강 관련 이유 보기 ›'}</button>`:''}
+    <p class="medbox">${hasHealth()?`<b>드시기 전에 의사·약사와 상담하세요.</b> 의료기기가 아닌 참고용 정보예요. ${hard||warn?'이 결과만 보고 약이나 식단을 바꾸지 마세요.':'주의 표시가 없어도 안전하다는 뜻은 아니에요.'}`:'<b>의료기기가 아닌 참고용 정보예요.</b> 약을 드시거나 질환이 있으면 의사·약사와 상담하세요.'}</p>
     ${tip?`<p class="tip">${esc(tip.t.join(', '))} → <b>${tip.sc}점 ${band(tip.sc)[1]}</b></p>`:''}
     ${m.custom?`<p class="est">${m.kw?'등록되지 않은 음식이라 이름으로 특성을 추정했어요. 결과가 대략적일 수 있어요.':'등록되지 않은 음식이고 이름에서 단서를 찾지 못해 일반적인 한 끼로 가정했어요.'}${m.al.length?` 추정 알레르기: ${esc(m.al.join('·'))}.`:''}${al?' 알레르기 성분은 원재료를 꼭 확인하세요.':''}</p>`:''}
     ${xAl().length||xDrug().length?`<p class="est">⚠️ ${[xAl().length&&'직접 넣은 알레르기는 음식 이름으로만 확인해요. 원재료를 꼭 확인하세요.',xDrug().length&&'음식과의 궁합을 확인하지 못한 약이 있어요. 약사에게 물어보세요.'].filter(Boolean).join(' ')}</p>`:''}
     ${!m.custom&&(al||st.p.etc.veg)?!why?'<p class="est">원재료를 꼭 확인하세요.</p>':`<p class="est">${hidden(m).map(esc).join(' ')} 알레르기 성분은 메뉴 이름과 일반적인 조리법으로 추정했어요. 원재료를 꼭 확인하세요.</p>`:''}
-    <p class="est med">참고용 정보이며 의료기기가 아니에요.${hasHealth()?' 약이나 질환이 있으면 드시기 전에 의사·약사와 상담하세요.':''}</p>
     ${o.open?`<div class="btns"><button class="btn g" data-next="1">다른 음식 보기</button><button class="btn" data-share="${esc(m.n)}">공유하기</button></div>`
      :`${m.nu?nuLine(m):''}
       ${hard?'<button class="btn w" data-other="1">다른 음식 보기</button>':`<div class="btns"><button class="btn g" data-other="1">다른 음식 보기</button><button class="btn" data-share="${esc(m.n)}">공유하기</button></div>`}
@@ -2676,7 +2689,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v34';
+const APP_VERSION='2026.12-v35';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2738,7 +2751,7 @@ const renderHow=()=>bar_('추천 원칙')+`<div class="ph"><span class="eb">추�
    ['끼니에 알맞게','+5 ~ −10점','아침에는 속 편한 음식, 밤에는 가벼운 음식인지 봐요. 반찬·디저트, 100kcal이 안 되는 국처럼 한 끼로 부족한 음식은 추천에서 빼요.']].map(([n,p,t])=>`<li><b>${n}</b><small>${p}</small><p>${t}</p></li>`).join('')}</ol></div>
   <div class="panel"><h2>시간과 방법이 문제일 때</h2>
   <p>음식이 아니라 먹는 시간이나 방법이 문제인 경우(갑상선약과 커피, 항생제와 우유 등)는 '약·질환 때문에 챙길 것'에 따로 보여 드려요.</p></div>`;
-const renderAbout=()=>bar_('안전 안내와 출처')+`<div class="panel"><h2>의료기기가 아니에요</h2><p>오늘밥상은 의료기기가 아니며 질병의 진단, 치료, 완화, 예방을 목적으로 하지 않아요. 식단이나 약에 관한 결정은 의사, 약사, 영양사와 상담해 주세요. 앱을 보고 드시던 약을 끊거나 바꾸지 마세요.</p></div><div class="panel"><h2>급할 때</h2><p>가슴 통증, 식은땀·떨림 같은 저혈당 증상이 있으면 바로 119 또는 가까운 의료기관에 연락하세요. 마음이 많이 힘들 때는 자살예방 상담전화 109에서 24시간 이야기를 들어 드려요.</p></div>
+const renderAbout=()=>bar_('안전 안내와 출처')+`<div class="panel"><h2>의료기기가 아니에요</h2><p>오늘밥상은 의료기기가 아니며 질병의 진단, 치료, 완화, 예방을 목적으로 하지 않아요. 식단이나 약에 관한 결정은 의사, 약사, 영양사와 상담해 주세요. 앱을 보고 드시던 약을 끊거나 바꾸지 마세요.</p><p>약·질환 기준은 일반적으로 알려진 정보를 정리한 것으로, <b>의사·약사의 검수를 받지 않았어요.</b> 주의 표시가 없어도 안전하다는 뜻은 아니에요.</p></div><div class="panel"><h2>급할 때</h2><p>가슴 통증, 식은땀·떨림 같은 저혈당 증상이 있으면 바로 119 또는 가까운 의료기관에 연락하세요. 마음이 많이 힘들 때는 자살예방 상담전화 109에서 24시간 이야기를 들어 드려요.</p></div>
   <div class="panel"><h2>점수의 한계</h2><p>오늘밥상의 점수는 음식과 오늘 상태의 궁합을 정리한 참고 지표이며 진단이나 치료를 대신하지 않아요. 질환이 있거나 약을 드신다면 식단은 담당 의료진·영양사와 상의해 주세요.</p></div>
   <div class="panel"><h2>자료 출처</h2><p>메뉴 영양 수치는 식품의약품안전처 「전국통합식품영양성분정보(음식) 표준데이터」(공공데이터포털)를 1인분으로 환산한 값이에요. 일부 대표 메뉴의 특성과 알레르기 성분은 일반적인 조리법을 기준으로 정리했어요. 같은 음식도 식당·조리법에 따라 차이가 커요.</p></div>`;
 
