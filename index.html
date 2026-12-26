@@ -240,6 +240,8 @@ input[type=date]{font:inherit;font-size:calc(16px*var(--fs));border:1px solid va
 .fz{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;border:2px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--ink);font-size:calc(16px*var(--fs))}.fz b,.fz span,.fz em{white-space:nowrap}.fz{padding:4px}.fz em{font-style:normal;font-weight:800;color:var(--pick)}.fz i{font-style:normal;font-size:10px;color:var(--mu)}.fz[aria-expanded=true]{border-color:var(--pick);background:var(--soft)}
 .fadds{margin-top:8px}@media (max-width:360px){.fz span{display:none}}
 .fover{display:block;width:100%;margin-top:8px;min-height:44px;text-align:left;border:1px solid var(--bad);border-radius:12px;background:var(--sf);color:var(--bad);font-weight:700;padding:8px 12px;font-size:calc(14px*var(--fs))}.fbox{margin-top:8px;background:var(--sf);border:2px solid var(--pick);border-radius:14px;padding:2px 14px}
+.expl{list-style:none;margin:6px 0;padding:0}.expl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}.expl small{display:block;color:var(--mu);font-size:calc(12.5px*var(--fs))}
+.tb button{position:relative}.bdg{position:absolute;top:2px;left:calc(50% + 8px);min-width:18px;height:18px;border-radius:999px;background:var(--bad);color:light-dark(#fff,#111);font:800 11px/18px var(--sans);text-align:center;padding:0 4px;font-style:normal}
 .items{list-style:none;margin:4px 0 0;padding:0}
 .items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
 .items .in{font-weight:700}.items .ty{font-size:calc(12.5px*var(--fs));color:var(--mu);margin-left:6px}.items .al{font-size:calc(12.5px*var(--fs));color:var(--bad);margin-left:6px;font-weight:700}
@@ -356,6 +358,8 @@ if(seen)s.remove();else{const m=s.querySelector('img'),go=()=>s.classList.add('p
   <p class="nt" id="fnote" role="status"></p>
   <div class="grp"><h3>자주 넣는 것</h3><div class="pkl" id="fquick"></div></div>
   <div class="obf"><button class="yes" data-close="1">완료</button></div></div></div>
+<div id="sh-exp" class="ob" hidden role="dialog" aria-modal="true" aria-labelledby="set1"><div class="obc">
+  <h2 id="set1" tabindex="-1"></h2><div id="expb"></div></div></div>
 <div id="sh-share" class="ob" hidden role="dialog" aria-modal="true" aria-labelledby="sct"><div class="obc">
   <h2 id="sct" tabindex="-1">이 음식 공유하기</h2>
   <div class="scp" id="scp"></div>
@@ -1732,7 +1736,7 @@ const KEY='oneulsiktak.v1';
 const condDay=()=>{const d=new Date(Date.now()-4*36e5);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const autoTime=()=>{const h=new Date().getHours();return h>=21||h<5?'night':h<11?'am':h<16?'noon':'eve'};
-const st={ob:'',p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],mode:[],time:autoTime(),off:0,rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],zone:'r',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
+const st={ob:'',p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],mode:[],time:autoTime(),off:0,rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],zone:'r',exp:{on:true,days:2},expDay:'',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
 /* 화면 스타일 */
 const UIS={style:[['sprout','새싹 연두','linear-gradient(140deg,#2f5f17,#5a9a2c 55%,#8cc152)'],['forest','포레스트 그린','linear-gradient(140deg,#0f2a1f,#24503b 55%,#4f8a68)'],['navy','미드나잇 네이비','linear-gradient(140deg,#0f2340,#1f3f6e 55%,#3f6aa3)'],['wine','와인 레드','linear-gradient(140deg,#4a0d22,#7a1f3d 55%,#a3385a)']],
  bright:[['system','시스템 따라'],['light','라이트'],['dark','다크']],fs:[[1,'작게'],[1.125,'보통'],[1.25,'크게'],[1.4,'아주 크게']]};
@@ -1740,12 +1744,12 @@ const cleanUi=u=>{const o={bright:'system',fs:1.125,style:'sprout',v:2};if(u&&ty
 const applyUi=()=>{const r=document.documentElement,u=st.ui;if(u.bright==='system')delete r.dataset.bright;else r.dataset.bright=u.bright;r.dataset.style=u.style;r.style.setProperty('--fs',u.fs);const t=document.querySelector('meta[name=theme-color]');if(t&&document.body)t.content=getComputedStyle(document.body).backgroundColor};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyUi());
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st.p=Object.assign(st.p,s.p||{});st.ob=s.ob||'skip';st.fb=s.fb||{};st.mode=Array.isArray(s.mode)&&s.mode.length===1?s.mode:[];
-  if(s.view)st.view=s.view;if(Array.isArray(s.fridge))st.fridge=s.fridge;if(s.zone)st.zone=s.zone;const SL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];st.rec=SL(s.rec);st.full=!!s.full;st.ui=cleanUi(s.ui);
+  if(s.view)st.view=s.view;if(Array.isArray(s.fridge))st.fridge=s.fridge;if(s.zone)st.zone=s.zone;if(s.exp)st.exp={on:s.exp.on!==false,days:[1,2,3].includes(s.exp.days)?s.exp.days:2};st.expDay=s.expDay||'';const SL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];st.rec=SL(s.rec);st.full=!!s.full;st.ui=cleanUi(s.ui);
   if(s.day===condDay()){st.mood=s.mood||'';st.body=s.body||[];st.fine=!!s.fine&&!st.mood&&!st.body.length;st.mt=s.mt||'';}}}catch(e){}
 {const md=st.p.meds;if(md.statin){md.stat_u=true;delete md.statin}if(md.ccb){md.bp_u=true;delete md.ccb}
   st.p.until=st.p.until||{};st.p.drugs=st.p.drugs||[];st.p.conf=st.p.conf||{};for(const [k,[g]] of Object.entries(UNTIL)){const u=st.p.until[k];if(st.p[g][k]&&u&&dleft(u)<0){st.p[g][k]=false;delete st.p.until[k]}}}
 applyUi();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:st.p,fb:st.fb,mode:st.mode,day:condDay(),mood:st.mood,body:st.body,fine:st.fine,mt:st.mt,rec:st.rec,full:st.full,view:st.view,fridge:st.fridge,zone:st.zone,ob:st.ob,ui:st.ui}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({p:st.p,fb:st.fb,mode:st.mode,day:condDay(),mood:st.mood,body:st.body,fine:st.fine,mt:st.mt,rec:st.rec,full:st.full,view:st.view,fridge:st.fridge,zone:st.zone,exp:st.exp,expDay:st.expDay,ob:st.ob,ui:st.ui}))}catch(e){}};
 
 /* 페어링 점수: 하드 필터 → 층별 가감(상한) → 건강 '주의' 시 65점 상한 → 5점 반올림 */
 /* 소화불량일 때 부담이 되는 음식: 튀긴 음식은 '주의', 부침·지방 15g 이상·양이 많은 음식은 65점 상한 */
@@ -2054,7 +2058,7 @@ let obStep=0;
 function openOb(step){obStep=step||0;openSheet('#ob');renderOb();setTimeout(()=>$('#obt').focus(),0)}
 let obAuto=false;
 /* 알레르기·약이 아직 확인되지 않았으면 빠진 단계부터 30초 입력 시트를 연다. 한 번 열면 이 화면에서는 다시 열지 않는다. */
-function autoOb(){if(obAuto||!st.ob||!$('#ob').hidden)return;const c=st.p.conf;const i=!c.al?1:!c.meds?2:-1;if(i<0)return;obAuto=true;openOb(i)}
+function autoOb(){if(obAuto||!st.ob||anySheet())return;const c=st.p.conf;const i=!c.al?1:!c.meds?2:-1;if(i<0)return;obAuto=true;openOb(i)}
 function closeOb(mode){if(mode)st.ob=mode;save();closeSheet()}
 function renderOb(){if($('#ob').hidden)return;const S=OBS[obStep],P=st.p,c=P.conf;
   $('#obdots').innerHTML=OBS.slice(1,5).map((x,i)=>`<i class="${i+1<=obStep?'on':''}"></i>`).join('');
@@ -2199,14 +2203,32 @@ let H=[{v:ROOT.includes(st.view)?st.view:'food'}],hi=0,hist=true;
 const cur=()=>H[hi];
 try{history.replaceState({hi:0},'')}catch(e){hist=false}
 const keepPos=()=>{const c=cur();c.y=scrollY;c.rs={};document.querySelectorAll('.rail').forEach(r=>c.rs[r.id]=r.scrollLeft)};
-const SHEETS=['#ob','#sh-state','#sh-fr','#sh-share'];
+const SHEETS=['#ob','#sh-state','#sh-fr','#sh-share','#sh-exp'];
 const anySheet=()=>SHEETS.some(s=>!$(s).hidden);
 function hideSheets(){pkO='';bubO='';document.querySelectorAll('.zoom').forEach(z=>z.remove());if(!$('#ob').hidden&&!st.ob)st.ob='skip';SHEETS.forEach(s=>$(s).hidden=true);document.body.style.overflow='';sgClose()}
 function push(r){keepPos();if(cur().sheet){H[hi]=r;H.length=hi+1}else{H.length=++hi;H[hi]=r;if(hist)try{history.pushState({hi},'')}catch(e){hist=false}}}
 function show(restore){why=false;careOpen=false;exOpen=false;const c=cur();if(ROOT.includes(c.v))st.view=c.v;save();render();
   if(restore){for(const k in c.rs||{}){const el=$('#'+k);if(el)el.scrollLeft=c.rs[k]}window.scrollTo(0,c.y||0)}else window.scrollTo(0,0)}
 function nav(r){const c=cur();if(!c.sheet&&JSON.stringify([c.v,c.f,c.cat])===JSON.stringify([r.v,r.f,r.cat]))return show();push(r);hideSheets();show()}
-function landed(){hideSheets();if(cur().sheet){const {sheet,...r}=cur();H[hi]=r}show(true)}
+function landed(){hideSheets();if(cur().sheet){const {sheet,...r}=cur();H[hi]=r}show(true);if(afterLand){const f=afterLand;afterLand=null;f()}}
+let afterLand=null;
+/* 소비기한 알림: 앱을 열 때 하루 한 번. 내 냉장고 탭에는 개수를 남긴다 */
+const expList=()=>!st.exp.on?[]:st.fridge.filter(x=>{const n=dleft(x.d);return n!==null&&n<=st.exp.days}).sort((a,b)=>dleft(a.d)-dleft(b.d));
+function autoExp(){const L=expList();if(!st.ob||!L.length||anySheet()||st.expDay===condDay()||!ROOT.includes(cur().v))return;
+  st.expDay=condDay();save();
+  const live=L.filter(x=>dleft(x.d)>=0).length,gone=L.length-live;
+  $('#set1').textContent=gone?'🧊 소비기한을 확인해 주세요':'🧊 먼저 드셔야 할 것이 있어요';
+  $('#expb').innerHTML=`<ul class="expl">${L.map(x=>{const [c,t]=ddTxt(dleft(x.d));return `<li><span><b>${esc(x.n)}</b><small>${x.z==='r'?'냉장':'냉동'}${x.ed?'':' · 예시 기한'}</small></span><span class="dday ${c}">${t}</span></li>`}).join('')}</ul>
+    ${gone?'<p class="nt">기한이 지난 것은 상태를 확인하고, 이상하면 버려 주세요.</p>':''}${L.some(x=>!x.ed)?'<p class="nt">예시 기한은 넣은 날로 어림한 값이에요. 냉장고에서 포장의 날짜로 고치면 정확해져요.</p>':''}
+    ${live?'<button class="btn w" data-expgo="menu">이 재료로 만들 메뉴 보기</button>':''}<button class="btn ${live?'g ':''}w" data-expgo="open">냉장고 열기</button><button class="btn g w" data-close="1">오늘은 그만 보기</button>`;
+  openSheet('#sh-exp');setTimeout(()=>$('#set1').focus(),0)}
+function expGo(k){const first=expList()[0];
+  const go=()=>{if(k==='open'&&first){fview=first.z;render()}const el=k==='open'?$('.fbox'):($('#cook')&&$('#cook').closest('section'))||$('#view .sec');if(el)el.scrollIntoView({block:k==='open'?'nearest':'start'})};
+  if(cur().v==='fridge'&&cur().sheet&&hi>0){afterLand=go;closeSheet()}else{nav({v:'fridge'});go()}}
+function expBadge(){const n=expList().length,t=$('#t-fridge');let b=t.querySelector('.bdg');
+  if(!n){if(b)b.remove();t.removeAttribute('aria-label');return}
+  if(!b){b=document.createElement('em');b.className='bdg';b.setAttribute('aria-hidden','true');t.append(b)}
+  b.textContent=n>9?'9+':n;t.setAttribute('aria-label',`내 냉장고, 소비기한 확인할 것 ${n}개`)}
 function back(){if(hi===0)return nav({v:'food'});if(hist)return history.back();hi--;landed()}
 addEventListener('popstate',e=>{const n=e.state&&e.state.hi;if(typeof n!=='number'||!H[n]){hi=0;H=[{v:'food'}];return landed()}hi=n;landed()});
 function openSheet(id){const {sheet,...r}=cur();if(!anySheet()){push({...r,sheet:id});}SHEETS.forEach(s=>$(s).hidden=s!==id);document.body.style.overflow='hidden'}
@@ -2384,7 +2406,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v20';
+const APP_VERSION='2026.12-v21';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2397,9 +2419,10 @@ const SPOP={style:()=>`${[['style','색 테마'],['bright','밝기'],['fs','글�
    ${bkWait?`<div class="bkq" role="alert"><p><b>지금 정보를 이 백업으로 바꿀까요?</b></p><p>${bkText(bkWait)}</p><p>지금 저장된 정보는 사라져요.</p><div class="btns"><button class="btn g" data-bkno="1">취소</button><button class="btn" data-bkyes="1">바꾸기</button></div></div>`:''}
    <p class="sl">정리</p>${wipeBtn('rec','최근 검색 지우기')}${wipeBtn('fb','내 음식 평가 지우기')}${wipeBtn('fridge','냉장고 비우기')}${wipeBtn('all','모든 정보 지우기')}<p style="margin-top:8px">모든 정보 지우기는 건강 정보와 화면 설정까지 지워요.</p>`,
  tips:()=>`<ul class="tips">${[['초성만 입력','ㄱㅊㅉㄱ → 김치찌개, ㅂㅂㅂ → 비빔밥'],['일부 글자만 입력','된장 → 된장찌개와 된장국이 모두 나와요'],['다르게 불러도 찾아요','돈까스 → 돈가스, 치킨 → 후라이드치킨'],['목록에 없는 음식','이름으로 재료를 짐작해 점수를 보여 줘요. 재료는 꼭 확인하세요'],['말로 찾기','음성 검색을 누르고 음식 이름만 말해 주세요'],['냉장고에 넣을 때','남은 음식은 “남은 김치찌개”처럼 적어 주세요']].map(([t,d])=>`<li><b>${t}</b><small>${d}</small></li>`).join('')}</ul>`};
+SPOP.exp=()=>`<p>앱을 열 때 하루 한 번 알려 드리고, 내 냉장고 탭에 개수를 표시해요. 앱을 닫아 둔 동안에는 알림이 가지 않아요.</p><div class="seg">${[['1','켜기'],['0','끄기']].map(([k,l])=>`<button data-expon="${k}" aria-selected="${st.exp.on===(k==='1')}">${l}</button>`).join('')}</div>${st.exp.on?`<p class="sl">며칠 전부터</p><div class="seg">${[1,2,3].map(n=>`<button data-expd="${n}" aria-selected="${st.exp.days===n}">${n}일</button>`).join('')}</div>`:''}`;
 const popRow=(k,e,t,d)=>`<button class="row" data-pop="${k}" aria-expanded="${setOpen===k}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(d)}</small></span><em>›</em></button>${setOpen===k?`<div class="spop" id="spop">${SPOP[k]()}</div>`:''}`;
 const renderSet=()=>bar_('설정',1)+setRow('prof','🩺','내 건강 정보',profTxt()?'입력한 정보 조회·수정':'알레르기·약·질환을 넣으면 점수에 반영돼요')
-  +setRow('howto','📖','앱 사용법','화면 사진으로 보는 기능 안내')+popRow('style','🎨','화면 스타일',`${uiLab('style')} · ${uiLab('bright')}`)+popRow('data','💾','데이터',`백업·복원 · 앱 버전 ${APP_VERSION}`)+popRow('tips','💡','검색 팁','초성 · 일부 글자 · 다른 이름')
+  +setRow('howto','📖','앱 사용법','화면 사진으로 보는 기능 안내')+popRow('style','🎨','화면 스타일',`${uiLab('style')} · ${uiLab('bright')}`)+popRow('data','💾','데이터',`백업·복원 · 앱 버전 ${APP_VERSION}`)+popRow('exp','⏰','소비기한 알림',st.exp.on?`켜짐 · ${st.exp.days}일 전부터`:'꺼짐')+popRow('tips','💡','검색 팁','초성 · 일부 글자 · 다른 이름')
   +setRow('how','⚖️','추천 원칙','점수를 정하는 다섯 원칙')+setRow('about','🛟','안전 안내와 출처','의료 안내 · 응급 연락처 · 자료 출처')+setRow('priv','🔒','개인정보처리방침','건강 정보는 휴대폰 안에만 저장돼요');
 /* 백업 파일: 읽을 때는 아는 항목만 골라 담는다 */
 const BKID='oneul-bapsang';
@@ -2421,13 +2444,13 @@ async function bkSave(){const f=new File([JSON.stringify(bkData(),null,1)],`oneu
 function bkLoad(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';i.id='bkfile';i.hidden=true;const o=$('#bkfile');if(o)o.remove();document.body.append(i);
   i.onchange=async()=>{const f=i.files[0];i.remove();if(!f)return;try{if(f.size>2e6)throw new Error('big');bkWait=readBackup(await f.text());render();$('.bkq').scrollIntoView({block:'center'})}catch(x){bkWait=null;render();toast('오늘밥상 백업 파일이 아니에요')}};i.click()}
 function wipeData(k){if(k==='rec'||k==='all')st.rec=[];if(k==='fb'||k==='all')st.fb={};if(k==='fridge'||k==='all')st.fridge=[];
-  if(k==='all'){st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.mood='';st.body=[];st.fine=false;st.mode=[];st.mt='';st.off=0;st.full=false;st.zone='r';st.ui=cleanUi();applyUi();obAuto=true;H.forEach(h=>{if(h.f){h.f='';h.from=''}})}
+  if(k==='all'){st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.mood='';st.body=[];st.fine=false;st.mode=[];st.mt='';st.off=0;st.full=false;st.zone='r';st.exp={on:true,days:2};st.expDay='';st.ui=cleanUi();applyUi();obAuto=true;H.forEach(h=>{if(h.f){h.f='';h.from=''}})}
   save();toast(k==='all'?'모든 정보를 지웠어요':'지웠어요')}
 /* 앱 사용법 (화면 사진 위주) */
 const HOWTO=[['food','음식 먼저 — 먹고 싶은 음식 점수 보기',[['01-home','① 음식을 검색하거나 ② 추천 음식을 눌러요. ③ 오늘 컨디션과 ④ 끼니도 골라 주세요'],['02-result','점수와 이유가 나와요. ① 다른 음식 보기 ② 공유하기 ③ 추천 원칙']],'점수 자세히 보기를 누르면 다섯 원칙마다 몇 점인지 볼 수 있어요. 건강과 관련된 이유는 눌러야 보여요.'],
  ['cat','분류/상황별로 찾기',[['03-cat','① 음식 종류나 ② 해장·저염 같은 상황으로 골라요']],'먹고 싶은 음식이 떠오르지 않을 때 편해요.'],
  ['user','내 건강 먼저 — 지금 상태로 추천받기',[['04-user','① 끼니와 ② 컨디션을 고르면 추천이 바로 바뀌어요'],['05-prof','알레르기·약·질환은 설정의 내 건강 정보에서 ① 검색하고 ② 골라요. ③ 고른 것만 아래에 남아요']],'오늘 피할 음식도 함께 보여 드려요. 컨디션은 하루가 지나면 지워져요.'],
- ['fridge','내 냉장고 — 있는 재료로 만들기',[['06-fridge','냉장고·냉동고를 누르면 든 것이 보이고, 만들 수 있는 메뉴를 점수 순으로 보여 줘요'],['07-add','① 냉장·냉동을 고르고 ② 재료나 남은 음식을 넣어요']],'소비기한이 가까운 재료를 쓰는 메뉴가 먼저 나와요.'],
+ ['fridge','내 냉장고 — 있는 재료로 만들기',[['06-fridge','냉장고·냉동고를 누르면 든 것이 보이고, 만들 수 있는 메뉴를 점수 순으로 보여 줘요'],['07-add','① 냉장·냉동을 고르고 ② 재료나 남은 음식을 넣어요']],'소비기한이 2일 안으로 남거나 지난 것이 있으면 앱을 열 때 알려 드려요. 설정의 소비기한 알림에서 바꿀 수 있어요.'],
  ['set','공유 · 설정',[['08-share','그림 카드에 건강 정보와 컨디션은 넣지 않아요'],['09-set','화면 스타일, 데이터(백업·복원), 검색 팁']],'']];
 const renderHowto=()=>bar_('앱 사용법')+`<p class="sub" style="margin:0 0 10px">화면 사진의 빨간 번호를 따라 해 보세요. 사진을 누르면 크게 볼 수 있어요.</p>
   <div class="chips hs hnav" id="hsh">${HOWTO.map(([k,t])=>`<button class="chip" data-j="${k}">${t.split(' — ')[0]}</button>`).join('')}</div>
@@ -2460,7 +2483,7 @@ function render(){const r=cur(),v=r.v,rs={};document.querySelectorAll('.rail,.hs
   const y0=scrollY,py=$('#pl-today')?.scrollTop||0;$('#view').innerHTML=h;drawPks();drawBubs();if($('#pl-today'))$('#pl-today').scrollTop=py;if(scrollY!==y0)scrollTo(0,y0);
   document.querySelectorAll('.rail,.hs').forEach(x=>{const o=rs[x.id];if(o&&(x.className.includes('hs')||o[1]===x.textContent))x.scrollLeft=o[0];if(x.classList.contains('rail')){railNav(x);x.addEventListener('scroll',()=>railNav(x),{passive:true})}});
   if(!$('#sh-fr').hidden)renderFrSheet();
-  if(ROOT.includes(v))autoOb()}
+  expBadge();if(ROOT.includes(v))autoOb()}
 
 /* 공유: 오늘술상처럼 그림 카드 한 장과 문구(또는 링크)로 보낸다. 그림은 휴대폰 안에서 그리고, 건강 정보·컨디션·이유는 넣지 않는다 */
 let shot=null,down=null;
@@ -2549,6 +2572,9 @@ document.addEventListener('click',ev=>{
   if(D.state){openSheet('#sh-state');drawPks();return $('#sst').focus()}
   if(D.fview){fview=fview===D.fview?'':D.fview;render();const q=document.querySelector(`[data-fview="${D.fview}"]`);if(q)q.focus({preventScroll:true});return}
   if(D.fover){fview=D.fover;render();const q=$('.fbox');if(q)q.scrollIntoView({block:'nearest'});return}
+  if(D.expgo)return expGo(D.expgo);
+  if(D.expon){st.exp.on=D.expon==='1';save();return render()}
+  if(D.expd){st.exp.days=+D.expd;save();return render()}
   if(D.fropen){st.zone=D.fropen;save();$('#fnote').textContent='';openSheet('#sh-fr');renderFrSheet();return $('#sft').focus()}
   if(D.close)return closeSheet();
   if(D.why){why=!why;render();const q=$('.whyb');if(q)q.focus({preventScroll:true});return}
@@ -2630,12 +2656,13 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
   else if(e.target.dataset.pf)pkSubmit(e.target.dataset.pf)});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const zz=document.querySelector('.zoom');if(zz)return zz.remove();if(document.querySelector('.sg'))return sgClose();if(bubO){const i=bubO;bubO='';drawBubs();return document.querySelector(`[data-bubt="${i}"]`)?.focus()}if(pkO){pkO='';return drawPks()}if(document.querySelector('.ptip'))return closeTip();if(!$('#ob').hidden)return closeOb(st.ob||'skip');if(anySheet())closeSheet()});
 document.addEventListener('change',e=>{const uk=e.target.dataset.until;if(uk){if(e.target.value)st.p.until[uk]=e.target.value;return save()}
-  const id=e.target.dataset.date;if(!id)return;const x=st.fridge.find(y=>y.id===id);if(x){x.d=e.target.value;save();render()}});
+  const id=e.target.dataset.date;if(!id)return;const x=st.fridge.find(y=>y.id===id);if(x){x.d=e.target.value;x.ed=1;save();render()}});
 
 /* 앱을 켜 둔 채 날이 바뀌면 어제 컨디션을 지운다 */
 let dayNow=condDay(),slotNow=autoTime(),hidAt=0;
 /* 끼니는 볼 때의 시간에 맞춘다: 직접 고른 끼니는 1분 넘게 다른 화면에 다녀오거나 시간대가 바뀌면 지금 시간으로 돌아온다 */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'){hidAt=Date.now();return}
+  setTimeout(autoExp,300);
   const now=autoTime(),fresh=now!==slotNow||(hidAt&&Date.now()-hidAt>=6e4);slotNow=now;hidAt=0;
   if(fresh&&st.time!==now){st.time=now;st.off=0;if(condDay()===dayNow)return render()}
   if(condDay()===dayNow)return;dayNow=condDay();st.mood='';st.body=[];st.fine=false;save();render()});
@@ -2645,7 +2672,7 @@ const hot=window.claude&&window.claude.hot;let up=false;
 function boot(d){if(up)return;up=true;d=d||{};if(d.r&&d.r.v)H=[{v:d.r.v,f:d.r.f,from:d.r.from,cat:d.r.cat,note:d.r.note}];
   const sk=!(d.r&&d.r.v)&&/^#t=(user|fridge)$/.exec(location.hash);   // 아이콘을 꾹 눌러 연 바로가기
   if(sk){H=[{v:sk[1]}];st.view=sk[1];try{history.replaceState({hi:0},'',location.pathname+location.search)}catch(x){}}
-  const lk=!(d.r&&d.r.v)&&/^#f=(.+)/.exec(location.hash);render();   // 공유 링크로 열면 그 음식 결과부터
+  const lk=!(d.r&&d.r.v)&&/^#f=(.+)/.exec(location.hash);if(!lk&&!d.r)autoExp();render();   // 공유 링크로 열면 그 음식 결과부터
   if(lk){let n='';try{n=decodeURIComponent(lk[1]).slice(0,40);history.replaceState({hi:0},'',location.pathname+location.search)}catch(x){}if(n)openFood(n)}
   if(d.q&&$('#q')&&!cur().f){$('#q').value=d.q;$('#clr').hidden=false}
   if(!st.ob)setTimeout(()=>{if(!anySheet()&&!st.ob)openOb(0)},300)}
