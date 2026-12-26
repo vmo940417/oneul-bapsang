@@ -146,6 +146,9 @@ summary{cursor:pointer;font-size:calc(14px*var(--fs));font-weight:700;color:var(
 .rail::-webkit-scrollbar{display:none}
 .mc{flex:0 0 80%;max-width:300px;scroll-snap-align:start;border:1px solid var(--ln);background:var(--sf);border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh)}
 .mc.hard{background:var(--redbg);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+/* 피할 음식: 먹으면 안 될 것 같은 느낌이 들도록 붉은 바탕·테두리·금지 표시 */
+.mc.no{background:light-dark(#fadcd8,#451a17);border:2px solid var(--bad)}.mc.no .n,.mc.no .ring,.mc.no .ring b,.mc.no .ring small{color:var(--bad)}.mc.no .ring{border-color:var(--bad)}
+.mc .nob{align-self:flex-start;background:var(--bad);color:light-dark(#fff,#111);border-radius:999px;padding:3px 11px;font-size:calc(13px*var(--fs));font-weight:800;white-space:nowrap}
 .mc .mh{display:flex;align-items:center;gap:10px}
 .mc .mh>span:first-child{flex:1}
 .mc i{font-style:normal;font-size:calc(12.5px*var(--fs));font-weight:700;color:var(--pick);display:block}
@@ -2503,7 +2506,7 @@ function mainCard(e,o={}){const m=e.m,hard=e.hard.length,tip=withTip(e),fv=st.fb
       ${hard?'<button class="btn w" data-other="1">다른 음식 보기</button>':`<div class="btns"><button class="btn g" data-other="1">다른 음식 보기</button><button class="btn" data-share="${esc(m.n)}">공유하기</button></div>`}
       ${hard?'':`<div class="fb"><span>먹어 봤다면</span><button data-fb="${esc(m.n)}" data-v="1" aria-pressed="${fv>0}">좋았어요</button><button data-fb="${esc(m.n)}" data-v="-1" aria-pressed="${fv<0}">별로였어요</button></div>
       ${explain(e).replace('<details','<details class="ex"').replace('왜 이 점수?','점수 자세히 보기')}`}`}</article>`}
-const mini=(e,o={})=>{const r=(o.neg&&reasons(e,9).find(x=>x[0]))||reasons(e,1)[0];return `<button class="mc sm${e.hard.length?' hard':''}" data-open="${esc(e.m.n)}"><span class="mh"><span>${o.eb?`<i>${o.eb}</i>`:''}<b class="n">${esc(e.m.n)}</b></span>${ring(e)}</span>
+const mini=(e,o={})=>{const r=(o.neg&&reasons(e,9).find(x=>x[0]))||reasons(e,1)[0];return `<button class="mc sm${e.hard.length?' hard':''}${o.neg?' no':''}" data-open="${esc(e.m.n)}">${o.neg?`<span class="nob">🚫 ${e.hard.length?'드시지 마세요':'오늘은 피하세요'}</span>`:''}<span class="mh"><span>${o.eb?`<i>${o.eb}</i>`:''}<b class="n">${esc(e.m.n)}</b></span>${ring(e)}</span>
   ${o.uses?`<p class="uses">${o.uses}</p>`:''}${r&&!o.noWhy?`<p>${esc(r[2])}</p>`:''}${o.alt?`<p class="al">${o.alt}</p>`:''}</button>`};
 const row=(e,eb)=>`<button class="row sm" data-open="${esc(e.m.n)}"><span class="ic" aria-hidden="true">${emo(e.m)}</span><span class="rt">${eb?`<i>${eb}</i>`:''}<b>${esc(e.m.n)}</b><small>${esc(reasons(e,1)[0]?.[2]||catl(e.m))}</small></span>${ring(e)}</button>`;
 const rail=(id,title,sub,html)=>`<section class="sec"><div class="sh"><h2>${title}</h2>${sub?`<small>${sub}</small>`:''}<span class="rnav"><button data-rail="${id}" data-dir="-1" aria-label="이전">‹</button><button data-rail="${id}" data-dir="1" aria-label="다음">›</button></span></div><div class="rail" id="${id}" tabindex="0" aria-label="${title}, 옆으로 넘겨 보세요">${html}</div></section>`;
@@ -2655,7 +2658,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v22';
+const APP_VERSION='2026.12-v23';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
