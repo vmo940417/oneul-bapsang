@@ -1,9 +1,9 @@
 /* 메뉴 전체 점검: 그림·특성·알레르기·고기 표시가 이름과 맞는지, 이상한 음식이 한 끼로 추천되지 않는지 */
 require('./env');
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{
-const h=fs.readFileSync(ROOT+'/index.html','utf8').replace('function recList(all){',"window.__y={MENU,pair,st,COND,recBy,findMenu,get emo(){return emo}};\nfunction recList(all){");fs.writeFileSync('zma.html',h);
+const h=fs.readFileSync(ROOT+'/index.html','utf8').replace('function recList(all){',"window.__y={MENU,pair,st,COND,recBy,condRecs,findMenu,get emo(){return emo}};\nfunction recList(all){");fs.writeFileSync('zma.html',h);
 const b=await chromium.launch(),p=await b.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+process.cwd()+'/zma.html');
-const r=await p.evaluate(()=>{const {MENU,pair,st,COND,recBy,findMenu,emo}=__y,o=[];
+const r=await p.evaluate(()=>{const {MENU,pair,st,COND,recBy,condRecs,findMenu,emo}=__y,o=[];
  const rule=(name,sel,ok)=>{const L=MENU.filter(m=>!m.drink&&sel(m)),x=L.filter(m=>!ok(m));o.push([name+' ('+L.length+'종)',L.length>0,x.map(m=>m.n+emo(m))])},n=(re,not)=>m=>re.test(m.n)&&!(not&&not.test(m.n)),A=a=>m=>m.al.includes(a);
  // 그림
  rule('간식은 케이크 그림이 케이크류뿐',m=>m.cat==='간식'&&emo(m)==='🍰',n(/케이크|카스텔라/));
@@ -35,6 +35,7 @@ const r=await p.evaluate(()=>{const {MENU,pair,st,COND,recBy,findMenu,emo}=__y,o
  bad('질환이 있을 때 튀김은 위에 없음',m=>m.oil>=3,'noon',15);
  set('','noon',{etc:{veg:true}});o.push(['채식에 고기·해산물 없음',true,recBy(MENU.map(m=>pair(m)),[]).filter(e=>/고기|닭|새우|생선|멸치|갈비|해물|굴(?!비)/.test(e.m.n)||e.m.meat).map(e=>e.m.n)]);
  set('','noon',{etc:{preg:true}});o.push(['임신 중 날음식 없음',true,recBy(MENU.map(m=>pair(m)),[]).filter(e=>e.sc>=70&&e.m.raw>=1).map(e=>e.m.n)]);
+ for(const k of ['stress','joy'])for(const c of ['','dm','htn','gerd','gout','hf']){set(c,'am');st.mood=k;const L=condRecs(recBy(MENU.map(m=>pair(m)),[]),[k]);o.push(['아침 '+k+' '+(c||'질환 없음')+' 추천 10가지 이상 ('+L.length+')',true,L.length>=10?[]:[String(L.length)]])}
  // 이름을 합친 메뉴도 검색된다
  for(const [q,w] of [['닭도리탕','닭볶음탕'],['자장밥','짜장밥'],['북어국','북엇국'],['삼겹살구이','삼겹살'],['소세지빵','소시지빵'],['모밀국수','메밀소바']]){const f=findMenu(q);o.push([q+' → '+w,true,f&&f.m.n===w?[]:[f?f.m.n:'없음']])}
  const dup=MENU.map(m=>m.n).filter((x,i,a)=>a.indexOf(x)!==i);o.push(['같은 이름 없음',true,dup]);

@@ -1861,6 +1861,13 @@ function pair(m0,mods){
   // ③ 기분
   const spicyOk=!c.gerd&&!B.has('indig');
   if(mood==='stress'){A('m',m.fun?6:0,'먹는 재미가 있어 기분 전환에 좋아요');A('m',m.sp>=1&&spicyOk?3:0,'매콤한 맛이 답답한 기분을 풀어 줘요')}
+  // 아침에는 맵거나 거한 음식을 빼므로, 아침에 어울리는 기준을 따로 둔다
+  if(st.time==='am'&&!m.drink){
+    if(mood==='stress'&&!m.fun){if(m.cat==='국물'&&/콩나물|북엇|북어|황태|무국|맑은|된장국|조개|재첩|바지락/.test(m.n)&&!(m.sp>=2))A('m',6,'개운한 국물이 답답한 기분을 풀어 줘요');
+      else if(/비빔밥|김밥|주먹밥|유부 초밥|샌드위치|돌솥밥/.test(m.n))A('m',6,'여러 재료를 씹는 재미가 있어 기분 전환에 좋아요');
+      else if(m.refresh||m.cat==='샐러드'||/요거트/.test(m.n))A('m',6,'산뜻한 맛이 답답한 기분을 바꿔 줘요')}
+    if(mood==='joy'&&!m.celebrate){if(/잔치국수|장국국수|떡국|떡만두국|갈비탕|소고기 ?미역국|^미역국|잡채밥|굴비구이|옥돔구이|도미|동태전|녹두전|빈대떡|완자전|새우전|생선전/.test(m.n))A('m',7,'잔칫날 상에 오르던 음식이라 기분 좋은 아침에 어울려요');
+      else if(/전복죽|삼계탕|영양돌솥밥|연어구이|오므라이스|오믈렛|육회비빔밥|샌드위치|그릭요거트|게살죽|잣죽|해물 덮밥|버섯전골/.test(m.n))A('m',7,'평소보다 조금 특별한 메뉴라 기분 좋은 아침에 어울려요')}}
   if(mood==='down'){A('m',m.comfort?6:0,'익숙하고 포근한 맛이 처진 마음을 달래 줘요');A('m',m.warm?3:0,'따뜻한 온기가 마음을 풀어 줘요')}
   if(mood==='joy')A('m',m.celebrate?8:0,'기분 좋은 날을 더 특별하게 해 줘요');
   if(mood==='tired'){A('m',m.quick?6:0,'금방 먹을 수 있어 지친 날에 편해요');A('m',m.energy?3:0,'든든해서 처진 기운을 올려 줘요')}
@@ -2355,7 +2362,7 @@ function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v15';
+const APP_VERSION='2026.12-v16';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
