@@ -15,6 +15,9 @@ run('mode',async({p,ok,w,T,S})=>{await p.click('[data-bubt=mode]');await w();ok(
  await p.click('[data-bubt=mode]');await p.click('.bub [data-k=d]');await w();ok('only one',(await sv(p)).mode.join()==='d'&&(await T()).includes('배달 기준'));
  await p.click('#t-user');await w();await S('e4',1);ok('same in user tab',(await p.$eval('[data-bubt=mode]',e=>e.innerText)).trim()==='배달');
  await p.click('[data-bubt=mode]');await p.click('.bub [data-k=""]');await w();ok('back to all',!(await sv(p)).mode.length)},E),
+run('more',async({p,ok,w,S})=>{const name=()=>p.$eval('.rec b',e=>e.innerText),seen=[await name()];await p.$eval('[data-more]',e=>e.scrollIntoView({block:'center'}));
+ for(let i=0;i<20;i++){await p.click('[data-more]');await w(60);const n=await name();if(n===seen[0])break;seen.push(n);ok('70+ '+n,+(await p.$eval('.rec .bd',e=>e.innerText.match(/궁합 (\d+)점/)[1]))>=70);if(i===0)await S('e10')}
+ ok('cycles '+seen.length,seen.length>1&&seen.length<=15&&await name()===seen[0]);ok('no repeat',new Set(seen).size===seen.length)},E),
 run('old-mode',async({p,ok})=>{ok('several saved → all',(await p.$eval('[data-bubt=mode]',e=>e.innerText)).trim()==='전체 메뉴')},{...E,mode:['o','d']}),
 run('cond',async({p,ok,w,T,S})=>{ok('one search box',!!(await p.$('.mine #pq-today'))&&!(await p.$('.mine .hs')));await p.click('#pq-today');await w();ok('all 14',await p.$$eval('#pl-today button',e=>e.length)===14);ok('no meals inside',!/아침|점심|저녁/.test(await p.$eval('#pl-today',e=>e.innerText)));await S('e5');
  for(const [q,k] of [['과음','hang'],['체했','indig'],['피로','drain'],['몸살','cold'],['짜증','stress'],['ㅅㅌㄹㅅ','stress'],['생리통','period'],['숙치','hang']]){await p.fill('#pq-today',q);ok(q+' → '+k,await p.$eval('#pl-today button',e=>e.dataset.k)===k)}
