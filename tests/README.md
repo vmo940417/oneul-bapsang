@@ -21,6 +21,7 @@ node tests/food-rules.js   # 하나만 돌리기
 | `settings` | 설정, 화면 스타일, 사용법, 백업·복원, 개인정보처리방침이 앱과 `privacy.html`에서 같은지 |
 | `health-search` | 알레르기·약·질환 검색 입력, 직접 넣기, 비슷한 소리로 찾기, 직접 넣은 알레르기의 위험 판정 |
 | `choose` | 끼니·먹는 방법 말풍선, 컨디션 검색해서 고르기 |
+| `swipe` | 좌우로 밀어서 탭 이동 |
 | `dark-font-voice` | 어두운 화면, 큰 글자, 음성 검색(가짜 마이크) |
 | `install` | 시작 화면, 설치 조건, 오프라인 실행, 바로가기 |
 
@@ -40,4 +41,5 @@ node tests/food-rules.js   # 하나만 돌리기
 ## 다시 만들기 도구 (`tools/`)
 
 - `art-build.py`: 앱 아이콘과 바로가기 그림
+- `splash.py 사진.png`: 시작 화면의 음식 사진과 김 (원본 사진은 저장소에 넣지 않아요)
 - `howto.sh`: 앱 사용법 화면 사진 (Pillow 필요)
