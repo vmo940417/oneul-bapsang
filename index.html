@@ -2313,7 +2313,7 @@ function renderFridge(all){const n=st.fridge.length,z=st.zone,P=st.p;
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v9';
+const APP_VERSION='2026.12-v10';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2437,7 +2437,7 @@ const reset=()=>{view.style.transition=view.style.transform=view.style.willChang
 const settle=()=>{view.style.transition=EASE;view.style.transform='translateX(0)';setTimeout(()=>{if(!on&&!busy)reset()},340)};
 const scrollerX=el=>{for(;el&&el!==view;el=el.parentElement)if(el.scrollWidth>el.clientWidth+2&&/auto|scroll/.test(getComputedStyle(el).overflowX))return el;return null};
 document.addEventListener('touchstart',e=>{on=false;lock='';dx=0;if(busy||e.touches.length!==1||anySheet())return;const t=e.target,c=cur(),x=e.touches[0].clientX;
-  if(!t.closest('#view')||t.closest('input,.bub')||x<18||x>innerWidth-18)return;   // 가장자리는 휴대폰의 뒤로 가기 동작에 양보
+  if(t.closest('input,.bub')||x<18||x>innerWidth-18)return;   // 가장자리는 휴대폰의 뒤로 가기 동작에 양보
   idx=ROOT.indexOf(c.v);if(idx<0||c.f||c.cat)return;sc=scrollerX(t);sx=x;sy=e.touches[0].clientY;t0=Date.now();on=true},{passive:true});
 document.addEventListener('touchmove',e=>{if(!on)return;const mx=e.touches[0].clientX-sx,my=e.touches[0].clientY-sy;
   if(!lock){if(Math.abs(mx)<8&&Math.abs(my)<8)return;lock=Math.abs(mx)>Math.abs(my)*1.3?'x':'y';
