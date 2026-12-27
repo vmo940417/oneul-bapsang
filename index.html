@@ -1937,6 +1937,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ack:st.ack,p:st.p,f
 /* 페어링 점수: 하드 필터 → 층별 가감(상한) → 건강 '주의' 시 65점 상한 → 5점 반올림 */
 /* 소화불량일 때 부담이 되는 음식: 튀긴 음식은 '주의', 부침·지방 15g 이상·양이 많은 음식은 65점 상한 */
 const DEEP=/튀김|덴푸라|텐동|탕수|강정|깐풍|깐쇼|라조기|유린기|까스|가스|커틀릿|카츠|후라이드|프라이드|양념치킨|멘보샤|튀각|부각/,PANFRY=/전$|빈대떡|부침|장떡|부꾸미/;
+const MAOX=/요거트|요구르트|그릭볼|라씨|소간|돼지간|닭간|간볶음|간전(?!골)|누에콩|잠두|피자|치즈|파스트라미|살라미|페퍼로니/;
 function pair(m0,mods){
   const m=Object.assign({},m0,mods||{});
   const P=st.p,c=P.cond,md=P.meds,B=new Set(st.body),mood=st.mood,night=st.time==='night';
@@ -1952,7 +1953,8 @@ function pair(m0,mods){
   else if(c.liver&&m.rs)hard.push('간질환이 있으면 날 해산물로 비브리오패혈증에 걸릴 위험이 커요. 특히 여름철 회·생굴은 피하세요.');
   if(c.rai&&m.iod>=2)hard.push('방사성요오드 치료 준비 중에는 해조류·해산물·멸치·다시마 육수처럼 요오드가 많은 음식을 피해야 해요.');
   if(m.star&&(c.ckd||c.ckd_d))hard.push('스타프루트는 콩팥병이 있으면 신경 독성 위험이 있어 드시면 안 돼요.');
-  if(m.tyr>=2&&md.maoi)hard.push('MAO 억제제 복용 중에는 숙성 치즈처럼 티라민이 많은 음식이 혈압을 급히 올릴 수 있어요.');
+  const natto=/청국장|낫토|나또/.test(m.n),ty=Math.max(m.tyr||0,natto?2:0);   // 시판 청국장은 티라민이 많게 보고돼 숙성 음식과 같게 본다
+  if(ty>=2&&md.maoi)hard.push('MAO 억제제 복용 중에는 숙성 치즈처럼 티라민이 많은 음식이 혈압을 급히 올릴 수 있어요.');
   if(P.etc.preg&&m.raw>=2)hard.push('임신 중에는 날음식을 피하는 게 좋아요.');
   else if(P.etc.preg&&m.merc>=2)hard.push('임신 중에는 수은이 많을 수 있는 대형 생선을 피하는 게 좋아요.');
   if(c.gout&&m.pu>=3)hard.push('퓨린이 매우 많아 통풍 발작 위험을 높일 수 있어요.');
@@ -1962,7 +1964,8 @@ function pair(m0,mods){
   if(m.custom&&!m.kw&&!hasHealth())A('h',-1,'어떤 음식인지 알 수 없어 점수를 믿기 어려워요. 재료를 확인해 주세요.','orange');
   if(m.custom&&!m.kw&&hasHealth())A('h',-12,'이름만으로는 재료를 알 수 없어 알레르기·약·질환과 맞는지 확인하지 못했어요. 재료를 꼭 확인하세요.','orange');
   // ① 건강
-  if(m.tyr===1&&md.maoi)A('h',-15,'발효 음식이라 티라민이 들어 있어요. 복용 중인 MAO 억제제와 맞지 않을 수 있어요.','orange');
+  if(ty===1&&md.maoi)A('h',-15,'발효 음식이라 티라민이 들어 있어요. 복용 중인 MAO 억제제와 맞지 않을 수 있어요.','orange');
+  if(!ty&&md.maoi&&MAOX.test(m.n))A('h',-15,'MAO 억제제를 드시면 피하라고 안내하는 음식(요거트·간·치즈 등)이에요. 드시기 전에 약사에게 확인하세요.','orange');
   if(P.etc.preg&&m.caf>=3)A('h',-15,'임신 중에는 카페인을 줄이는 게 좋아요.','orange');
   if(c.dm){
     if(m.su>=3)A('h',-20,'당이 많아 혈당이 빠르게 오를 수 있어요.','orange');else if(m.su===2||m.cb===2)A('h',-10,'탄수화물이 많아요. 밥·면은 2/3만 드시고 채소·단백질을 곁들이세요.','grey');
@@ -2027,16 +2030,18 @@ function pair(m0,mods){
   if(m.lic&&(c.htn||c.hf||md.dig))A('h',-20,'감초는 혈압을 올리고 칼륨을 떨어뜨릴 수 있어요. 많이 드시지 마세요.','orange');
   if(md.fexo&&(m.gf||JUICE.test(nrm(m.n))))A('h',-20,'과일주스는 펙소페나딘의 흡수를 떨어뜨려요. 약은 물과 드시고 주스는 4시간 이상 띄우세요.','orange');
   if(md.theo&&m.caf>=2)A('h',-15,'카페인은 테오필린의 부작용(두근거림·불면)을 키울 수 있어요.','orange');
-  if(md.inh&&(m.tyr>=2||HISTA.test(m.n)))A('h',-20,'이소니아지드 복용 중에는 참치·고등어 같은 등푸른 생선이나 숙성 치즈·젓갈을 먹고 두통·홍조가 생길 수 있어요. 피하는 게 좋아요.','orange');else if(md.inh&&m.tyr===1)A('h',-5,'발효·숙성 재료가 들어 있어요. 이소니아지드 복용 중에는 많이 드시지 마세요.','grey');
+  if(md.inh&&(ty>=2||HISTA.test(m.n)))A('h',-20,'이소니아지드 복용 중에는 참치·고등어 같은 등푸른 생선이나 숙성 치즈·젓갈을 먹고 두통·홍조가 생길 수 있어요. 피하는 게 좋아요.','orange');else if(md.inh&&ty===1)A('h',-5,'발효·숙성 재료가 들어 있어요. 이소니아지드 복용 중에는 많이 드시지 마세요.','grey');
   if(md.ldopa&&(m.pro>=3||(m.nu&&m.nu.pro>=20)))A('h',-6,'단백질이 많은 식사는 레보도파 흡수를 줄일 수 있어요. 약 드시는 시간과 띄우세요.','grey');
   if(md.dig&&m.fib>=3)A('h',-4,'식이섬유가 아주 많은 식사는 디곡신 흡수를 줄일 수 있어요. 약과 시간을 띄우세요.','grey');
-  if(md.levo&&(m.caf>=2||/두유/.test(m.n)))A('h',-5,'커피·차·두유는 갑상선호르몬제 흡수를 줄여요. 약 드시고 30~60분 뒤에 드세요.','grey');
+  if(md.levo){if(m.caf>=2)A('h',-5,'커피·차는 갑상선호르몬제 흡수를 줄여요. 약 드시고 적어도 1시간 뒤에 드세요.','grey');
+    if(/두유/.test(m.n)||(st.time==='am'&&/두부|콩국수|콩물|비지|청국장|낫토/.test(m.n)))A('h',-5,'콩 식품은 갑상선호르몬제 흡수를 줄일 수 있어요. 약과 4시간 띄우세요.','grey');
+    if(!(m.caf>=2)&&/우유|밀크|요거트|요구르트/.test(m.n))A('h',-5,'우유·유제품은 갑상선호르몬제 흡수를 줄일 수 있어요. 약과 함께 드시지 말고 시간을 띄우세요.','grey')}
   if(md.iron&&(m.caf>=2||(m.al.includes('우유')&&(m.drink||/우유|요거트|치즈/.test(m.n)))))A('h',-5,'커피·차·유제품은 철분제 흡수를 줄여요. 2시간 이상 띄우세요.','grey');
   if(md.bis&&st.time==='am'&&(m.caf||m.al.includes('우유')||m.drink))A('h',-5,'먹는 골다공증약은 물로만 드시고, 다른 음료와 음식은 30~60분 뒤에 드세요.','grey');
-  if((md.abx||md.maoi)&&m.caf>=2)A('h',-5,md.maoi?'카페인이 혈압을 올릴 수 있어요. MAO 억제제 복용 중에는 줄이세요.':'일부 퀴놀론 항생제는 카페인이 몸에 오래 남게 해요. 커피를 줄이세요.','grey');
+  if((md.abx||md.maoi)&&m.caf>=2)A('h',-5,md.maoi?'카페인이 혈압을 올릴 수 있어요. MAO 억제제 복용 중에는 줄이세요.':'시프로플록사신 같은 일부 항생제는 카페인이 몸에 오래 남게 해요. 커피를 줄이세요.','grey');
   if(md.sglt2&&m.lc)A('h',-5,'SGLT2 억제제 복용 중에는 탄수화물을 거의 끊은 식사가 이어지면 케톤산증 위험이 있어요. 밥을 조금 곁들이세요.','grey');
   if(md.lith&&m.caf>=3)A('h',-5,'카페인 양이 갑자기 바뀌면 리튬 농도가 흔들릴 수 있어요. 평소 마시던 만큼만.','grey');
-  if(md.abx&&m.al.includes('우유')){const milk=/우유|요거트|요구르트|치즈|라떼|라씨/.test(m.n);A('h',milk?-15:-5,'우유·치즈·요거트는 항생제 흡수를 떨어뜨려요. 약 드시기 앞뒤 2시간은 피하세요.',milk?'orange':'grey')}
+  if(md.abx&&m.al.includes('우유')){const milk=/우유|요거트|요구르트|치즈|라떼|라씨/.test(m.n);A('h',milk?-15:-5,'우유·치즈·요거트는 항생제 흡수를 떨어뜨려요. 약과 적어도 2시간 띄우고, 정확한 시간은 약사에게 확인하세요.',milk?'orange':'grey')}
   if(md.warf&&m.vk>=3&&!m.nat)A('h',-10,'비타민 K가 많아요. 와파린 복용 중에는 평소 먹던 양보다 갑자기 늘리지 마세요.','orange');if(md.warf&&m.vk===2)A('h',-4,'채소가 들어 있어요. 비타민 K는 매일 비슷한 양으로 드세요.','grey');
   // 질환이 없어도 적용하는 일반 기준
   if(!c.htn&&!c.ckd&&!c.ckd_d&&!c.hf&&m.na>=3)A('h',-4,'한 끼 나트륨이 많은 편이에요');
@@ -2200,8 +2205,8 @@ function drinkLine(){const B=new Set(st.body),P=st.p,c=P.cond,d=P.meds,sweet=c.d
 const gfAny=md=>['stat_sl','stat_a','stat_u','ccb_fn','ccb_am','bp_u','imsup','gfa','gfc'].some(k=>md[k]);
 function notices(){
   const P=st.p,c=P.cond,md=P.meds,out=[],u=k=>P.until[k]?` (${P.until[k].slice(5).replace('-','/')}까지)`:'';
-  if(md.levo&&st.time==='am')out.push(['⏰','갑상선호르몬제는 아침 공복에 물과 드시고 30~60분 뒤에 식사하세요. 커피·두유는 그 뒤에, 칼슘·철분제는 4시간 띄우세요.']);
-  if(md.abx)out.push(['⏰',`항생제${u('abx')}: 복용 앞뒤 2시간은 우유·요거트·치즈, 칼슘·철분·마그네슘 제제를 피하세요.`]);
+  if(md.levo&&st.time==='am')out.push(['⏰','갑상선호르몬제는 아침 공복에 물과 드시고 30~60분 뒤에 식사하세요. 커피는 적어도 1시간 뒤에, 두유·콩 음식과 칼슘·철분제는 4시간 띄우세요.']);
+  if(md.abx)out.push(['⏰',`항생제${u('abx')}: 우유·요거트·치즈는 약과 적어도 2시간 띄우세요. 칼슘·철분·마그네슘·아연 제제와 제산제는 약에 따라 8시간까지 띄워야 하니 약사에게 확인하세요.`]);
   if(c.rai)out.push(['🚫',`저요오드식 기간${u('rai')}: 김·미역·다시마, 해산물, 멸치·다시마 육수, 천일염, 달걀노른자·유제품을 피하세요. 외식 국물엔 다시마 육수가 흔해요.`]);
   if(c.immu||md.imsup)out.push(['🚫','회·육회·생굴·간장게장·날달걀, 살균하지 않은 우유·치즈를 피하고 음식은 속까지 익혀 드세요.']);
   if(c.liver&&!(c.immu||md.imsup))out.push(['🚫','간질환이 있으면 날 해산물(특히 여름철 회·생굴)은 비브리오패혈증 위험이 커요.']);
@@ -2210,7 +2215,7 @@ function notices(){
   if(md.sglt2)out.push(['💧',`SGLT2 억제제 복용 중에는 굶거나 탄수화물을 극단적으로 끊지 말고, ${c.hf||c.ckd_d?'의료진이 정한 수분량 안에서 ':''}물을 충분히 드세요.`]);
   if(md.lith)out.push(['🧂','리튬 복용 중에는 염분·수분·카페인을 평소 양으로 유지하세요. 갑자기 싱겁게 먹거나 땀을 많이 흘리면 혈중 농도가 오를 수 있어요.'+(c.htn?' 저염 가점은 꺼 두었어요.':'')]);
   if(md.warf)out.push(['🥬','와파린은 비타민K를 끊는 게 아니라 매일 비슷하게 드시는 게 중요해요. 청국장·케일 녹즙을 한 번에 많이 먹는 날은 피하세요.']);
-  if(md.maoi)out.push(['🚫','MAO 억제제·리네졸리드 복용 중에는 숙성 치즈, 젓갈, 삭힌 홍어, 생맥주를 피하고 김치·된장·간장·고추장은 많이 드시지 마세요.']);
+  if(md.maoi)out.push(['🚫','MAO 억제제·리네졸리드 복용 중에는 숙성 치즈, 젓갈, 삭힌 홍어, 청국장, 간, 생맥주를 피하고 김치·된장·간장·고추장은 많이 드시지 마세요.']);
   if(md.noac)out.push(['ℹ️','NOAC은 와파린과 달리 비타민K 음식을 따로 조절하도록 안내하지 않아요. 자렐토 15·20mg은 식사와 함께 드세요.']);
   if(md.stat_r)out.push(['ℹ️','로수바·프라바·피타바스타틴은 자몽 영향이 적은 것으로 알려져 있어요. 다른 약도 드시면 약사에게 확인하세요.']);
   if(md.warf)out.push(['🚫','와파린 복용 중에는 자몽·크랜베리·인삼·홍삼과 술이 약 효과를 바꿀 수 있어요. 건강식품도 드시기 전에 의사·약사와 상의하세요.']);
@@ -2690,7 +2695,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v37';
+const APP_VERSION='2026.12-v38';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
