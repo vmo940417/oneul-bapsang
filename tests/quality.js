@@ -49,7 +49,7 @@ const r=await p.evaluate(()=>{const Q=__q,{MENU,st,pair,getM,findMenu}=Q,o=[],ok
  return o});console.log(r.join('\n'));await b.close()};
 const N={p:{cond:{},meds:{},al:[],etc:{},conf:{al:'none',meds:'none'}}};
 (async()=>{await Promise.all([engine(),
-run('detail',async({p,ok,w,T,S})=>{ok('lead line',/알레르기·복용약·질환까지 보고 오늘 음식을 골라드려요/.test(await T()));
+run('detail',async({p,ok,w,T,S})=>{ok('lead line',/고른 음식이 내 건강과 오늘 컨디션에 맞는지 알려 드려요/.test(await T()));
  await p.fill('#q','두부조림');await p.press('#q','Enter');await w();await S('q-detail',1);const f=async()=>p.$$eval('.fits b',x=>x.map(y=>y.textContent)),a=await f(),sc=await p.$eval('.pk .ring b',e=>e.textContent);ok('three fits '+a,a.length===3);
  await p.click('[data-fb][data-v="1"]');await w();const b=await f();ok('like keeps scores',b[0]===a[0]&&b[1]===a[1]&&b[2]==='👍'&&sc===await p.$eval('.pk .ring b',e=>e.textContent));
  ok('four actions',(await p.$$('.act')).length===4);await p.click('[data-act=ing] summary');await w();await S('q-act',1);await p.click('[data-act=ing] [data-shop]');await w();ok('stays open',await p.$eval('[data-act=ing]',e=>e.open));
