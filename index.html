@@ -2031,7 +2031,7 @@ function pair(m0,mods){
   if(m.lic&&(c.htn||c.hf||md.dig))A('h',-20,'감초는 혈압을 올리고 칼륨을 떨어뜨릴 수 있어요. 많이 드시지 마세요.','orange');
   if(md.fexo&&(m.gf||JUICE.test(nrm(m.n))))A('h',-20,'과일주스는 펙소페나딘의 흡수를 떨어뜨려요. 약은 물과 드시고 주스는 4시간 이상 띄우세요.','orange');
   if(md.theo&&m.caf>=2)A('h',-15,'카페인은 테오필린의 부작용(두근거림·불면)을 키울 수 있어요.','orange');
-  if(md.inh&&(ty>=2||HISTA.test(m.n)))A('h',-20,'이소니아지드 복용 중에는 참치·고등어 같은 등푸른 생선이나 숙성 치즈·젓갈을 먹고 두통·홍조가 생길 수 있어요. 피하는 게 좋아요.','orange');else if(md.inh&&ty===1)A('h',-5,'발효·숙성 재료가 들어 있어요. 이소니아지드 복용 중에는 많이 드시지 마세요.','grey');
+  if(md.inh&&(ty>=2||HISTA.test(m.n)))A('h',-20,'이소니아지드 복용 중에는 참치·고등어 같은 등푸른 생선이나 숙성 치즈·젓갈을 먹고 두통·홍조가 생길 수 있어요. 피하는 게 좋아요.','orange');else if(md.inh&&ty===1)A('h',-15,'발효·숙성 재료가 들어 있어 티라민이 있을 수 있어요. 이소니아지드 복용 중에는 두통·홍조가 생길 수 있으니 피하는 게 좋아요.','orange');
   if(md.ldopa&&(m.pro>=3||(m.nu&&m.nu.pro>=20)))A('h',-6,'단백질이 많은 식사는 레보도파 흡수를 줄일 수 있어요. 약 드시는 시간과 띄우세요.','grey');
   if(md.dig&&m.fib>=3)A('h',-4,'식이섬유가 아주 많은 식사는 디곡신 흡수를 줄일 수 있어요. 약과 시간을 띄우세요.','grey');
   if(md.levo){if(m.caf>=2)A('h',-5,'커피·차는 갑상선호르몬제 흡수를 줄여요. 약 드시고 적어도 1시간 뒤에 드세요.','grey');
@@ -2226,7 +2226,7 @@ function notices(){
   if(md.iron)out.push(['⏰','철분제는 커피·차·유제품과 2시간 이상 띄우세요.']);
   if(md.theo)out.push(['☕','테오필린 복용 중에는 커피·에너지음료를 줄이세요.']);
   if(md.ldopa)out.push(['⏰','레보도파는 고기·생선처럼 단백질이 많은 식사와 시간을 띄우는 것이 좋아요. 식단은 의료진과 정하세요.']);
-  if(md.inh)out.push(['🚫','이소니아지드 복용 중에는 숙성 치즈, 젓갈, 참치·고등어 같은 등푸른 생선을 피하세요.']);
+  if(md.inh)out.push(['🚫','이소니아지드 복용 중에는 숙성 치즈, 젓갈, 김치·된장 같은 발효 음식, 참치·고등어 같은 등푸른 생선을 피하세요.']);
   if(md.fexo)out.push(['💧','펙소페나딘은 과일주스 말고 물과 드세요.']);
   if(!out.length)return '';
   return `<div class="nts"><h3>약·질환 때문에 챙길 것</h3><ul>${out.map(([i,t])=>`<li><span aria-hidden="true">${i}</span><span>${esc(t)}</span></li>`).join('')}</ul></div>`}
@@ -2696,7 +2696,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v40';
+const APP_VERSION='2026.12-v41';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
