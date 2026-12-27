@@ -6,6 +6,10 @@ say('검수 안 받음 고지',/의사·약사의 검수를 받은 자료가 아
 say('의료기기 아님 고지',/의료기기가 아니며/.test(W)&&/not a medical device/.test(W));
 const miss=[...W.matchAll(/href="#(\w+)"/g)].map(m=>m[1]).filter(i=>!W.includes(`id="${i}"`));say('출처 번호가 모두 이어짐',!miss.length,miss.join());
 const ex=[...W.matchAll(/href="(https?:[^"]+)"/g)].map(m=>m[1]);say('바깥 연결은 https',ex.length>50&&ex.every(u=>u.startsWith('https://')));
+// 앱의 건강·몸 상태 문구가 모두 근거 자료에 있는지 (약 문구는 아래 data-t 검사가 맡음)
+{const un=s=>s.replace(/&#x27;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&'),I=fs.readFileSync(ROOT+'/index.html','utf8'),a=I.indexOf('const al=P.al.filter(a=>alHit(m,a)===2)'),P=I.slice(a,I.indexOf('// ③ 기분',a)),M=[...W.matchAll(/data-m="([^"]*)"/g)].flatMap(m=>un(m[1]).split('|'));
+ const L=P.split('\n').filter(l=>!/^\s*\/\//.test(l)&&!(/\bmd\b|md\.|gfHard|xDrug/.test(l)&&!/\bc\.|P\.etc|immune/.test(l))),miss=[];let n=0,drug=false;for(const l of L)for(const m of l.matchAll(/'([^']*)'|`([^`]*)`/g)){const s=m[1]||m[2]||'';if(s.length<11||!/[가-힣].*(요|니다)/.test(s)||/자몽|와파린|MAO|드시는 약|시프로플록사신|성분을 모르셔서|철분제|골다공증약|항생제|갑상선 약|녹즙이나|채식에 맞지/.test(s))continue;n++;if(!M.some(x=>s.includes(x)))miss.push(s)}
+ say('질환·임신·몸 상태 문구 '+n+'개가 모두 근거 자료에 있음',n>=90&&!miss.length,n+' '+miss.join(' / '));const old=M.filter(x=>!P.includes(x));say('근거 자료에 앱에 없는 문구가 없음',!old.length,old.join(' / '));}
 fs.writeFileSync('zsr.html',fs.readFileSync(ROOT+'/index.html','utf8').replace('/* 시작: 새 버전',"window.__i={pair,st,findMenu,getM};\n/* 시작: 새 버전"));
 const b=await chromium.launch(),p=await b.newPage();await p.goto('file://'+OUT+'/zsr.html');
 const rows=[...W.matchAll(/data-t="([^"]+)"/g)].map(m=>m[1].split('|'));

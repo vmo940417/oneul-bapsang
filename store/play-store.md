@@ -10,6 +10,10 @@
 - [ ] 자세한 설명과 **앱 안**에 "의사, 약사, 영양사와 상담하세요"가 있다
 - [ ] Play Console에 실제로 붙여 넣은 글에도 위 두 문구가 남아 있다
 - [ ] 건강 앱 신고 양식을 작성하고 개인정보처리방침 주소를 넣었다
+- [ ] `node tests/store-check.js --live`를 실행해 **실패 0**을 확인했다 (문구, 근거 자료, 이미지, 공개 주소를 한 번에 점검)
+- [ ] 근거 자료 페이지가 공개 주소에서 열린다: https://vmo940417.github.io/oneul-bapsang/sources.html
+- [ ] Play Console의 설명에 근거 자료 안내("설정 › 안전 안내와 출처")가 남아 있다
+- [ ] 심사에서 건강 정보의 근거를 물으면 아래 "심사 답변용 문안"을 보낸다
 
 ### 개발자 계정부터 확인
 
@@ -57,7 +61,7 @@
 
 ■ 자료 출처
 영양 수치: 식품의약품안전처 「전국통합식품영양성분정보(음식) 표준데이터」(공공데이터포털)를 1인분으로 환산한 값입니다. 같은 음식도 조리법에 따라 차이가 있습니다. 오늘밥상은 식품의약품안전처가 만들거나 보증한 앱이 아닙니다.
-약·음식 주의: 의약품 허가사항, 식약처 안내, 논문과 대조한 내용과 출처를 앱의 설정 › 안전 안내와 출처에서 볼 수 있습니다. 의사·약사의 검수를 받은 자료는 아닙니다.
+약·질환·임신 주의: 의약품 허가사항, 정부 기관 안내, 논문과 대조한 내용과 출처를 앱의 설정 › 안전 안내와 출처에서 볼 수 있습니다. 의사·약사의 검수를 받은 자료는 아닙니다.
 
 ■ 꼭 읽어 주세요
 · 오늘밥상은 의료기기가 아니며 질병을 진단, 치료, 완화, 예방하지 않습니다.
@@ -83,8 +87,13 @@
 
 > 사용자가 선택해 입력한 알레르기, 복용 약, 질환 정보를 기기 안에서만 사용하여 음식별 참고 점수와 주의 문구를 보여 주는 식사 선택 도우미입니다. 진단, 치료, 복약 관리 기능은 없습니다.
 
-약·음식 주의의 근거를 물으면 보낼 주소: https://vmo940417.github.io/oneul-bapsang/sources.html
-(AI의 도움으로 자체 점검한 자료이며 의사·약사의 검수를 받지 않았다고 밝힐 것. 근거 자료를 첨부하는 칸은 찾지 못했으므로 문의나 이의신청 때 씁니다.)
+### 심사 답변용 문안 (건강 정보의 근거를 물을 때)
+
+> 한국어: 앱의 건강 관련 주의 문구와 출처를 https://vmo940417.github.io/oneul-bapsang/sources.html 에 공개하고 있습니다. 출처마다 확인한 정도를 적었고, 근거를 찾지 못한 내용도 그렇게 표시했습니다. AI의 도움으로 공개 자료와 대조한 것이며 의사·약사의 검수는 받지 않았습니다. 이 앱은 의료기기가 아니며 질병을 진단, 치료, 완화, 예방하지 않습니다.
+
+> English: The health-related cautions in the app and their sources are published at https://vmo940417.github.io/oneul-bapsang/sources.html (English summary at the end of the page). Each source is marked with how far it was checked, and cautions without supporting evidence are labelled as such. The content was checked against public sources with the help of AI and has not been reviewed by a doctor or pharmacist. The app is not a medical device and does not diagnose, treat, cure or prevent any medical condition.
+
+근거 자료를 첨부하는 칸은 찾지 못했으므로 문의나 이의신청 때 씁니다.
 
 ## 5. 개인정보처리방침
 
