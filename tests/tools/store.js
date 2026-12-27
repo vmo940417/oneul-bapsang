@@ -18,7 +18,7 @@ await Promise.all([
  go('screen-1','오늘 뭐 먹지?\n음식부터 찾아보세요',{},async p=>{}),
  go('screen-2','점수와 이유를\n한눈에',{p:H},async p=>{await p.fill('#q','비빔밥');await p.press('#q','Enter');await p.waitForTimeout(400);await top(p,'#pk')}),
  go('screen-3','지금 컨디션에\n어울리는 한 끼',{view:'user',p:H,body:['cold']},async p=>{await top(p,'#fwhy',56)}),
- go('screen-4','오늘 피하면 좋을\n음식도 미리 확인',{view:'user',p:H,body:['cold']},async p=>{}),
+ go('screen-4','알레르기·복용 약까지\n함께 확인해요',{p:H},async p=>{await p.click('[data-nav=set]');await p.click('[data-nav=prof]')}),
  go('screen-5','냉장고 재료로\n만들 수 있는 메뉴',{view:'fridge',fridge:F},async p=>{}),
  go('screen-6','종류나 상황으로\n골라 보세요',{},async p=>{await p.click('#catb')}),
  (async()=>{const q=await (await ctx(1024,500,1)).newPage();await q.goto('file://'+ROOT+'/privacy.html');await q.setContent(CSS+`<body style="width:1024px;height:500px;background:#7fb23c;position:relative"><div style="position:absolute;left:72px;top:128px;color:#fff"><div style="font-size:104px;font-weight:800;letter-spacing:-3px;line-height:1.15">오늘밥상</div><div style="font-size:38px;font-weight:600;margin-top:18px;line-height:1.4">내 상태에 맞는 음식을<br>점수로 골라 보세요</div></div><img src="${b64(ROOT+'/splash/bowl.webp')}" style="position:absolute;right:0;top:0;width:480px;height:500px;object-fit:cover;object-position:50% 100%;-webkit-mask:linear-gradient(90deg,transparent,#000 90px)">`);await q.evaluate(()=>document.fonts.ready);await q.waitForTimeout(300);await q.screenshot({path:D+'feature.png'})})()
