@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f8ec">
+<title>오늘밥상 설치</title>
+<meta name="description" content="오늘밥상을 휴대폰 홈 화면에 설치하는 방법">
+<meta property="og:title" content="오늘밥상 설치하기">
+<meta property="og:description" content="내 건강과 컨디션에 맞는 음식인지 확인해요. 의료기기가 아닌 참고용 앱이에요.">
+<meta property="og:image" content="https://vmo940417.github.io/oneul-bapsang/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* 카카오톡 안의 브라우저에서는 설치가 안 되므로 기본 브라우저로 넘긴다 */
+(function(){var u=navigator.userAgent;if(!/KAKAOTALK/i.test(u))return;var url=location.href;
+if(/android/i.test(u))location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+else if(/iphone|ipad|ipod/i.test(u))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url)})();
+</script>
+<style>
+:root{--bg:#f4f8ec;--sf:#fff;--ink:#1f2618;--mu:#5d6752;--ln:#dfe7d0;--pick:#3b6d18;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12150e;--sf:#1b2015;--ink:#eef2e6;--mu:#aab39d;--ln:#2f3725;--pick:#9ccc65}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+main{max-width:480px;margin:0 auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+header{text-align:center}header img{width:88px;height:88px;border-radius:22px}h1{font-size:26px;margin:10px 0 2px}header p{margin:0;color:var(--mu)}
+section{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:18px}h2{font-size:18px;margin:0 0 8px}ol{margin:0;padding-left:22px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;background:var(--pick);color:light-dark(#fff,#12150e)}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.note{color:var(--mu);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon-192.png" alt="" width="88" height="88"><h1>오늘밥상 설치하기</h1><p>내 건강과 컨디션에 맞는 음식인지 확인해요</p></header>
+<button class="btn" id="go" hidden>홈 화면에 설치하기</button>
+<p class="note" id="done" hidden role="status">설치했어요. 홈 화면의 '오늘밥상' 아이콘으로 열어 주세요.</p>
+<section id="android"><h2>안드로이드</h2><ol><li>크롬에서 이 페이지를 열어요</li><li>오른쪽 위 <b>⋮</b> 메뉴를 눌러요</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요</li></ol></section>
+<section id="ios"><h2>아이폰·아이패드</h2><ol><li>사파리에서 이 페이지를 열어요</li><li>아래 <b>공유</b> 버튼을 눌러요</li><li><b>홈 화면에 추가</b>를 누르고 '추가'를 눌러요</li></ol></section>
+<a class="btn g" href="index.html">설치 없이 바로 써 보기</a>
+<p class="note">오늘밥상은 의료기기가 아니며 진단·치료용이 아니에요. 약이나 질환이 있으면 의사·약사와 상담하세요. 건강 정보는 휴대폰 안에만 저장돼요. <a href="privacy.html" style="color:inherit">개인정보처리방침</a></p>
+</main>
+<script>
+(function(){var u=navigator.userAgent,$=function(i){return document.getElementById(i)};
+if(/iphone|ipad|ipod/i.test(u))$('android').hidden=true;else if(/android/i.test(u))$('ios').hidden=true;
+var p;addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;$('go').hidden=false});
+$('go').onclick=function(){if(!p)return;p.prompt();p=null;$('go').hidden=true};
+addEventListener('appinstalled',function(){$('go').hidden=true;$('done').hidden=false});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})})();
+</script>
+</body>
+</html>
