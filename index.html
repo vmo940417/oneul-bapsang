@@ -3319,9 +3319,11 @@ const mealAsk=()=>{if(!askMeal())return '';const w=[...st.body.map(k=>BODY.find(
   return `<div class="mask" role="status"><p>${TIME.find(t=>t[0]===st.mt)[1]}에 고른 <b>${w}</b>, 아직 그대로인가요?</p><div><button data-still="1">그대로예요</button><button data-better="1">괜찮아졌어요</button></div></div>`};
 const condPick=()=>'<div class="mcond"><h2>오늘 컨디션은 어떠세요?</h2><div class="pkr" data-pk="today"></div></div>';
 let picking=false;   // 컨디션을 고르는 동안에는 접지 않는다. 화면을 옮기면 한 줄로 접힌다
+/* 건강 정보 줄: 넣은 정보가 없으면 '반영 중'이라고 하지 않는다 */
+const hRow=s=>`<button class="mrow" data-nav="prof"><span>건강</span><b>${hasHealth()?(s?'':'내 정보 ')+'반영 중':s?'없음':'넣은 정보 없음'}</b><i>${hasHealth()?s?'수정':'조회·수정':'넣기'} ›</i></button>`;
 function mineCard(res){const ok=sure(),ask=mealAsk();
-  if(ok&&condSet()&&!ask&&(res||!picking))return `<section class="mine duo" aria-label="내 상태"><button class="mrow" data-nav="prof"><span>건강</span><b>반영 중</b><i>수정 ›</i></button><button class="mrow" data-state="1"><span>컨디션</span><b>${condTxt()}</b><i>수정 ›</i></button></section>`;
-  const health=ok?`<button class="mrow" data-nav="prof"><span>건강</span><b>내 정보 반영 중</b><i>조회·수정 ›</i></button>`:gate();
+  if(ok&&condSet()&&!ask&&(res||!picking))return `<section class="mine duo" aria-label="내 상태">${hRow(1)}<button class="mrow" data-state="1"><span>컨디션</span><b>${condTxt()}</b><i>수정 ›</i></button></section>`;
+  const health=ok?hRow():gate();
   return `<section class="mine" aria-label="내 상태">${health}${ask}${res&&condSet()?`<button class="mrow" data-state="1"><span>컨디션</span><b>${condTxt()}</b><i>바꾸기 ›</i></button>`:condPick()}</section>`}
 const top_=(eb,o={})=>`<div class="top">${o.back?`<button class="ib bk" data-back="1" aria-label="뒤로">${I.back}</button>`:''}<span class="eb">${eb}</span>${o.right||''}${o.nogear?'':`<button class="ib" data-nav="set" aria-label="설정">${I.gear}</button>`}</div>`;
 const bar_=(t,g)=>`<header class="tbar"><button class="ib bk" data-back="1" aria-label="뒤로">${I.back}</button><h1>${t}</h1>${g?'<span></span>':`<button class="ib" data-nav="set" aria-label="설정">${I.gear}</button>`}</header>`;
@@ -3461,13 +3463,13 @@ function avoidRail(all,skip,what){
 function renderUser(all){const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK){focK=ck;foc=''}
   const base=recList(all),ks=foc?[foc]:cl.map(x=>x[0]),fit=condRecs(base,ks),recs=fit.length?fit:base,n=recs.length,nm=k=>cl.find(x=>x[0]===k)[2],what=foc?nm(foc):cl.map(x=>x[2]).join('·');
   const key=JSON.stringify([ck,foc,st.time,st.p]);if(key!==uoK){uoK=key;uo=0}
-  const i=n?uo%Math.min(n,15):0,e=recs[i];
+  const i=n?uo%Math.min(n,15):0,e=recs[i],hh=hasHealth();
   if(!sure())return top_('내 건강 먼저')+`<div class="h1r"><h1>지금 어떠세요?</h1>${bsel('time')}</div><p class="sub">알레르기와 복용 약을 확인하면 맞는 음식을 추천해 드려요.</p><section class="mine" aria-label="내 상태">${gate()}${condPick()}</section>`;
   return top_('내 건강 먼저')+`<div class="h1r"><h1>지금 어떠세요?</h1>${bsel('time')}</div><p class="sub">고르는 대로 추천이 바로 바뀌어요.</p>
-   <section class="mine" aria-label="오늘 컨디션">${condPick()}</section>
+   <section class="mine" aria-label="내 상태">${hRow()}${condPick()}</section>
    ${banners()}
    <div class="sh" style="margin-top:20px"><h2>내 컨디션에 한 끼 추천</h2></div>
-   <p class="sub" style="margin:-4px 0 10px" id="fwhy">${!cl.length?(st.fine?'내 건강 정보와 끼니에 맞춰 골랐어요.':'컨디션을 고르면 그 컨디션에 도움이 되는 음식을 보여 드려요.'):fit.length?`내 건강 정보를 먼저 보고, <b>${what}</b>에 도움이 되는 음식을 골랐어요.`:`내 건강 정보와 <b>${what}</b>에 함께 맞는 음식을 찾지 못해, 건강 정보에 맞는 음식을 보여 드려요.`}</p>
+   <p class="sub" style="margin:-4px 0 10px" id="fwhy">${!cl.length?(st.fine?`${hh?'내 건강 정보와 ':''}끼니에 맞춰 골랐어요.`:`${hh?'내 건강 정보에 맞춰 골랐어요. ':''}컨디션을 고르면 그 컨디션에 도움이 되는 음식을 보여 드려요.`):fit.length?`${hh?'내 건강 정보를 먼저 보고, ':''}<b>${what}</b>에 도움이 되는 음식을 골랐어요.`:hh?`내 건강 정보와 <b>${what}</b>에 함께 맞는 음식을 찾지 못해, 건강 정보에 맞는 음식을 보여 드려요.`:`<b>${what}</b>에 맞는 음식을 찾지 못해, 끼니에 맞는 음식을 보여 드려요.`}${hh?'':' 건강 정보를 넣으면 더 잘 맞게 골라 드려요.'}</p>
    ${e?mainCard(e,{eb:`${e.help?e.help.map(nm).join('·')+'에 도움':'오늘은 이 한 끼'}${i?` · ${i+1}위`:''}`,open:1}):'<div class="calm" style="margin-top:14px">조건에 맞는 메뉴가 없어요.</div>'}
    ${n>1?rail('recs',fit.length?(foc||cl.length===1?`${what}에 도움이 되는 음식`:'컨디션에 도움이 되는 음식'):'오늘의 추천',`${Math.min(n,15)}개 · 옆으로 넘겨 보세요`,recs.slice(0,15).map((x,i)=>mini(x,{eb:`${i+1}위`})).join('')):''}
    ${cl.length?avoidRail(all,new Set(recs.slice(0,15).map(x=>x.m.n)),cl.map(x=>x[2]).join('·')):''}
@@ -3523,7 +3525,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v61';
+const APP_VERSION='2026.12-v62';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
