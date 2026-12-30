@@ -7,7 +7,7 @@ const r=await p.evaluate(()=>{const Q=__q,{MENU,st,pair,getM,findMenu}=Q,o=[],ok
  const set=(P={},t='noon',b=[],m='')=>{st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{},...P};st.time=t;st.body=b;st.mood=m;st.mode=[];st.fb={}},ev=q=>{const f=findMenu(q);return pair(f?f.m:getM(q))};
  // 2. 점수 분리와 순위
  set();{const x=[];for(const m of MENU){st.fb={};const a=pair(m);st.fb={[m.n]:1};const u=pair(m);st.fb={[m.n]:-1};const d=pair(m);if(a.sc!==u.sc||a.sc!==d.sc||a.fh!==u.fh||a.fc!==d.fc)x.push(m.n)}ok('좋아요·별로가 점수를 바꾸지 않음',x)}
- {const x=[];for(const c of ['',...Q.COND.map(y=>y[0])])for(const t of ['am','noon','eve','night'])for(const k of ['','indig','hang','stress']){const mood=k==='stress';set({cond:c?{[c]:true}:{}},t,k&&!mood?[k]:[],mood?k:'');const all=Q.evalAll(),L=Q.recList(all),C=k?Q.condRecs(L,[k]):[];for(const A of [L,C])for(let i=1;i<A.length;i++)if(A[i].sc>A[i-1].sc){x.push([c,t,k,A[i].m.n].join('/'));break}}ok('추천 순위 = 점수 순서 (모든 질환·끼니·컨디션)',x)}
+ {const x=[];for(const c of ['',...Q.COND.map(y=>y[0])])for(const t of ['am','noon','eve'])for(const k of ['','indig','hang','stress']){const mood=k==='stress';set({cond:c?{[c]:true}:{}},t,k&&!mood?[k]:[],mood?k:'');const all=Q.evalAll(),L=Q.recList(all),C=k?Q.condRecs(L,[k]):[];for(const A of [L,C])for(let i=1;i<A.length;i++)if(A[i].sc>A[i-1].sc){x.push([c,t,k,A[i].m.n].join('/'));break}}ok('추천 순위 = 점수 순서 (모든 질환·끼니·컨디션)',x)}
  {set();const L=Q.recList(Q.evalAll()),n=L[0].m.n;st.fb={[n]:-1};ok('별로였던 음식은 추천에서 빠짐',!Q.recList(Q.evalAll()).some(e=>e.m.n===n))}
  {const x=[];set({cond:{htn:true}});for(const e of Q.evalAll())if(!e.hard.length&&e.capped&&e.fh>65)x.push(e.m.n);ok('건강 주의가 있으면 건강 적합도 65 이하',x)}
  // 3. 수치와 설명

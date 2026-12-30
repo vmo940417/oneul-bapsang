@@ -380,7 +380,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 const MOOD=[['stress','😡','스트레스'],['down','😔','우울·무기력'],['joy','🎉','신남'],['tired','😴','지침'],['comfort','🥺','위로가 필요해']];
 const BODY=[['hang','🤢','숙취'],['cold','🤒','감기 기운'],['indig','🤮','소화불량'],['drain','🔋','체력 방전'],['sleep','💤','불면'],['gym','🏃','운동 후'],['period','🌸','생리 중'],['noap','😶','입맛 없음']];
-const TIME=[['am','아침'],['noon','점심'],['eve','저녁'],['night','야식']];
+const TIME=[['am','아침'],['noon','점심'],['eve','저녁']]; /* 야식은 사용자 결정으로 뺐다. 밤늦은 시간은 저녁으로 본다 */
 const COND=[['dm','당뇨'],['htn','고혈압'],['ldl','고지혈증 (LDL 높음)'],['tg','고지혈증 (중성지방 높음)'],['gout','통풍'],['gerd','위식도역류'],
   ['ckd','만성콩팥병 (투석 전)'],['ckd_d','만성콩팥병 (투석 중)'],['hf','심부전'],['liver','간경변·만성 간질환'],['immu','면역저하 (항암 치료·장기이식 후)'],['rai','방사성요오드 치료 준비']];
 // 약: [묶음 이름, 하나만 고르는 묶음인지, [[키, 이름]]]
@@ -2761,10 +2761,10 @@ const dleft=v=>{if(!v)return null;const [y,mo,d]=v.split('-').map(Number);const 
 const ddTxt=n=>n===null?['','기한 없음']:n<0?['over',`${-n}일 지남`]:n===0?['soon','오늘까지']:n<=2?['soon',`D-${n}`]:['',`D-${n}`];
 let canCook=new Set();
 const KEY='oneulsiktak.v1';
-/* 컨디션의 하루는 새벽 4시에 바뀐다(자정 넘긴 야식 때 방금 고른 컨디션이 지워지지 않게) */
+/* 컨디션의 하루는 새벽 4시에 바뀐다(자정을 넘겨 먹을 때 방금 고른 컨디션이 지워지지 않게) */
 const condDay=()=>{const d=new Date(Date.now()-4*36e5);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
-const autoTime=()=>{const h=new Date().getHours();return h>=21||h<5?'night':h<11?'am':h<16?'noon':'eve'};
+const autoTime=()=>{const h=new Date().getHours();return h<5||h>=16?'eve':h<11?'am':'noon'};
 const st={ob:'',ack:0,p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],time:autoTime(),rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],zone:'r',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
 /* 화면 스타일 */
 const UIS={style:[['sprout','새싹 연두','linear-gradient(140deg,#2f5f17,#5a9a2c 55%,#8cc152)'],['forest','포레스트 그린','linear-gradient(140deg,#0f2a1f,#24503b 55%,#4f8a68)'],['navy','미드나잇 네이비','linear-gradient(140deg,#0f2340,#1f3f6e 55%,#3f6aa3)'],['wine','와인 레드','linear-gradient(140deg,#4a0d22,#7a1f3d 55%,#a3385a)']],
@@ -2774,7 +2774,7 @@ const applyUi=()=>{const r=document.documentElement,u=st.ui;if(u.bright==='syste
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyUi());
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st.p=Object.assign(st.p,s.p||{});st.ob=s.ob||'skip';st.fb=s.fb||{};
   st.ack=s.ack===1?1:0;if(s.view)st.view=s.view;if(Array.isArray(s.fridge))st.fridge=s.fridge;if(s.zone)st.zone=s.zone;const SL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];st.rec=SL(s.rec);st.full=!!s.full;st.ui=cleanUi(s.ui);
-  if(s.day===condDay()){st.mood=s.mood||'';st.body=s.body||[];st.fine=!!s.fine&&!st.mood&&!st.body.length;st.mt=s.mt||'';}}}catch(e){}
+  if(s.day===condDay()){st.mood=s.mood||'';st.body=s.body||[];st.fine=!!s.fine&&!st.mood&&!st.body.length;st.mt=s.mt==='night'?'eve':s.mt||'';}}}catch(e){}
 {const md=st.p.meds;if(md.statin){md.stat_u=true;delete md.statin}if(md.ccb){md.bp_u=true;delete md.ccb}
   st.p.until=st.p.until||{};st.p.drugs=st.p.drugs||[];st.p.conf=st.p.conf||{};for(const [k,[g]] of Object.entries(UNTIL)){const u=st.p.until[k];if(st.p[g][k]&&u&&dleft(u)<0){st.p[g][k]=false;delete st.p.until[k]}}}
 applyUi();
@@ -2786,7 +2786,7 @@ const DEEP=/튀김|덴푸라|텐동|탕수|강정|깐풍|깐쇼|라조기|유린
 const MAOX=/요거트|요구르트|그릭볼|라씨|소간|돼지간|닭간|간볶음|간전(?!골)|누에콩|잠두|피자|치즈|파스트라미|살라미|페퍼로니/;
 function pair(m0,mods){
   const m=Object.assign({},m0,mods||{});
-  const P=st.p,c=P.cond,md=P.meds,B=new Set(st.body),mood=st.mood,night=st.time==='night';
+  const P=st.p,c=P.cond,md=P.meds,B=new Set(st.body),mood=st.mood;
   const L={h:[],b:[],m:[],c:[]},hard=[],flags=[];
   const A=(l,v,why,lv)=>{if(!v)return;L[l].push([v,why]);if(lv)flags.push({l,lv,why,v})};
 
@@ -2839,7 +2839,6 @@ function pair(m0,mods){
     if(m.oil>=2||m.fat>=3)A('h',-15,'기름진 음식은 역류를 잘 일으켜요.','orange');
     if(m.caf||m.carb)A('h',-15,'카페인·탄산은 위산이 올라오는 증상을 더 심하게 할 수 있어요.','orange');
     if(m.acid&&!m.caf&&!m.carb)A('h',-8,'토마토·감귤처럼 산이 많은 재료는 속쓰림을 부를 수 있어요.','grey');
-    if(night&&!m.light)A('h',-10,'밤늦게 든든히 먹고 바로 누우면 역류가 심해질 수 있어요.','grey');
   }
   if(c.gout){
     if(m.pu===2)A('h',-7,'퓨린이 꽤 들어 있어요.','grey');
@@ -2947,11 +2946,8 @@ function pair(m0,mods){
   if(mood==='comfort'){A('m',m.comfort?8:0,'포근한 맛이 마음을 달래 줘요');A('m',m.warm?3:0,'따뜻한 온기가 마음을 풀어 줘요')}
 
   // ④ 상황
-  if(night){A('c',m.light?5:0,'가벼워서 밤에 먹어도 부담이 적어요');
-    if(m.fat>=3||m.oil>=2||(m.nu&&m.nu.fat>=25))A('c',-10,'밤늦게 기름진 음식은 소화와 잠에 부담이 돼요.','grey')}
   if(st.time==='am'){A('c',m.soft||m.light?3:0,'속이 편해서 아침에 먹기 좋아요');if(m.fat>=3||m.sp>=2||m.oil>=2||m.cat==='회'||m.cat==='야식'||m.shell||(m.meat&&!m.seaf&&(m.cat==='구이'||m.cat==='요리')))A('c',-9,'아침에 먹기에는 부담스러울 수 있어요','grey')}
-  if(night&&m.big)A('c',-10,'양과 열량이 많아 밤에 먹기에는 부담이 돼요.','grey');
-  if(m.drink&&st.time!=='night')A('c',-6,'식사가 아닌 음료예요');
+  if(m.drink)A('c',-6,'식사가 아닌 음료예요');
   const tot={};let raw=BASE;
   for(const [k,,up,dn] of LAYERS){const s=L[k].reduce((a,x)=>a+x[0],0);tot[k]=Math.max(-dn,Math.min(up,s));raw+=tot[k]}
   const capped=flags.some(f=>f.l==='h'&&f.lv==='orange');
@@ -2992,7 +2988,7 @@ function mealOK(m){if(m.drink||m.side||broth(m))return false;
   if(st.time==='am'&&(m.cat==='회'||m.cat==='야식'||m.raw>=2||(m.cat==='구이'&&(!FISHN.test(m.n)||/장어|양념|참치/.test(m.n)))||/삼겹|보쌈|수육|족발|곱창/.test(m.n)||(!/우동|국수|죽/.test(m.n)&&/장어|초밥|회덮밥|매운탕|스테이크|탕수|튀김|까스|가스|치킨|깐풍|깐쇼|라조기|강정|전골|훠궈|주꾸미|낙지|동파육|난자완스|갈비찜|사태찜|닭찜|닭볶음탕|아귀찜|해물찜|대구찜|양장피|유산슬|팔보채|잡탕|산적|감바스|오징어순대/.test(m.n))||(m.cat==='요리'&&m.sp>=2)))return false;
   if(m.cat!=='간식')return true;
   if(/샌드위치|만두|토스트/.test(m.n)&&!(m.nu&&m.nu.kcal<150))return true;
-  return (st.time==='am'||st.time==='night')&&!!m.soft&&!(m.su>=3)}
+  return st.time==='am'&&!!m.soft&&!(m.su>=3)}
 /* 국물만으로는 한 끼가 안 되는 가벼운 국: 순위를 조금 낮추고 '밥 곁들이기'를 표시 */
 const thin=m=>m.cat==='국물'&&!!m.nu&&m.nu.kcal<150;
 /* 100kcal도 안 되는 국·찌개는 한 끼로 추천하지 않는다(검색하면 점수와 '밥 곁들이기'는 보여 준다) */
@@ -3045,7 +3041,7 @@ function drinkLine(){const B=new Set(st.body),P=st.p,c=P.cond,d=P.meds,sweet=c.d
   if(B.has('hang'))return elec?'물이나 연한 보리차':sweet?'무가당 이온음료나 보리차':'꿀물이나 이온음료';
   if(B.has('cold'))return d.warf||d.noac?(sweet?'따뜻한 물이나 보리차':'따뜻한 보리차'):c.ckd?'따뜻한 보리차':sweet?'무가당 생강차':gfAny(d)||d.gfa?'따뜻한 생강차':'따뜻한 생강차·유자차';
   if(B.has('indig'))return sweet||c.gerd?'따뜻한 보리차':'따뜻한 매실차나 보리차';
-  if(B.has('sleep')||st.time==='night')return cham?'따뜻한 보리차 (카페인 없음)':'디카페인 캐모마일 차';
+  if(B.has('sleep'))return cham?'따뜻한 보리차 (카페인 없음)':'디카페인 캐모마일 차';
   if(B.has('period'))return sweet||c.ckd?'따뜻한 보리차':'따뜻한 대추차';
   return '보리차나 물'}
 
@@ -3068,6 +3064,7 @@ function notices(){
   if(md.warf)out.push(['🚫','와파린 복용 중에는 자몽·크랜베리·인삼·홍삼과 술이 약 효과를 바꿀 수 있어요. 건강식품도 드시기 전에 의사·약사와 상의하세요.']);
   if(gfAny(md))out.push(['🍊','복용 중인 약은 자몽(주스·에이드·차 포함)과 함께 먹으면 안 될 수 있어요. 시간을 두고 먹어도 영향이 남으니 약사에게 확인하세요.']);
   if(md.hypo)out.push(['⏰','인슐린·설폰요소제는 끼니를 거르면 저혈당이 올 수 있어요. 식사 시간을 지키고, 식은땀·떨림이 있으면 바로 당분을 드세요.']);
+  if(c.gerd)out.push(['🌙','위식도역류가 있으면 눕기 3시간 전에는 식사를 마치세요.']);
   if(md.bis)out.push(['⏰','먹는 골다공증약은 아침 공복에 물 한 컵과 드시고, 30~60분 동안 눕거나 먹지 마세요.']);
   if(md.iron)out.push(['⏰','철분제를 먹기 전후 2시간 동안은 커피·차·유제품을 드시지 마세요.']);
   if(md.theo)out.push(['☕','테오필린 복용 중에는 커피·에너지음료를 줄이세요.']);
@@ -3526,7 +3523,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v59';
+const APP_VERSION='2026.12-v60';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -3584,7 +3581,7 @@ const renderHow=()=>bar_('추천 원칙')+`<div class="ph"><span class="eb">추�
    ['몸 상태 회복','+15 ~ −25점','숙취, 감기 기운, 소화불량, 불면처럼 오늘 고른 몸 상태에 도움이 되는지 봐요. 예: 숙취에는 따뜻한 국물, 소화불량에는 부드러운 음식. 소화불량일 때 기름진 음식은 65점을 넘지 못해요.'],
    ['영양 균형','최대 15점 가점','식이섬유와 단백질이 들어 있는지, 내 건강 정보에 맞는 영양인지 봐요. 나트륨·포화지방·당이 많으면 감점하고, 다른 점이 좋아도 80점을 넘지 못해요.'],
    ['기분 맞춤','최대 8점 가점','스트레스에는 매콤한 음식, 위로가 필요할 때는 따뜻하고 포근한 음식처럼 기분에 어울리는지 봐요. 건강보다 앞서지 않도록 점수 폭을 작게 두었어요.'],
-   ['끼니에 알맞게','+5 ~ −10점','아침에는 속 편한 음식, 밤에는 가벼운 음식인지 봐요. 반찬·디저트, 100kcal이 안 되는 국처럼 한 끼로 부족한 음식은 추천에서 빼요.']].map(([n,p,t])=>`<li><b>${n}</b><small>${p}</small><p>${t}</p></li>`).join('')}</ol></div>
+   ['끼니에 알맞게','+3 ~ −9점','아침에는 속 편한 음식인지 봐요. 반찬·디저트, 100kcal이 안 되는 국처럼 한 끼로 부족한 음식은 추천에서 빼요.']].map(([n,p,t])=>`<li><b>${n}</b><small>${p}</small><p>${t}</p></li>`).join('')}</ol></div>
   <div class="panel"><h2>시간과 방법이 문제일 때</h2>
   <p>음식이 아니라 먹는 시간이나 방법이 문제인 경우(갑상선약과 커피, 항생제와 우유 등)는 '약·질환 때문에 챙길 것'에 따로 보여 드려요.</p></div>`;
 const renderAbout=()=>bar_('안전 안내와 출처')+`<div class="panel"><h2>의료기기가 아니에요</h2><p>오늘밥상은 의료기기가 아니며 질병의 진단, 치료, 완화, 예방을 목적으로 하지 않아요. 식단이나 약에 관한 결정은 의사, 약사, 영양사와 상담해 주세요. 앱을 보고 드시던 약을 끊거나 바꾸지 마세요.</p><p>약·질환 기준은 공개된 자료를 AI의 도움으로 정리한 것으로, <b>의사·약사의 검수를 받지 않았어요.</b> 주의 표시가 없어도 안전하다는 뜻은 아니에요.</p></div><div class="panel"><h2>급할 때</h2><p>가슴 통증, 식은땀·떨림 같은 저혈당 증상이 있으면 바로 119 또는 가까운 의료기관에 연락하세요. 마음이 많이 힘들 때는 자살예방 상담전화 109에서 24시간 이야기를 들어 드려요.</p></div>

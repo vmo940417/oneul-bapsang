@@ -3,7 +3,7 @@ const fs=require('fs');const {chromium}=require('playwright');(async()=>{const s
 const b=await chromium.launch();const p=await b.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+OUT+'/dbg3.html');
 console.log(await p.evaluate(()=>{const {MENU,st,recList,evalAll}=__x;const out=[];const base=()=>{st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{al:'none',meds:'none'}};st.body=[];st.mood='';st.time='eve';st.mode=[];st.fb={}};
 const run=(l,f,n=22)=>{base();f(st);const r=recList(evalAll()).slice(0,n);out.push('['+l+'] '+r.map(e=>e.m.n+e.sc+(e.m.nu?`(${e.m.nu.kcal}k,Na${e.m.nu.na},s${e.m.nu.sug},c${e.m.nu.carb},f${e.m.nu.fat},p${e.m.nu.pro},K${e.m.nu.k})`:'')).join(' '))};
-for(const t of ['am','noon','eve','night'])run('없음 '+t,s=>s.time=t);
+for(const t of ['am','noon','eve'])run('없음 '+t,s=>s.time=t);
 for(const c of ['dm','htn','ldl','tg','gout','gerd','ckd','ckd_d','hf','liver','immu','rai'])run(c,s=>s.p.cond[c]=true);
 for(const m of ['warf','maoi','raas'])run(m,s=>s.p.meds[m]=true);
 run('preg',s=>s.p.etc.preg=true);run('veg',s=>s.p.etc.veg=true);

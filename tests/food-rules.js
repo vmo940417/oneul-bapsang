@@ -15,6 +15,6 @@ const r=await p.evaluate(()=>{const {MENU,recList,st,findMenu,inferMenu,getM,pai
  for(const q of slow){const e=go(q,{body:['indig']});o.push((e.hard.length||e.sc<70?'ok ':'FAIL ')+'소화불량 70점 미만 '+q+' '+e.sc)}
  for(const q of ['닭죽','북엇국','계란찜','호박죽']){const e=go(q,{body:['indig']});o.push((e.sc>=80?'ok ':'FAIL ')+'소화불량에 편한 음식 '+q+' '+e.sc)}
  let hi=0,low=0,few=99,runs=0;const C=['','dm','htn','ldl','tg','gout','gerd','ckd','hf','liver'],B=['','indig','hang','cold','sleep','drain'];
- for(const c of C)for(const b of B)for(const t of ['am','noon','eve','night']){st.p={cond:c?{[c]:true}:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.body=b?[b]:[];st.time=t;st.mode=[];const all=MENU.map(m=>pair(m)),r=recList(all);runs++;few=Math.min(few,r.length);hi+=all.filter(e=>!e.hard.length&&e.capped&&e.sc>=70).length;low+=r.filter(e=>e.m.cat==='국물'&&e.m.nu&&e.m.nu.kcal<100).length}
+ for(const c of C)for(const b of B)for(const t of ['am','noon','eve']){st.p={cond:c?{[c]:true}:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.body=b?[b]:[];st.time=t;st.mode=[];const all=MENU.map(m=>pair(m)),r=recList(all);runs++;few=Math.min(few,r.length);hi+=all.filter(e=>!e.hard.length&&e.capped&&e.sc>=70).length;low+=r.filter(e=>e.m.cat==='국물'&&e.m.nu&&e.m.nu.kcal<100).length}
  o.push((!hi?'ok ':'FAIL ')+'건강 주의 음식이 70점 이상 '+hi+'건');o.push((!low?'ok ':'FAIL ')+'100kcal 미만 국이 추천됨 '+low+'건');o.push((few>=8?'ok ':'FAIL ')+runs+'가지 상태에서 추천 최소 '+few+'개');
  return o});console.log(r.join('\n'));await b.close()})()

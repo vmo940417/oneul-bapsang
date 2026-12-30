@@ -37,7 +37,7 @@ const r=await p.evaluate(()=>{const {MENU,pair,st,COND,BODY,MOOD,recBy,condRecs,
  set('','noon',{etc:{preg:true}});o.push(['임신 중 날음식 없음',true,recBy(MENU.map(m=>pair(m)),[]).filter(e=>e.sc>=70&&e.m.raw>=1).map(e=>e.m.n)]);
  for(const k of ['stress','joy'])for(const c of ['','dm','htn','gerd','gout','hf']){set(c,'am');st.mood=k;const L=condRecs(recBy(MENU.map(m=>pair(m)),[]),[k]);o.push(['아침 '+k+' '+(c||'질환 없음')+' 추천 10가지 이상 ('+L.length+')',true,L.length>=10?[]:[String(L.length)]])}
  // 컨디션마다 고를 것이 넉넉하고, 비슷한 메뉴가 줄지어 나오지 않는다. 지병이 있으면 몸에 안 맞는 것은 빠지므로 기준을 낮춘다
- for(const t of ['noon','eve','night'])for(const c of ['','dm','htn','gerd','gout','liver','immu']){const x=[];for(const [k] of [...BODY,...MOOD]){set(c,t);const md=MOOD.some(y=>y[0]===k);if(md)st.mood=k;else st.body=[k];const L=condRecs(recBy(MENU.map(m=>pair(m)),[]),[k]);if(L.length<(c?25:40))x.push(k+' '+L.length);
+ for(const t of ['noon','eve'])for(const c of ['','dm','htn','gerd','gout','liver','immu']){const x=[];for(const [k] of [...BODY,...MOOD]){set(c,t);const md=MOOD.some(y=>y[0]===k);if(md)st.mood=k;else st.body=[k];const L=condRecs(recBy(MENU.map(m=>pair(m)),[]),[k]);if(L.length<(c?25:40))x.push(k+' '+L.length);
    for(const w of [/매운탕/,/죽$/,/스테이크/,/회덮밥/])if(L.slice(0,12).filter(e=>w.test(e.m.n)).length>5)x.push(k+' 비슷한 것 '+w);
    for(const e of L)if(e.pos.some(z=>/개운한 국물/.test(z))&&!['국물','면'].includes(e.m.cat))x.push(k+' 국물 아님 '+e.m.n)}o.push([t+' '+(c||'질환 없음')+' 컨디션별 추천이 넉넉함',true,x])}
  // 이름을 합친 메뉴도 검색된다
