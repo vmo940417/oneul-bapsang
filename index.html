@@ -3004,12 +3004,13 @@ const needRice=m=>thin(m)||(['요리','구이','반찬'].includes(m.cat)&&!!m.nu
 const broth=m=>m.cat==='국물'&&!!m.nu&&m.nu.kcal<100;
 const ODD=/죽순|콩나물찜|건갈치|껍데기|로스$|복죽|복찜|모래집|홍어|잉어|붕어|메기|숭어|송어|망둥어|도루묵|볼락|번데기|소간|몸국|게국지|뱅어|고디|곰치|꿩|양태|적어|서대|밴댕이|세발|칠면조|미더덕|선지|소라|섞어|가오리|간재미|도가니|선짓국|해신탕|소내장|양미리|알탕/;
 function recList(all){return recBy(all,[])}   // 먹는 방법(외식·배달·요리)으로 거르지 않고 전체에서 고른다
-function recBy(all,mode){
+function recBy(all,mode,only){   // only: 상황별 검색에서 고른 상황에 맞는 음식만
   const d=today(),mo=new Date().getMonth(),chilly=(mo>=10||mo<=2)&&!st.body.includes('noap');   // 11~3월에는 콩국수·냉면 같은 찬 음식을 뒤로
   let pool=all.filter(e=>!e.hard.length&&mealOK(e.m)&&!(e.worst&&e.worst.lv==='orange')&&!e.m.nx&&!(st.fb[e.m.n]<0)&&!(st.p.etc.veg&&e.m.mq)&&!(st.p.etc.veg&&e.m.meat)
     &&(!mode.length||mode.some(x=>e.m.modes.includes(x))));
   // 낯선 음식은 다른 것이 넉넉할 때 자동 추천에서 뺀다(검색에는 나온다)
   const usual=pool.filter(e=>!ODD.test(e.m.n));if(usual.length>=40)pool=usual;
+  if(only)pool=pool.filter(e=>only(e.m));
   pool.forEach(e=>e.r=e.raw+hash(e.m.n+d)*2+(e.m.db?0:2)+(st.fb[e.m.n]>0?6:0)-(ODD.test(e.m.n)?6:0)-(chilly&&e.m.cold&&e.m.cat!=='샐러드'?6:0)-(thin(e.m)?5:0));
   return rank(pool,e=>e.r)}
 /* 순위는 언제나 화면에 보이는 점수 순서. 취향·계절·이름 섞기는 같은 점수 안에서만 순서를 정한다 */
@@ -3306,7 +3307,7 @@ function hideSheets(){pkO='';bubO='';document.querySelectorAll('.zoom').forEach(
 function push(r){keepPos();if(cur().sheet){H[hi]=r;H.length=hi+1}else{H.length=++hi;H[hi]=r;if(hist)try{history.pushState({hi},'')}catch(e){hist=false}}}
 function show(restore){why=false;picking=false;careOpen=false;exOpen=false;const c=cur();if(ROOT.includes(c.v))st.view=c.v;save();render();
   if(restore){for(const k in c.rs||{}){const el=$('#'+k);if(el)el.scrollLeft=c.rs[k]}window.scrollTo(0,c.y||0)}else window.scrollTo(0,0)}
-function nav(r){const c=cur();if(!c.sheet&&JSON.stringify([c.v,c.f,c.cat])===JSON.stringify([r.v,r.f,r.cat]))return show();push(r);hideSheets();show()}
+function nav(r){const c=cur();if(!c.sheet&&JSON.stringify([c.v,c.f,c.cat,c.sit])===JSON.stringify([r.v,r.f,r.cat,r.sit]))return show();push(r);hideSheets();show()}
 function landed(){hideSheets();if(cur().sheet){const {sheet,...r}=cur();H[hi]=r}show(true);if(afterLand){const f=afterLand;afterLand=null;f()}}
 let afterLand=null;
 let backing=0;   // 되돌아가는 중에 또 누르면 두 칸을 넘어가 앱이 꺼질 수 있어 무시한다
@@ -3408,21 +3409,20 @@ function renderFood1(all,r){const ok=sure(),e=pair(getM(r.f)),recs=recList(all),
    `${r.note?`<p class="nt">${esc(r.note)}</p>`:''}${banners()}${mainCard(e,{no,eb:`오늘 ${TIME.find(t=>t[0]===st.time)[1]}으로 먹는다면${rk?` · 추천 ${rk}위`:''}${condSet()?'':'<span class="nc">컨디션 미반영</span>'}`})}${no?'':actBox(e)}${!ok?'':`${betterRows(e,recs)}
    <button class="btn g w" data-full="1" aria-expanded="${open}">${open?'추천 순위 접기':'오늘의 추천 순위 보기 (20)'}</button>${open?`<div style="margin-top:10px">${recs.slice(0,20).map((x,i)=>row(x,`${i+1}위`)).join('')}</div>`:''}`}`}
 
-/* 분류·상황 → 세부 분류 → 음식 */
-const pkBase=(tab,key)=>tab==='sit'?MENU.filter(m=>PSIT.find(x=>x[0]===key)[3](m)&&!m.side&&!m.so):MENU.filter(m=>m.cat===key&&!m.so);
+/* 분류 → 세부 분류 → 음식. 상황은 목록을 거치지 않고 바로 추천 순위로 간다(사용자 결정) */
+const pkBase=key=>MENU.filter(m=>m.cat===key&&!m.so);
 const BYPOP=L=>L.slice().sort((a,b)=>(a.db?1:0)-(b.db?1:0));
-function subsOf(tab,key){const L=pkBase(tab,key),g=new Map(),put=(k,m)=>(g.get(k)||g.set(k,[]).get(k)).push(m);
-  if(tab==='sit')for(const [k,,l] of PCAT)L.filter(m=>m.cat===k).forEach(m=>put(l,m));
-  else{const rs=SUBR[key];if(!rs)return [];for(const [l] of rs)g.set(l,[]);for(const m of L){const h=rs.find(x=>x[1].test(m.n));put(h?h[0]:'그 밖에',m)}
+function subsOf(key){const L=pkBase(key),g=new Map(),put=(k,m)=>(g.get(k)||g.set(k,[]).get(k)).push(m);
+  {const rs=SUBR[key];if(!rs)return [];for(const [l] of rs)g.set(l,[]);for(const m of L){const h=rs.find(x=>x[1].test(m.n));put(h?h[0]:'그 밖에',m)}
     for(const [k,v] of [...g])if(k!=='그 밖에'&&v.length<3){g.delete(k);v.forEach(m=>put('그 밖에',m))}
     const et=g.get('그 밖에');if(et){g.delete('그 밖에');g.set('그 밖에',et)}}
   return [...g].filter(x=>x[1].length)}
-function renderCat(r){const tab=r.cat,defs=tab==='sit'?PSIT:PCAT;
+function renderCat(r){const tab=r.cat;
   return hero('',{cat:1})+`<div class="cats" id="cats"><div class="sh" style="margin:0"><h2>${tab==='sit'?'상황으로':'분류로'} 고르기</h2><small>음식·음료 ${FOODN}종</small></div>
    <div class="pseg"><button data-ptab="cat" aria-pressed="${tab!=='sit'}">분류</button><button data-ptab="sit" aria-pressed="${tab==='sit'}">상황</button></div>
-   <div class="pgrid">${defs.map(d=>{const n=pkBase(tab,d[0]).length;return n?`<button class="ptile" data-pk="${d[0]}" aria-expanded="false" aria-haspopup="dialog"><span aria-hidden="true">${d[1]}</span><b>${d[2]}</b><small>${n}</small></button>`:''}).join('')}</div>
-   <p class="nt" style="text-align:center">${tab==='sit'?'상황을':'분류를'} 누르면 말풍선에서 음식을 고를 수 있어요</p></div>`}
-function tipHTML(tab,key,sub){const d=(tab==='sit'?PSIT:PCAT).find(x=>x[0]===key),L=pkBase(tab,key),S=subsOf(tab,key);
+   <div class="pgrid">${tab==='sit'?PSIT.map(d=>`<button class="ptile" data-pk="${d[0]}"><span aria-hidden="true">${d[1]}</span><b>${d[2]}</b></button>`).join(''):PCAT.map(d=>{const n=pkBase(d[0]).length;return n?`<button class="ptile" data-pk="${d[0]}" aria-expanded="false" aria-haspopup="dialog"><span aria-hidden="true">${d[1]}</span><b>${d[2]}</b><small>${n}</small></button>`:''}).join('')}</div>
+   <p class="nt" style="text-align:center">${tab==='sit'?'상황을 누르면 어울리는 음식을 점수 순으로 추천해 드려요':'분류를 누르면 말풍선에서 음식을 고를 수 있어요'}</p></div>`}
+function tipHTML(key,sub){const d=PCAT.find(x=>x[0]===key),L=pkBase(key),S=subsOf(key);
   if(sub==null&&S.length>1)return `<div class="pth"><b>${d[1]} ${d[2]}</b><small>${L.length}종</small></div><div class="ptl">${S.map(([k,v])=>`<button data-ps="${esc(k)}"><span>${esc(k)}</span><small>${v.length} ›</small></button>`).join('')}<button data-ps=""><span>전체 보기</span><small>${L.length} ›</small></button></div>`;
   const F=BYPOP(sub?(S.find(x=>x[0]===sub)||[0,[]])[1]:L);
   return `${S.length>1?`<button class="ptb" data-psb="1">‹ ${d[2]}</button>`:''}<div class="pth"><b>${esc(sub||(S.length>1?'전체':`${d[1]} ${d[2]}`))}</b><small>${F.length}종</small></div><div class="ptl">${F.map(m=>`<button data-open="${esc(m.n)}"><span>${esc(m.n)}</span>${pair(m).hard.length?'<em class="rk">위험</em>':''}</button>`).join('')}</div>`}
@@ -3430,7 +3430,7 @@ function closeTip(){document.querySelector('.ptip')?.remove();document.querySele
 function roomTip(t){const c=$('#cats'),over=t.offsetTop+t.offsetHeight-c.offsetHeight;c.style.marginBottom=over>0?over+16+'px':'';
   const b=t.getBoundingClientRect().bottom-(innerHeight-96);if(b>0)window.scrollBy({top:b,behavior:'smooth'})}
 function openTip(btn){const was=btn.getAttribute('aria-expanded')==='true';closeTip();if(was)return;btn.setAttribute('aria-expanded','true');
-  const box=$('#cats'),t=document.createElement('div');t.className='ptip';t.dataset.key=btn.dataset.pk;t.innerHTML=tipHTML(cur().cat,btn.dataset.pk,null);box.appendChild(t);
+  const box=$('#cats'),t=document.createElement('div');t.className='ptip';t.dataset.key=btn.dataset.pk;t.innerHTML=tipHTML(btn.dataset.pk,null);box.appendChild(t);
   const p=box.getBoundingClientRect(),b=btn.getBoundingClientRect(),cx=b.left-p.left+b.width/2,w=Math.min(300,p.width-12),l=Math.max(5,Math.min(p.width-w-7,cx-w/2));
   t.style.cssText=`width:${w}px;left:${l}px;top:${b.bottom-p.top+6}px;--ax:${Math.max(18,Math.min(w-18,cx-l))}px`;roomTip(t)}
 /* 음식 대신 증상을 적은 경우: 컨디션에 넣고 맞는 음식으로 보낸다 */
@@ -3445,6 +3445,8 @@ function openFood(q0){const q=q0.trim();if(!q)return;const y=symHit(q);if(y){if(
 /* 내 건강 먼저: 건강 정보와 오늘 컨디션을 모두 반영한 점수로 먼저 거른 뒤(위험·주의 제외, 70점 이상),
    고른 컨디션에 실제로 도움이 되는 이유가 있는 음식만 남긴다 */
 let foc='',focK='',uo=0,uoK='';
+/* 분류/상황별 검색에서 고른 상황(가볍게·매콤하게…)에 맞는 음식을 점수 순으로. 건강·컨디션은 그대로 반영하고, 70점 이상이 3가지가 안 될 때만 50점대까지 넓힌다 */
+function sitRecs(all,d){const raw=st.body.some(k=>NORAW.includes(k)),L=recBy(all,[],d[3]).filter(e=>e.sc>=50&&!(raw&&e.m.raw>=2)),g=L.filter(e=>e.sc>=70);return g.length>=3?g:L}
 const condL=()=>[...BODY.filter(x=>st.body.includes(x[0])),...MOOD.filter(x=>x[0]===st.mood)];
 function helps(m,ks){const b=st.body,d=st.mood,out=[];
   try{for(const k of ks){const bd=BODY.some(x=>x[0]===k);st.body=bd?[k]:[];st.mood=bd?'':k;const L=pair(m).L[bd?'b':'m'],v=L.reduce((a,x)=>a+x[0],0),w=L.filter(x=>x[0]>=3).sort((x,y)=>y[0]-x[0])[0];if(v>=5&&w)out.push([k,v,w[1]])}}
@@ -3470,18 +3472,18 @@ function avoidRail(all,skip,what){
   const pick=avoidPick(avoidList(all,skip));
   if(!pick.length)return `<div class="calm" id="avoid-none" style="margin-top:14px"><b>${what}</b> 때문에 따로 피할 음식은 정해 두지 않았어요.</div>`;
   return rail('avoid','내 컨디션에 피해야 할 음식',`${pick.length}개 · 옆으로 넘겨 보세요`,pick.map(({e,n})=>`<button class="mc sm no" data-open="${esc(e.m.n)}"><span class="nob">🚫 ${e.hard.length?'드시지 마세요':'오늘은 피하세요'}</span><span class="mh"><span><b class="n">${esc(e.m.n)}</b></span></span><p>${esc(n[0][1])}</p></button>`).join(''))}
-function renderUser(all){const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK){focK=ck;foc=''}
-  const base=recList(all),ks=foc?[foc]:cl.map(x=>x[0]),fit=condRecs(base,ks),recs=fit.length?fit:base,n=recs.length,nm=k=>cl.find(x=>x[0]===k)[2],what=foc?nm(foc):cl.map(x=>x[2]).join('·');
-  const key=JSON.stringify([ck,foc,st.time,st.p]);if(key!==uoK){uoK=key;uo=0}
+function renderUser(all){const sd=PSIT.find(x=>x[0]===cur().sit);const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK){focK=ck;foc=''}
+  const base=recList(all),ks=foc?[foc]:cl.map(x=>x[0]),fit=sd?sitRecs(all,sd):condRecs(base,ks),recs=sd||fit.length?fit:base,n=recs.length,nm=k=>cl.find(x=>x[0]===k)[2],what=foc?nm(foc):cl.map(x=>x[2]).join('·');
+  const key=JSON.stringify([ck,foc,st.time,st.p,sd&&sd[0]]);if(key!==uoK){uoK=key;uo=0}
   const i=n?uo%Math.min(n,15):0,e=recs[i];
   if(!sure())return top_('내 건강 먼저')+`<div class="h1r"><h1>지금 어떠세요?</h1>${bsel('time')}</div><p class="sub">알레르기와 복용 약을 확인하면 맞는 음식을 추천해 드려요.</p><section class="mine" aria-label="내 상태">${gate()}${condPick()}</section>`;
   return top_('내 건강 먼저')+`<div class="h1r"><h1>지금 어떠세요?</h1>${bsel('time')}</div><p class="sub">고르는 대로 추천이 바로 바뀌어요.</p>
    <section class="mine" aria-label="오늘 컨디션">${condPick()}</section>
    ${banners()}
-   <div class="sh" style="margin-top:20px"><h2>내 컨디션에 한 끼 추천</h2></div>
-   <p class="sub" style="margin:-4px 0 10px" id="fwhy">${!cl.length?(st.fine?'내 건강 정보와 끼니에 맞춰 골랐어요.':'컨디션을 고르면 그 컨디션에 도움이 되는 음식을 보여 드려요.'):fit.length?`내 건강 정보를 먼저 보고, <b>${what}</b>에 도움이 되는 음식을 골랐어요.`:`내 건강 정보와 <b>${what}</b>에 함께 맞는 음식을 찾지 못해, 건강 정보에 맞는 음식을 보여 드려요.`}</p>
-   ${e?mainCard(e,{eb:`${e.help?e.help.map(nm).join('·')+'에 도움':'오늘은 이 한 끼'}${i?` · ${i+1}위`:''}`,open:1}):'<div class="calm" style="margin-top:14px">조건에 맞는 메뉴가 없어요.</div>'}
-   ${n>1?rail('recs',fit.length?(foc||cl.length===1?`${what}에 도움이 되는 음식`:'컨디션에 도움이 되는 음식'):'오늘의 추천',`${Math.min(n,15)}개 · 옆으로 넘겨 보세요`,recs.slice(0,15).map((x,i)=>mini(x,{eb:`${i+1}위`})).join('')):''}
+   <div class="sh" style="margin-top:20px"><h2>${sd?`${sd[1]} ${sd[2]} · 추천 한 끼`:'내 컨디션에 한 끼 추천'}</h2>${sd?'<button class="lk" data-sitoff="1" style="margin-left:auto">상황 빼기 ×</button>':''}</div>
+   <p class="sub" style="margin:-4px 0 10px" id="fwhy">${sd?(n?`<b>${sd[2]}</b>에 맞는 음식을 내 건강 정보${cl.length?`와 컨디션(${what})`:''}에 맞춰 점수 순으로 골랐어요.`:`내 건강 정보${cl.length?`와 컨디션(${what})`:''}에 맞으면서 <b>${sd[2]}</b>에 어울리는 음식을 찾지 못했어요. 상황을 빼거나 다른 상황을 골라 보세요.`):!cl.length?(st.fine?'내 건강 정보와 끼니에 맞춰 골랐어요.':'컨디션을 고르면 그 컨디션에 도움이 되는 음식을 보여 드려요.'):fit.length?`내 건강 정보를 먼저 보고, <b>${what}</b>에 도움이 되는 음식을 골랐어요.`:`내 건강 정보와 <b>${what}</b>에 함께 맞는 음식을 찾지 못해, 건강 정보에 맞는 음식을 보여 드려요.`}</p>
+   ${e?mainCard(e,{eb:`${sd?sd[2]:e.help?e.help.map(nm).join('·')+'에 도움':'오늘은 이 한 끼'}${i?` · ${i+1}위`:''}`,open:1}):'<div class="calm" style="margin-top:14px">조건에 맞는 메뉴가 없어요.</div>'}
+   ${n>1?rail('recs',sd?`${sd[2]} · 점수 순 추천`:fit.length?(foc||cl.length===1?`${what}에 도움이 되는 음식`:'컨디션에 도움이 되는 음식'):'오늘의 추천',`${Math.min(n,15)}개 · 옆으로 넘겨 보세요`,recs.slice(0,15).map((x,i)=>mini(x,{eb:`${i+1}위`})).join('')):''}
    ${cl.length?avoidRail(all,new Set(recs.slice(0,15).map(x=>x.m.n)),cl.map(x=>x[2]).join('·')):''}
    <p class="sub" style="margin-top:16px">곁들일 음료: <b style="color:var(--ink)">${esc(drinkLine())}</b></p>`}
 
@@ -3535,7 +3537,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v57';
+const APP_VERSION='2026.12-v58';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -3679,7 +3681,7 @@ document.addEventListener('click',ev=>{
   if(bubO&&!ev.target.closest('.bsw')){bubO='';drawBubs()}
   if(!b)return;
   if(D.back)return back();
-  if(D.tab){if(cur().v===D.tab&&!cur().f&&!cur().cat)return window.scrollTo({top:0,behavior:'smooth'});return nav({v:D.tab})}
+  if(D.tab){if(cur().v===D.tab&&!cur().f&&!cur().cat&&!cur().sit)return window.scrollTo({top:0,behavior:'smooth'});return nav({v:D.tab})}
   if(D.done){let i=hi;while(i>=0&&['prof','set','how','about','howto','priv'].includes(H[i].v))i--;toast('건강 정보를 점수에 반영했어요');
     if(i<0)return nav({v:'food'});if(hist)return history.go(i-hi);hi=i;return landed()}
   if(D.nav){if(D.nav==='set'&&cur().v!=='set'){setOpen='';bkWait=null;wipeK=''}return nav({v:D.nav})}
@@ -3710,9 +3712,10 @@ document.addEventListener('click',ev=>{
   if(b.id==='voice')return voice();
   if(b.id==='clr'){$('#q').value='';sgClose();if(cur().f)return nav({v:'food'});b.hidden=true;return $('#q').focus()}
   if(D.ptab){H[hi]={...cur(),cat:D.ptab};return render()}
-  if(D.pk)return openTip(b);
-  if(D.ps!==undefined||D.psb){const t=b.closest('.ptip');t.innerHTML=tipHTML(cur().cat,t.dataset.key,D.psb?null:D.ps);return roomTip(t)}
+  if(D.pk)return cur().cat==='sit'?nav({v:'user',sit:D.pk}):openTip(b);
+  if(D.ps!==undefined||D.psb){const t=b.closest('.ptip');t.innerHTML=tipHTML(t.dataset.key,D.psb?null:D.ps);return roomTip(t)}
   if(D.foc!==undefined){foc=D.foc;render();return document.querySelector('[data-bubt=foc]')?.focus({preventScroll:true})}
+  if(D.sitoff){const {sit,...r}=cur();H[hi]=r;return render()}
   if(D.next){uo++;render();return $('#pk').scrollIntoView({block:'nearest'})}
   if(D.other){const c=cur(),from=c.from||c.f,L=otherList(from),n=L[(L.indexOf(c.f)+1)%L.length];
     if(!n||n===c.f)return toast('조건에 맞는 다른 음식이 없어요.');
