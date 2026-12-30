@@ -1,11 +1,5 @@
 require('./env');
 const {run}=require('./lib');
-/* 상황을 누르면 목록 없이 바로 점수 순 추천. 연 음식의 점수도 목록과 같아야 한다 */
-async function sitCheck({p,ok,w,S}){const K=await p.$$eval('.ptile',L=>L.map(b=>b.dataset.pk));ok('상황 12가지',K.length===12);
- for(const k of K){await p.click(`[data-pk="${k}"]`);await w();const r=await p.evaluate(()=>({tip:!!document.querySelector('.ptip'),s:[...document.querySelectorAll('#recs .ring b')].map(e=>+e.textContent),top:+document.querySelector('#pk').dataset.sc,n:document.querySelector('#pk .pt b').textContent}));
-  ok('상황 추천 '+k+' '+JSON.stringify(r),!r.tip&&r.s.length>=3&&r.top===r.s[0]&&r.s.every((v,i)=>v>=50&&(!i||v<=r.s[i-1])));
-  if(k==='light'){await S('c4');await p.click('#recs .mc >> nth=1');await w();ok('연 음식 점수 같음',await p.$eval('#pk',e=>+e.dataset.sc)===r.s[1]);await p.click('[data-back]');await w();ok('상황 추천으로 돌아옴',!!(await p.$('[data-sitoff]')));await p.click('[data-sitoff]');await w();ok('상황 빼기',!(await p.$('[data-sitoff]')))}
-  await p.goBack();await w()}}
 (async()=>{await Promise.all([
 run('search',async({p,ok,w,T,S})=>{await S('s1');ok('title',(await T()).includes('오늘 뭐 드세요?'));
  await p.click('#q');ok('no list on focus',!(await p.$('.sg')));await p.type('#q','찌개');ok('suggest',(await p.$$('.sg button')).length===8);await S('s2');
@@ -20,7 +14,7 @@ run('search',async({p,ok,w,T,S})=>{await S('s1');ok('title',(await T()).includes
  await p.fill('#q','외계인파이프');await p.press('#q','Enter');await w();ok('unknown est',/등록되지 않은/.test(await T()))}),
 run('cat',async({p,ok,w,T,S})=>{await p.click('#catb');await w();ok('grid',(await p.$$('.ptile')).length===12);await S('c1');await p.click('[data-pk="국물"]');await w();ok('subs',(await p.$$('[data-ps]')).length>=5);await S('c2');
  await p.click('[data-ps] >> nth=0');await w();ok('foods',(await p.$$('.ptip [data-open]')).length>10);await S('c3');await p.click('.ptip [data-open] >> nth=2');await w();ok('open result',!!(await p.$('.pk')));
- await p.click('[data-back]');await w();ok('back to cat',!!(await p.$('.pgrid')));await p.click('[data-ptab="sit"]');await w();ok('sit',(await T()).includes('해장'));await sitCheck({p,ok,w,S});await p.click('[data-ptab="cat"]');await w();await p.click('[data-pk="국물"]');await w(500);ok('tip above tabbar',await p.evaluate(()=>document.querySelector('.ptip').getBoundingClientRect().bottom<=innerHeight-80));
+ await p.click('[data-back]');await w();ok('back to cat',!!(await p.$('.pgrid')));ok('상황 고르기 없음',!(await p.$('[data-ptab]'))&&(await p.innerText('#catb')).includes('음식 종류별'));await p.click('[data-pk="국물"]');await w(500);ok('tip above tabbar',await p.evaluate(()=>document.querySelector('.ptip').getBoundingClientRect().bottom<=innerHeight-80));
  await p.click('#catb');await w();ok('cat closes',(await T()).includes('오늘 뭐 드세요?'))}),
 run('avoid',async({p,ok,w,T})=>{await p.click('#t-user');await w();await p.click('[data-pkt=today]');await p.click('.pkl [data-k="indig"]');await w();const a=await p.evaluate(()=>{const A=document.querySelector('#avoid'),R=document.querySelector('#recs'),n=q=>[...q.querySelectorAll('.mc b.n')].map(e=>e.textContent);return A&&R&&{below:!!(R.compareDocumentPosition(A)&4),ring:!!A.querySelector('.ring'),score:/\d+\s*점/.test(A.closest('section').innerText),n:n(A).length,dup:n(A).filter(x=>n(R).includes(x)).length,why:[...A.querySelectorAll('.mc p')].every(e=>e.textContent.trim().length>5)}});
  ok('추천 아래에 있음',a&&a.below);ok('점수 없음',a&&!a.ring&&!a.score);ok('1~10개',a&&a.n>0&&a.n<=10);ok('추천과 안 겹침',a&&!a.dup);ok('까닭 있음',a&&a.why)},{p:{cond:{},meds:{},al:[],etc:{},conf:{al:'none',meds:'none',cond:'set'}}}),
