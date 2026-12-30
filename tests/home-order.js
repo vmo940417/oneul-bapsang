@@ -7,7 +7,7 @@ const SC=/\d+\s*점/;
 run('order',async({p,ok,w,T})=>{const y=s=>p.$eval(s,e=>{const r=e.getBoundingClientRect();return [r.top,r.bottom]});
  const m=await y('.mine'),q=await y('#qf'),r=await y('#torec');ok('내 상태 → 검색 → 추천 보러 가기',m[1]<=q[0]&&q[1]<=r[0]);ok('고르기 전 추천·점수 없음',!SC.test(await T())&&!(await p.$('[data-open]')));
  await p.click('.mine [data-fine]');await w();ok('괜찮아요 → 한 줄로 접힘',!!(await p.$('.mine.duo'))&&(await y('.mine')).reduce((a,b)=>b-a)<70);
- await p.click('#torec');await w();ok('추천은 내 건강 먼저에서',!!(await p.$('#pk .ring'))&&SC.test(await p.$eval('#pk',e=>e.innerText)))},{},V),
+ await p.click('#torec');await w();ok('추천은 컨디션 먼저에서',!!(await p.$('#pk .ring'))&&SC.test(await p.$eval('#pk',e=>e.innerText)))},{},V),
 run('one',async({p,ok})=>{ok('하나만 빠져도 묻는다',/먼저 알레르기를 알려/.test(await p.$eval('.gate',e=>e.innerText)))},{ob:'',p:{...NO,conf:{meds:'none'}}},V),
 ...['food','user','fridge'].map(v=>run('unsure-'+v,async({p,ok,w,T})=>{if(await p.isVisible('#obskip')){await p.click('#obskip');await w()}const t=await T();ok('확인 안내',/먼저 알레르기·복용 약을/.test(t));ok('점수 없음',!SC.test(t));ok('추천 없음',!(await p.$('#pk,.mc,.near')))},{view:v,p:NO,fridge:FR,exp:{on:false,days:2}},V)),
 run('unsure-result',async({p,ok,w,T})=>{if(await p.isVisible('#obskip')){await p.click('#obskip');await w()}

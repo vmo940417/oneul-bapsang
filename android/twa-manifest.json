@@ -27,7 +27,7 @@
   "generatorApp": "bubblewrap-core",
   "signingKey": { "path": "./upload.jks", "alias": "upload" },
   "shortcuts": [
-    { "name": "내 건강 먼저", "shortName": "내 건강 먼저", "url": "https://vmo940417.github.io/oneul-bapsang/index.html#t=user", "chosenIconUrl": "https://vmo940417.github.io/oneul-bapsang/sc-user.png" },
+    { "name": "컨디션 먼저", "shortName": "컨디션 먼저", "url": "https://vmo940417.github.io/oneul-bapsang/index.html#t=user", "chosenIconUrl": "https://vmo940417.github.io/oneul-bapsang/sc-user.png" },
     { "name": "내 냉장고", "shortName": "내 냉장고", "url": "https://vmo940417.github.io/oneul-bapsang/index.html#t=fridge", "chosenIconUrl": "https://vmo940417.github.io/oneul-bapsang/sc-fridge.png" }
   ]
 }

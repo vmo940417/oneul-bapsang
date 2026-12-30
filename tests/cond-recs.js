@@ -1,4 +1,4 @@
-/* 내 건강 먼저 추천: 건강 정보가 먼저, 그다음 고른 컨디션에 도움이 되는 음식인지 모든 조합으로 확인 */
+/* 컨디션 먼저 추천: 건강 정보가 먼저, 그다음 고른 컨디션에 도움이 되는 음식인지 모든 조합으로 확인 */
 require('./env');
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{const h=fs.readFileSync(ROOT+'/index.html','utf8').replace('function recList(all){',"window.__y={MENU,pair,st,COND,BODY,MOOD,recBy,condRecs,helps};\nfunction recList(all){");fs.writeFileSync('zcr.html',h);const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('FAIL js',e.message));await p.goto('file://'+OUT+'/zcr.html');
 const r=await p.evaluate(()=>{const {MENU,pair,st,COND,BODY,MOOD,recBy,condRecs}=__y,o=[],bad=[],few=[],top={};let n=0;const K=[...BODY,...MOOD].map(x=>x[0]),mood=k=>MOOD.some(x=>x[0]===k);
