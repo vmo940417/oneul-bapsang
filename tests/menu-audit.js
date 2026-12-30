@@ -1,9 +1,9 @@
 /* 메뉴 전체 점검: 그림·특성·알레르기·고기 표시가 이름과 맞는지, 이상한 음식이 한 끼로 추천되지 않는지 */
 require('./env');
 const {chromium}=require('playwright'),fs=require('fs');(async()=>{
-const h=fs.readFileSync(ROOT+'/index.html','utf8').replace('function recList(all){',"window.__y={MENU,pair,st,COND,BODY,MOOD,recBy,condRecs,findMenu,get emo(){return emo}};\nfunction recList(all){");fs.writeFileSync('zma.html',h);
+const h=fs.readFileSync(ROOT+'/index.html','utf8').replace('function recList(all){',"window.__y={MENU,pair,st,COND,BODY,MOOD,recBy,condRecs,findMenu,get evalAll(){return evalAll},get pkBase(){return pkBase},get byName(){return byName},get emo(){return emo}};\nfunction recList(all){");fs.writeFileSync('zma.html',h);
 const b=await chromium.launch(),p=await b.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+process.cwd()+'/zma.html');
-const r=await p.evaluate(()=>{const {MENU,pair,st,COND,BODY,MOOD,recBy,condRecs,findMenu,emo}=__y,o=[];
+const r=await p.evaluate(()=>{const {MENU,pair,st,COND,BODY,MOOD,recBy,condRecs,findMenu,emo,evalAll,pkBase,byName}=__y,o=[];
  const rule=(name,sel,ok)=>{const L=MENU.filter(m=>!m.drink&&sel(m)),x=L.filter(m=>!ok(m));o.push([name+' ('+L.length+'종)',L.length>0,x.map(m=>m.n+emo(m))])},n=(re,not)=>m=>re.test(m.n)&&!(not&&not.test(m.n)),A=a=>m=>m.al.includes(a);
  // 그림
  rule('간식은 케이크 그림이 케이크류뿐',m=>m.cat==='간식'&&emo(m)==='🍰',n(/케이크|카스텔라/));
@@ -43,6 +43,10 @@ const r=await p.evaluate(()=>{const {MENU,pair,st,COND,BODY,MOOD,recBy,condRecs,
  // 이름을 합친 메뉴도 검색된다
  for(const [q,w] of [['닭도리탕','닭볶음탕'],['자장밥','짜장밥'],['북어국','북엇국'],['삼겹살구이','삼겹살'],['소세지빵','소시지빵'],['모밀국수','메밀소바']]){const f=findMenu(q);o.push([q+' → '+w,true,f&&f.m.n===w?[]:[f?f.m.n:'없음']])}
  const dup=MENU.map(m=>m.n).filter((x,i,a)=>a.indexOf(x)!==i);o.push(['같은 이름 없음',true,dup]);
+ o.push(['검색 전용 음식은 추천·분류 목록에 없음',true,[...evalAll().filter(e=>e.m.so).map(e=>e.m.n),...pkBase('cat','회').filter(m=>m.so).map(m=>m.n)]]);
+ o.push(['술상 음식이 이름 그대로 검색됨',true,['치라시즈시','보쌈 / 수육','연어회','굴라시','쭈꾸미볶음'].filter(q=>(findMenu(q)||{}).how!=='exact')]);
+ o.push(['넓은 낱말은 새 음식 하나로 판정하지 않음',true,['갈비','튀김','두부','치즈','오징어','묵은지','녹차'].filter(q=>(findMenu(q)||{m:{}}).m.so)]);
+ o.push(['이름 겹침으로 잘못된 표시 없음',true,[['브라우니','raw'],['립아이 스테이크','cold'],['브레사올라 루콜라','caf']].filter(([n,k])=>byName(n)[k]).map(x=>x.join(' '))]);
  return o});
 for(const [nm,has,x] of r)console.log((has&&!x.length?'ok ':'FAIL ')+nm+' '+x.slice(0,15).join(', '));
 console.log((er.length?'FAIL ':'ok ')+'오류 없음 '+er.join());await b.close()})()

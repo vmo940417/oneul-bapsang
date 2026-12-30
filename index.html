@@ -664,23 +664,24 @@ const ALIAS={'후라이드치킨':['치킨','프라이드치킨','후라이드']
  '계란죽':['달걀죽'],'계란찜':['달걀찜'],'청국장 정식':['청국장'],'장어덮밥':['장어'],'숙성 치즈 플래터':['치즈 플래터'],
  '닭가슴살 현미 도시락':['도시락'],'시금치·케일 샐러드':['시금치 샐러드','케일 샐러드'],'북엇국':['북어국'],'메밀소바':['모밀국수'],'야채죽':['채소죽']};
 const nrm=s=>s.toLowerCase().replace(/[\s·.,()]/g,'');
+const XA=new Set();   // 술상 목록에서 더한 별칭: 정확히 같을 때만 찾는다
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-0xAC00;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
 const mNames=m=>[m.n,...(ALIAS[m.n]||[])].map(nrm);
 function oneEdit(a,b){if(a===b||Math.abs(a.length-b.length)>1)return a===b;if(a.length>b.length)[a,b]=[b,a];
   let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]!==b[j]){if(++d>1)return false;if(a.length===b.length)i++;j++}else{i++;j++}}
   return d+(b.length-j)<=1}
-function findMenu(q0,pool=MENU,minTypo=3){const q=nrm(q0);if(!q)return null;
+function findMenu(q0,pool=MENU,minTypo=3){if(q0.includes(' / '))q0=q0.split(' / ')[0];const q=nrm(q0);if(!q)return null;
   let m=pool.find(x=>mNames(x).includes(q));if(m)return {m,how:'exact'};
   if(/^[ㄱ-ㅎ]+$/.test(q)){m=pool.find(x=>mNames(x).some(n=>cho(n).startsWith(q)));if(m)return {m,how:'cho'}}
   const own=pool===MENU&&(ALCN.test(q)||ONLY.test(q)||EXD.some(([re])=>re.test(q0.trim())||re.test(q)));if(own)return null;
-  if(q.length>=2){m=pool.find(x=>mNames(x).some(n=>n.startsWith(q)))||pool.find(x=>mNames(x).some(n=>n.includes(q)));if(m)return {m,how:'part'}}
+  if(q.length>=2){const nm=x=>x.so?[]:mNames(x).filter(n=>!XA.has(n));m=pool.find(x=>nm(x).some(n=>n.startsWith(q)))||pool.find(x=>nm(x).some(n=>n.includes(q)));if(m)return {m,how:'part'}}
   if(pool!==MENU){m=pool.find(x=>mNames(x).some(n=>n.length>=3&&q.includes(n)));if(m)return {m,how:'part'}}
   else{const f=inferMenu(q0.trim());if(f.base)return null;   // 등록 메뉴로 끝나는 이름은 재료를 더해 따로 판정
     pool=pool.filter(x=>f.al.every(a=>x.al.includes(a))&&!!f.meat<=!!x.meat)}
   // 오타 허용: 이름 속 재료·요리 키워드(연어↔장어 등)가 바뀌는 경우는 오타로 보지 않는다
   const kws=KW.flatMap(k=>k[0]).filter(w=>w.length>=2&&q.includes(w));
-  if(q.length>=minTypo){m=pool.find(x=>mNames(x).some(n=>n.length>=3&&(minTypo===4||n.slice(-1)===q.slice(-1)||n.length>=4)&&oneEdit(q,n)&&kws.every(w=>n.includes(w))));if(m)return {m,how:'typo'}}
+  if(q.length>=minTypo){m=pool.find(x=>!x.so&&mNames(x).filter(n=>!XA.has(n)).some(n=>n.length>=3&&(minTypo===4||n.slice(-1)===q.slice(-1)||n.length>=4)&&oneEdit(q,n)&&kws.every(w=>n.includes(w))));if(m)return {m,how:'typo'}}
   return null}
 // 키워드 → [단어들, 특성, 알레르기, 분류]
 const KW=[
@@ -1746,6 +1747,870 @@ function nuTags(m){const N=m.nu;if(m.drink)return m;
    if(['요리','구이','반찬'].includes(cat)&&N.pro<10)m.side=1;
    if(al)ALIAS[n]=al.split(',');add.push(m)}
  MENU.push(...add);MENU.forEach(rxTags);MENU.forEach(fixTags);MENU.forEach(nuTags)}
+/* 오늘술상에 있는 음식을 밥상에서도 검색·판정할 수 있게 더한 목록. 이름|분류|특성|알레르기|별칭
+   영양 수치가 없어 흔히 쓰는 재료로 추정한 값이라 so(검색 전용)로 표시하고 추천 목록에는 올리지 않는다 */
+const SRAW=`소갈비 구이 (양념)|구이|meat pro3 pu2 fat2 na2 su2|대두,밀|양념갈비,LA갈비
+돼지갈비 (양념)|구이|meat pro3 pu2 fat2 na2 su2|대두,밀|양념돼지갈비
+양념치킨|요리|meat pro3 pu2 fat2 na2 oil3 su2 sp2|밀,대두,땅콩|
+광어회|회|raw3 rs meat pu2 iod2|생선|히라메 사시미,흰살 생선회,우럭회,모듬회
+장어구이 (양념)|구이|meat pro3 pu2 om na1 su2 fat3|대두,밀|우나기,민물장어
+대게찜|요리|meat pro2 pu3 iod2 na3|갑각류|털게
+홍어삼합|요리|raw3 rs meat pu2 iod2 pro3 fat2 na3|생선,대두|삼합
+순대국밥|국물|meat pro3 pu3 fat2 na3 warm hyd|대두,밀|돼지국밥
+찜닭|요리|meat pro3 pu2 fat1 na2 su2|대두,밀|안동찜닭
+육전|요리|meat pro3 pu2 fat2 na2 oil3|달걀,밀|
+산낙지|회|raw3 rs meat pu2 iod2||낙지탕탕이,탕탕이
+닭발|요리|meat pro3 pu2 fat1 na3 sp2|대두,밀|불닭발,무뼈닭발
+오징어숙회|회|meat pro2 pu3 iod2 na2||데친 문어
+간장치킨|요리|meat pro3 pu2 fat2 na2 oil3 su2|밀,대두|
+곰장어구이|구이|meat pro3 pu2 om na1 fat3 sp2|생선,대두|꼼장어,먹장어
+한우 구이|구이|meat pro3 pu2 fat3 na2||꽃등심,안창살,갈비살
+목살 구이|구이|meat pro3 pu2 fat2 na2||항정살,가브리살
+어묵꼬치|요리|meat pro3 pu2 om na3|생선,밀|꼬치어묵
+소갈비 구이 (소금)|구이|meat pro3 pu2 fat2 na2||생갈비,소금구이 갈비,생소갈비
+돼지갈비 (소금)|구이|meat pro3 pu2 fat2 na2||생돼지갈비,소금 돼지갈비
+고추장 삼겹살|구이|meat pro3 pu2 fat3 na2 sp2|대두|고추장 삼겹,매운 삼겹살,양념 삼겹살
+된장 삼겹살|구이|meat pro3 pu2 fat3 na2|대두|된장 숙성 삼겹살,된장 삼겹
+소불고기 (고추장)|구이|meat pro3 pu2 fat2 na2 su2 sp2|대두,밀|매운 불고기,고추장 소불고기
+간장 제육볶음|요리|meat pro3 pu2 fat2 na2 su2|대두,밀|간장 제육,간장 돼지불고기
+닭갈비 (간장)|요리|meat pro3 pu2 fat1 na2 su2|대두,밀|간장 닭갈비
+닭갈비 (소금구이)|구이|meat pro3 pu2 fat1 na2||소금 닭갈비,숯불 닭갈비,닭 소금구이
+장어구이 (소금)|구이|meat pro3 pu2 om na1 fat3|생선|소금 장어,장어 소금구이,민물장어 소금구이
+장어구이 (고추장)|구이|meat pro3 pu2 om na1 fat3 sp2 su2|생선,대두,밀|고추장 장어,매운 장어구이
+오징어볶음 (고추장)|요리|meat pro2 pu3 iod2 na2 sp2 su2|대두|오삼불고기
+오징어 버터구이 (간장버터)|구이|meat pro2 pu3 iod2 na2 fat3|대두,밀,우유|버터오징어,오징어 버터구이,버터구이 오징어
+낙지 연포탕 (맑은탕)|국물|meat pro2 pu3 iod2 na3 warm hyd||낙지 맑은탕
+닭백숙 (맑은 국물)|국물|meat pro3 pu2 fat1 na3 warm hyd||한방 백숙
+돼지고기 김치찜|요리|meat pro3 pu2 fat3 na3 sp2|대두,생선|묵은지 김치찜,묵은지찜
+고추장찌개 (돼지고기)|국물|meat pro3 pu2 fat2 na3 sp2 warm hyd|대두|돼지 고추장찌개
+고등어조림 (무·간장)|요리|meat pro3 pu2 om na3 su2|생선,대두|고등어 무조림,간장 고등어조림
+고등어 김치조림|요리|meat pro3 pu2 om na3 sp2|생선,대두,갑각류|고등어 김치찜,김치 고등어조림
+양념게장|요리|raw3 rs meat pu2 iod2 sp2 na3 su2|갑각류,대두,생선|매운 게장,양념꽃게
+간장 새우장|요리|raw3 rs meat pu2 iod2 na3 su2|갑각류,대두,밀|
+마늘치킨 (간장마늘)|요리|meat pro3 pu2 fat3 na2 oil3 su2|밀,대두|마늘치킨,갈릭치킨,마늘 간장치킨
+파닭 (파채·겨자소스)|요리|meat pro3 pu2 fat2 na2 oil3 sp2|밀,대두|파채 치킨,파닭치킨
+궁중떡볶이 (간장)|요리|meat pro3 pu2 fat2 na2 su2|밀,대두|간장 떡볶이,궁중 떡볶이
+로제 떡볶이|요리|sp2 su2 na3 fat3|밀,우유,대두|크림 떡볶이
+두부조림 (간장)|반찬|na3 light|대두|간장 두부조림
+더덕구이 (고추장)|구이|na1 light sp2 su2|대두,밀|고추장 더덕
+비빔냉면 (고추장·새콤)|면|sp2 su2 cold|메밀,대두,밀,달걀,생선|함흥냉면
+불족발 (매운 양념)|요리|meat pro3 pu2 fat3 na3 sp2|대두,밀|불족발,매운 족발
+황태구이 (고추장)|구이|meat pro3 pu2 om na1 sp2 su2|생선,대두,밀|북어구이,고추장 황태
+국물 닭발|국물|meat pro3 pu2 fat1 na3 sp2 warm hyd|대두,밀|
+숯불 닭발 (직화)|구이|meat pro3 pu2 fat1 na2 sp2|대두|직화 닭발,숯불닭발
+고등어구이 (양념)|구이|meat pro3 pu2 om na1 sp2 su2|생선,대두|양념 고등어구이
+삼치구이 (소금)|구이|meat pro3 pu2 om na1|생선|삼치 소금구이
+삼치구이 (간장양념)|구이|meat pro3 pu2 om na1 su2|생선,대두,밀|삼치 간장구이
+꼼장어 소금구이|구이|meat pro3 pu2 om na1|생선|곰장어 소금구이
+오징어초무침|요리|meat pro2 pu3 iod2 na2 sp2 su2 acid1|대두|오징어 회무침
+냉채족발 (겨자소스)|요리|meat pro3 pu2 fat2 na2 cold su2|대두,밀|냉채 족발
+어복쟁반|국물|meat pro3 pu3 fat2 na3 warm hyd iod2|밀,대두,달걀,갑각류,생선|
+조개탕 (백합탕)|국물|meat pro2 pu3 iod2 na3 warm hyd|조개류|백합탕
+닭똥집볶음 (소금·마늘)|요리|meat pro3 pu3 fat2 na2|대두|
+닭똥집볶음 (고추장)|요리|meat pro3 pu3 fat2 na2 sp2|대두|양념 똥집
+오돌뼈 (주먹밥)|밥|meat pro3 pu2 fat3 na2 sp2|대두,밀|오돌뼈
+쭈꾸미 삼겹살 (쭈삼)|구이|meat pro3 pu3 fat3 na2 iod2 sp2|대두,밀|쭈삼,쭈삼불고기,쭈꾸미삼겹살
+편육|요리|meat pro3 pu3 fat3 na2|갑각류|
+머리고기|요리|meat pro3 pu3 fat3 na2||돼지머리고기
+북경오리|요리|meat pro3 pu2 fat3 na2 oil3 su2|밀,대두|베이징덕,카오야
+딤섬|요리|meat pro3 pu2 fat2 na3|밀,대두,조개류|
+불도장|국물|meat pro3 pu3 fat3 na3 iod2 warm hyd|갑각류,조개류,생선,대두,밀,견과류|
+칠리새우|요리|meat pro2 pu3 iod2 na2 oil3 fat2 su2 sp2|갑각류,밀,달걀,대두|
+크림새우|요리|meat pro2 pu3 iod2 na2 oil3 fat3 su2|갑각류,밀,달걀,우유,대두|마요새우
+꿔바로우|요리|meat pro3 pu2 fat2 na2 oil3 su2|밀,대두,달걀|찹쌀탕수육
+유린기|요리|meat pro3 pu2 fat2 na2 oil3 su2|밀,대두,달걀|
+라즈지|요리|meat pro3 pu2 fat2 na3 oil3 sp2|대두,밀,땅콩|라쯔지,사천 매운 닭튀김
+마라샹궈|요리|meat pro3 pu3 fat3 na3 iod2 oil3 sp2|대두,밀,갑각류,조개류,땅콩,생선|
+양꼬치|구이|meat pro3 pu2 fat3 na2||쯔란 양꼬치,양고기 꼬치
+샤오롱바오|요리|meat pro3 pu2 fat2 na3|밀,대두,조개류|소룡포
+슈마이|요리|meat pro3 pu2 fat2 na3|밀,대두,갑각류,달걀|샤오마이
+춘권|요리|meat pro3 pu2 fat2 na2 oil3|밀,대두,갑각류|스프링롤,중국식 춘권
+우육면|면|meat pro3 pu2 fat2 na3 warm hyd|밀,대두,달걀|대만 우육면
+어향가지|요리|na3 light oil3 fat2 sp2|대두,밀,조개류,생선|위샹치에즈
+토마토 달걀볶음|요리|na1 light su2|달걀,대두|토마토계란볶음,시홍스차오지단
+오향장육|요리|meat pro3 pu2 fat2 na3|대두,밀|
+해파리냉채|샐러드|na1 light cold su2|대두,밀|
+궁보계정|요리|meat pro3 pu2 fat1 na2 sp2 su2|땅콩,대두,밀|꿍바오지딩,궁보치킨
+회과육|요리|meat pro3 pu2 fat3 na3 sp2|대두,밀|후이궈러우
+산라탕|국물|na3 light sp2 warm hyd acid1|달걀,대두,밀,갑각류|쑤안라탕
+탕추위|요리|meat pro3 pu2 fat2 na2 oil3 su2|밀,대두,달걀|탕수생선,생선탕수
+광둥식 생선찜|요리|meat pro3 pu2 om na1|생선,대두,밀|청증생선,생선찜 중식,우럭찜
+차샤오|구이|meat pro3 pu2 fat3 na2 su2|대두,밀|차슈 바베큐,중국식 바비큐,차사오
+해삼 요리|요리|meat pro2 pu3 iod2 na2 fat3|대두,조개류,밀|홍소해삼
+전복 굴소스볶음|요리|meat pro2 pu3 iod2 na2|조개류,대두,밀,생선|전복 굴소스
+소고기 굴소스볶음|요리|meat pro3 pu2 fat2 na2|대두,밀,조개류|굴소스 소고기,우육 굴소스
+차우멘|면|meat pro3 pu2 fat2 na3|밀,대두,조개류,달걀|중식 볶음면,초면
+수자육|국물|meat pro3 pu3 fat2 na3 warm hyd|밀|수자어,쉐이주위,수주육
+량피|면|na1 light sp2 cold su2|밀,땅콩,대두|중국 냉피,량피 비빔
+피단두부|반찬|na3 light|달걀,대두|송화단
+계란탕|국물|na3 light warm hyd|달걀|중국식 계란국
+마늘 깐풍두부|요리|na3 light oil3 fat2 sp2|대두,밀,땅콩|깐풍두부
+마라룽샤 (매운 가재)|요리|meat pro2 pu3 iod2 na3 sp2 fat3|갑각류,대두,땅콩|마라롱샤,마라 가재,麻辣小龙虾
+쯔란 양갈비|구이|meat pro3 pu2 fat3 na2||쯔란 양고기,즈란 양갈비
+쑤이주위 (매운 생선탕)|국물|meat pro3 pu2 om na3 sp2 warm hyd fat3|생선,대두,밀|수주어,水煮鱼
+하가우 (새우딤섬)|요리|meat pro2 pu3 iod2 na2|갑각류,밀,대두|새우 딤섬,하교,虾饺
+차슈바오|요리|meat pro3 pu2 fat2 na2 su2|밀,대두,조개류|차사오빠오,叉烧包
+XO장 새우볶음|요리|meat pro2 pu3 iod2 na3 sp2|갑각류,조개류,생선,대두,밀|XO 새우,XO소스 새우
+백절계 (바이체지)|요리|meat pro3 pu2 fat1 na2|대두|바이체지,광둥식 삶은 닭,白切鸡
+피단 수육죽|죽|meat pro3 pu2 fat2 na3|달걀|피단죽,중국식 죽,皮蛋瘦肉粥
+꽃게 생강파볶음|요리|meat pro2 pu3 iod2 na2|갑각류,대두,조개류|게 생강볶음,차오셰
+지삼선|요리|na1 light oil3 fat2 su2|대두,밀|띠싼씨엔,地三鲜
+홍샤오위 (생선 간장조림)|요리|meat pro3 pu2 om na3 su2|생선,대두,밀|홍소어,红烧鱼
+서호초어|요리|meat pro3 pu2 om na1 su2 acid1|생선,대두,밀|西湖醋鱼,서호 생선
+어향육사|요리|meat pro3 pu2 fat2 na3 sp2 su2|대두,밀,생선|위샹러우쓰,鱼香肉丝
+탕수 갈비|요리|meat pro3 pu2 fat2 na2 oil3 su2|밀,대두|탕추 갈비,糖醋排骨
+쏸차이위 (절인배추 생선탕)|국물|meat pro3 pu2 om na3 sp2 warm hyd acid1|생선,대두,밀|산채어,酸菜鱼
+마장면 (참깨소스면)|면|fat3 na3|밀,땅콩,견과류,대두|즈마장면,芝麻酱面
+완탕면|면|meat pro3 pu2 fat2 na3 warm hyd|밀,갑각류,달걀,대두|훈툰면,云吞面
+공심채 마늘볶음|요리|na3 light|대두,조개류|모닝글로리 볶음,空心菜
+경장육사|요리|meat pro3 pu2 fat2 na3 su2|대두,밀|징장러우쓰,京酱肉丝
+사자두 (고기완자찜)|요리|meat pro3 pu2 fat3 na3|밀,달걀,대두|스쯔터우,狮子头
+산니바이러우 (마늘소스 수육)|요리|meat pro3 pu2 fat3 na2|대두|마늘소스 수육,蒜泥白肉
+충칭 소면|면|meat pro3 pu2 fat3 na3 sp2|밀,땅콩,대두|충칭 국수,重庆小面
+궁보 새우|요리|meat pro2 pu3 iod2 na2 sp2 su2|갑각류,땅콩,대두,밀|꿍바오 새우,宫保虾
+게살 두부 (셰펀더우푸)|요리|meat pro2 pu3 iod2 na3|갑각류,대두,달걀|게살두부,蟹粉豆腐
+샤오러우 (광둥식 바삭 삼겹)|요리|meat pro3 pu2 fat3 na2 oil3|대두,밀|씨우욕,烧肉,바삭 통삼겹
+파이황과 (오이무침)|반찬|na3 light|대두,땅콩|중국식 오이무침,拍黄瓜
+마라반 (비빔 마라)|면|sp2 na3|밀,땅콩,대두|마라반
+바지락볶음 (차오가리)|요리|meat pro2 pu3 iod2 na3 sp2|조개류,대두|차오가리,바지락볶음
+어향가지튀김|요리|na1 light oil3 fat2 sp2 su2|대두,밀,생선|
+쯔란가지튀김|요리|na1 light oil3 fat2 sp2|밀|
+건두부무침 (량반간쓰)|반찬|na3 light|대두|량반간쓰,건두부무침,건두부
+사천 탕수육 (매운맛)|요리|meat pro3 pu2 fat2 na2 oil3 su2 sp2|밀,대두,달걀|사천탕수육
+목화솜 탕수육|요리|meat pro3 pu2 fat2 na2 oil3 su2|밀,대두,달걀|
+사천 깐풍기|요리|meat pro3 pu2 fat2 na2 oil3 su2 sp2|밀,대두,달걀|
+얼큰 짬뽕탕|국물|meat pro2 pu3 iod2 na3 sp2 warm hyd|갑각류,조개류,밀,대두|짬뽕탕
+꽃빵 & 연유튀김|간식|oil3 fat2 su2|밀,우유|연유튀김
+초밥 (스시)|밥|raw3 rs meat pu2 iod2 su2|생선,대두,갑각류,달걀,밀|sushi
+참치회 (도로)|회|raw3 rs meat pu2 iod2 merc2 fat3|생선|오도로
+연어회|회|raw3 rs meat pu2 iod2|생선|
+덴푸라 (튀김)|요리|oil3 fat2 meat pro2 pu3 iod2 na2|밀,달걀,갑각류,생선|덴뿌라
+야키토리 (타레)|구이|meat pro3 pu2 fat1 na2 su2|대두,밀|
+돈코츠 라멘|면|meat pro3 pu2 fat3 na3 warm hyd|밀,대두,달걀|돈코츠
+스키야키|국물|meat pro3 pu2 fat2 na3 su2 warm hyd raw1|대두,달걀,밀|스끼야끼
+아게다시 도후|요리|na1 light oil3 fat2|대두,밀,생선|아게다시
+사바 시오야키|구이|meat pro3 pu2 om na3|생선|시오야키,고등어 소금구이
+규동|밥|meat pro3 pu2 fat2 na2 su2|대두,밀|소고기덮밥,규동 덮밥
+오야코동|밥|meat pro3 pu2 fat1 na2 su2|달걀,대두,밀|닭고기 달걀덮밥
+가츠동|밥|meat pro3 pu2 fat2 na2 oil3 su2 big|밀,달걀,대두,우유|돈카츠덮밥,돈부리
+카이센동|밥|raw3 rs meat pu2 iod2 su2|생선,갑각류,달걀,대두|해산물덮밥,지라시스시
+우나동|밥|meat pro3 pu2 om na1 su2 fat3|생선,대두,밀|히츠마부시,우나쥬
+가라아게|요리|meat pro3 pu2 fat2 na2 oil3|밀,대두,달걀|일본식 닭튀김,치킨 가라아게
+오코노미야키|요리|meat pro2 pu3 iod2 na3 oil3 fat2|밀,달걀,갑각류,대두,생선|
+타코야키|간식|meat pro2 pu3 iod2 na3 oil3 fat2|밀,달걀,갑각류,대두,생선|
+소바|면|na1 light cold|메밀,대두,밀,생선|자루소바,판모밀
+야키소바|면|meat pro3 pu2 fat2 na3 su2|밀,대두,조개류|
+야키토리 (소금)|구이|meat pro3 pu2 fat1 na3||시오 야키토리,닭꼬치 소금,네기마
+츠쿠네|구이|meat pro3 pu2 fat1 na2 su2|밀,대두,달걀|닭고기 완자 꼬치
+쿠시카츠|요리|meat pro3 pu2 fat2 na2 oil3|밀,달걀,대두|쿠시아게
+에다마메|반찬|na3 light|대두|풋콩
+히야얏코|반찬|na1 light cold|대두,생선|냉두부
+자완무시|요리|na3 light|달걀,갑각류,생선,대두|일본식 달걀찜
+고등어 미소니|요리|meat pro3 pu2 om na3 su2|생선,대두|사바미소,고등어 된장조림
+방어 데리야키|구이|meat pro3 pu2 om na1 su2 merc2|생선,대두,밀|부리 데리야키,데리야키 생선
+은대구 미소구이|구이|meat pro3 pu2 om na1 su2 fat3|생선,대두|긴다라,은대구 사이쿄야키
+니쿠자가|요리|meat pro3 pu2 fat2 na2 su2|대두,밀|일본식 소고기감자조림
+카츠카레|밥|meat pro3 pu2 fat2 na2 oil3 su2 big|밀,우유,대두,달걀|돈카츠 카레
+쇼유 라멘|면|meat pro3 pu2 fat2 na3 warm hyd|밀,대두,달걀,생선|간장 라멘
+미소 라멘|면|meat pro3 pu2 fat3 na3 warm hyd|밀,대두,달걀|된장 라멘
+방어회|회|raw3 rs meat pu2 iod2 merc2 fat3|생선|히라마사,부리 사시미,잿방어
+성게알 (우니)|회|raw3 rs meat pu2 iod2 fat3||
+연어알 (이쿠라)|반찬|raw3 rs meat pu2 iod2 na3|생선,대두|이쿠라
+다마고야키|반찬|na1 light su2|달걀,생선,대두|일본식 달걀말이
+아부리 초밥|밥|raw3 rs meat pu2 iod2 fat3|생선,대두,밀,달걀,우유|불초밥,아부리,토치 초밥
+에비후라이|요리|oil3 fat2 meat pro2 pu3 iod2 na2|갑각류,밀,달걀|새우 프라이
+야키니쿠|구이|meat pro3 pu2 fat3 na2 su2|대두,밀|일본식 고기구이,와규 구이
+명란구이|반찬|meat pro3 pu2 om na3|생선|멘타이코,명란젓
+시샤모구이|구이|meat pro3 pu2 om na3|생선|열빙어,시샤모
+이카야키|구이|meat pro2 pu3 iod2 na3 su2|대두,밀|오징어구이,일본식 오징어구이
+요세나베|국물|meat pro3 pu3 om na3 iod2 warm hyd|생선,갑각류,조개류,대두|해물나베
+시오 라멘|면|meat pro3 pu2 fat2 na3 warm hyd|밀,달걀,생선|소금 라멘
+츠케멘|면|meat pro3 pu2 fat3 na3|밀,대두,달걀,생선|쯔케멘,찍어먹는 라멘
+텐동|밥|oil3 fat2 meat pro2 pu3 iod2 na2 su2 big|갑각류,생선,달걀,밀,대두|튀김덮밥,천동
+텐자루 소바|면|oil3 fat2 meat pro2 pu3 iod2 na2 cold|메밀,갑각류,생선,달걀,밀,대두|냉소바 튀김
+키츠네 우동|면|warm hyd na3 light su2|밀,대두,생선|유부우동,여우우동
+카레 우동|면|meat pro3 pu2 fat2 na3 warm hyd|밀,대두,우유,생선|커리 우동
+모츠나베|국물|meat pu3 fat3 warm hyd na3|대두,밀|곱창전골 (일본식),모쓰나베
+창코나베|국물|meat pro3 pu3 fat2 na3 iod2 warm hyd|생선,갑각류,대두,밀|스모 전골,찬코나베
+가쓰오 다타키|회|raw3 rs meat pu2 iod2 merc2|생선,대두,밀|가다랑어 다타키,가쓰오 타타키
+고마사바|회|raw3 rs meat pu2 iod2|생선,대두,땅콩|참깨 고등어회
+사바즈시 (고등어 봉초밥)|밥|meat pro3 pu2 om na1 raw3 rs iod2 su2|생선|고등어초밥,사바스시,보우즈시
+데마키 (손말이 초밥)|밥|raw3 rs meat pu2 iod2|생선,대두,갑각류,달걀|손말이 김밥,테마키
+치라시즈시|밥|raw3 rs meat pu2 iod2 su2|생선,갑각류,달걀,대두,밀|치라시 덮밥
+오차즈케|밥|na3 light warm hyd|생선,대두,밀|녹차 말이밥,오차즈께
+규탄 구이 (소혀)|구이|meat pro3 pu2 fat3 na2||우설구이,규탄
+와규 철판구이|구이|meat pro3 pu2 fat3 na2||텟판야키,철판 스테이크
+몬자야키|요리|meat pro3 pu3 fat2 na3 iod2 oil3|밀,갑각류,대두,생선|몬쟈야끼
+야키교자|요리|meat pro3 pu2 fat2 na2 oil3|밀,대두|일본식 군만두
+아지 후라이 (전갱이튀김)|요리|meat pro3 pu2 om na1 oil3 fat2|생선,밀,달걀|전갱이 튀김,아지프라이
+가키 후라이 (굴튀김)|요리|meat pro2 pu3 iod2 na2 oil3 fat2|조개류,밀,달걀|굴튀김,카키후라이
+연어 데리야키|구이|meat pro3 pu2 om na1 su2|생선,대두,밀|사케 데리야키
+치킨 난반|요리|meat pro3 pu2 fat3 na2 oil3 su2 acid1|밀,대두,달걀,우유|난반 치킨,토리난반
+사케카스즈케 (술지게미 생선구이)|구이|meat pro3 pu2 om na3 su2|생선,대두|카스즈케,술지게미 구이
+호루몬야키|구이|meat pu3 fat2 sp2|대두,밀|일본식 곱창구이,호르몬야키
+도테니 (소힘줄 된장조림)|요리|meat pu3 fat2 su2 na3|대두|도테야키,소힘줄 미소조림
+부타노 가쿠니|요리|meat pro3 pu2 fat3 na2 su2|대두,밀|일본식 돼지조림,가쿠니
+낫토 밥|밥|na3 light|대두|낫또
+타이메시 (도미솥밥)|밥|meat pro3 pu2 om na1|생선,대두,밀|도미솥밥,도미밥
+연어 타다끼|회|raw3 rs meat pu2 iod2|생선,대두|연어타다키
+연어 뱃살 사시미|회|raw3 rs meat pu2 iod2 fat3|생선|연어뱃살
+메로구이 (데리야키)|구이|meat pro3 pu2 om na1 su2 fat3 merc2|생선,대두,밀|메로 데리야키
+메로구이 (소금)|구이|meat pro3 pu2 om na1 fat3 merc2|생선|메로 소금구이
+닭껍질 꼬치|구이|meat pro3 pu2 fat3 na2||토리카와
+토마토 삼겹말이 꼬치|구이|meat pro3 pu2 fat3 na2||토마토 베이컨말이
+염통 꼬치|구이|meat pro3 pu3 fat2 na2||닭염통
+나가사키 짬뽕|면|meat pro3 pu3 fat2 na3 iod2 warm hyd|밀,갑각류,조개류,대두|백짬뽕
+간장새우 초밥|밥|raw3 rs meat pu2 iod2 su2 na3|갑각류,생선,대두,밀|
+소고기 불초밥|밥|meat pro3 pu2 fat3 na2 raw3 rs iod2|대두,밀|소고기초밥
+해물 야키우동 (간장)|면|meat pro2 pu3 iod2 na3|밀,갑각류,조개류,대두,생선|야끼우동
+해물 야키우동 (매운맛)|면|meat pro2 pu3 iod2 na3 sp2|밀,갑각류,조개류,대두,생선|매운 야키우동
+바지락 술찜 (아사리 사카무시)|국물|meat pro2 pu3 iod2 na3 warm hyd|조개류|바지락술찜,아사리 사카무시
+치킨 가라아게 (마요)|요리|meat pro3 pu2 fat3 na2 oil3|밀,대두,달걀,우유|가라아게 마요
+문어 가라아게|요리|meat pro2 pu3 iod2 na2 oil3 fat2|밀|타코 가라아게,문어튀김
+오징어 가라아게|요리|meat pro2 pu3 iod2 na2 oil3 fat2|밀|이카 가라아게
+연어 육회 (사케 윳케)|회|raw3 rs meat pu2 iod2 su2|생선,대두,달걀,견과류|사케 윳케,연어육회
+립아이 스테이크|구이|meat pro3 pu2 fat3 na2 big||립아이,등심 스테이크,티본,steak
+양갈비 구이|구이|meat pro3 pu2 fat3 na2||램찹
+바비큐 립|구이|meat pro3 pu2 fat3 na3 su2|대두,밀|폭립,바베큐
+로스트 치킨|구이|meat pro3 pu2 fat1 na3||오븐 치킨
+오리 가슴살 구이|구이|meat pro3 pu2 fat3 na2||오리구이,마그레
+토마토 파스타|면|na1 light su2 acid1|밀,우유|토마토 스파게티
+까르보나라|면|meat pro3 pu2 fat3 na3|밀,달걀,우유|크림 파스타,크림 스파게티,알프레도
+마르게리타 피자|야식|fat2 na2 ph2 tyr1 acid1|밀,우유|피맥,마르게리타
+페퍼로니 피자|야식|fat3 na3 ph2 tyr1 meat|밀,우유|페퍼로니
+버섯 리조또|밥|fat2 na2 ph2 tyr1 light|우유|트러플 리조또
+생굴|회|raw3 rs meat pu2 iod2|조개류|석화,oyster
+랍스터 버터구이|구이|meat pro2 pu3 iod2 na2 fat3|갑각류,우유|랍스타,바닷가재
+흰살생선 구이 (레몬)|구이|meat pro3 pu2 om na1|생선,우유|농어구이,도미구이,생선 스테이크
+연어 스테이크|구이|meat pro3 pu2 om na1 fat3|생선|
+샤퀴테리 (하몽·살라미)|요리|meat tyr1 na3 ph2 fat3 raw1|우유|살라미,햄 플래터
+염소치즈 샐러드|샐러드|fat2 na2 ph2 tyr1 light|우유|셰브르
+숙성 하드치즈 (파르미지아노·콩테)|간식|fat2 na3 ph2 tyr2|우유|파마산,콩테,체다
+블루치즈|간식|fat3 na3 ph2 tyr2|우유|로크포르,스틸턴
+푸아그라|요리|meat pu3 fat3||푸와그라,foie gras
+훈제연어|요리|raw3 rs meat pu2 iod2 na3|생선|스모크 연어
+봉골레 파스타|면|meat pro2 pu3 iod2 na3|밀,조개류|봉골레
+알리오 올리오|면|na3 light|밀,생선|오일 파스타
+라자냐|요리|meat pro3 pu2 fat2 na3 ph2 tyr1|밀,우유,달걀|
+뇨끼|요리|fat2 na2 ph2 tyr1 light|밀,우유,달걀|크림 뇨끼,트러플 크림 뇨끼
+파에야|밥|meat pro2 pu3 iod2 na3|갑각류,조개류,생선|해산물 빠에야
+비프 부르기뇽|국물|meat pro3 pu2 fat3 na3 warm hyd|밀,우유|뵈프 부르기뇽,소고기 와인찜
+피시 앤 칩스|요리|meat pro3 pu2 om na1 oil3 fat2 big|생선,밀,달걀|피쉬앤칩스
+슈니첼|요리|meat pro3 pu2 fat2 na2 oil3 big|밀,달걀,우유|비너 슈니첼,돈가스 슈니첼
+홍합 화이트와인찜|국물|meat pro2 pu3 iod2 na3 warm hyd|조개류,우유|물 마리니에르,홍합찜,벨기에 홍합
+카프레제|샐러드|fat2 na2 ph2 tyr1 light|우유|카프레제 샐러드
+부라타 샐러드|샐러드|fat3 na2 ph2 tyr1 light|우유|부라타
+치즈 퐁듀|요리|fat3 na3 ph2 tyr1|우유,밀|퐁듀
+키슈|요리|fat3 na2 ph2 tyr1|밀,달걀,우유|키쉬
+스테이크 타르타르|요리|meat pro3 pu2 fat2 na2 raw3 rs iod2|달걀,대두,생선|비프 타르타르
+코코뱅|요리|meat pro3 pu2 fat3 na3|밀,우유|닭고기 와인찜,꼬꼬뱅
+오소부코|요리|meat pro3 pu2 fat3 na3|밀,우유|송아지 정강이찜
+포크 벨리 로스트|구이|meat pro3 pu2 fat3 na2||통삼겹 오븐구이,오븐 삼겹살
+로스트비프|구이|meat pro3 pu2 fat2 na2|우유|
+양송이 수프|국물|na3 light fat3 warm hyd|우유,밀|크림수프,버섯 수프
+클램 차우더|국물|meat pro2 pu3 iod2 na3 fat3 warm hyd|조개류,우유,밀|조개 차우더
+세비체|샐러드|raw3 rs meat pu3 iod2 acid1 cold pro2 na2|생선,갑각류|
+타코|요리|meat pro3 pu2 fat2 na2 sp2|밀,우유|멕시칸 타코,부리또
+클럽 샌드위치|간식|meat pro3 pu2 fat1 na3|밀,달걀,우유|
+에그 베네딕트|요리|meat pro3 pu2 fat3 na2 raw1|달걀,밀,우유|
+부야베스|국물|meat pro3 pu3 om na3 iod2 warm hyd|생선,갑각류,조개류|해산물 스튜,프랑스 해산물 수프
+양고기 스튜|국물|meat pro3 pu2 fat3 na3 warm hyd|밀,우유|램 스튜,아이리시 스튜
+포르케타|구이|meat pro3 pu2 fat3 na3||
+버팔로 윙|요리|meat pro3 pu2 fat3 na2 oil3 sp2|밀,대두,우유|치킨윙,핫윙
+콰트로 포르마지 피자|야식|fat3 na3 ph2 tyr1|밀,우유|4치즈 피자
+참치 스테이크|구이|meat pro3 pu2 om na1 merc2|생선|
+오리 콩피|요리|meat pro3 pu2 fat3 na3||덕 콩피
+라타투이|요리|na1 light acid1||채소 스튜
+텍사스 바비큐 브리스킷|구이|meat pro3 pu2 fat3 na3|밀,대두|브리스킷,훈제 양지
+풀드 포크 샌드위치|간식|meat pro3 pu2 fat3 na2 su2|밀,대두,달걀|풀드포크
+맥앤치즈|요리|fat3 na2 ph2 tyr1|밀,우유|마카로니 치즈
+필리 치즈스테이크|간식|meat pro3 pu2 fat3 na2 ph2 tyr1|밀,우유|치즈스테이크,필라델피아 치즈스테이크
+핫도그 (미국식)|간식|meat tyr1 na3 ph2 su2|밀,대두,달걀,우유|미국 핫도그,칠리 도그
+칠리 콘 카르네|국물|meat pro3 pu2 fat2 na3 sp2|대두,밀|텍사스 칠리
+파히타|요리|meat pro3 pu2 fat2 na2 sp2|밀,우유|화이타,치킨 파히타
+부리토|요리|meat pro3 pu2 fat2 na2 ph2 tyr1 sp2|밀,우유|브리또
+케사디야|요리|fat2 na3 ph2 tyr1|밀,우유|퀘사디아,께사디야
+내슈빌 핫치킨|요리|meat pro3 pu2 fat2 na2 oil3 sp2 big|밀,달걀,우유|나쉬빌 핫치킨,핫치킨
+치킨 앤 와플|요리|meat pro3 pu2 fat2 na2 oil3 su2 big|밀,달걀,우유|치킨와플
+쉬림프 앤 그리츠|요리|meat pro2 pu3 iod2 na2 fat3|갑각류,우유|새우 그리츠
+크랩 케이크|요리|meat pro2 pu3 iod2 na2 oil3 fat2|갑각류,밀,달걀,대두|게살 크로켓
+랍스터 롤|간식|meat pro2 pu3 iod2 na2 fat3|갑각류,밀,달걀,우유|랍스타 롤,랍스터 샌드위치
+시카고 딥디쉬 피자|야식|fat3 na3 ph2 tyr1 meat big|밀,우유|딥디쉬 피자,시카고 피자
+검보|국물|meat pro3 pu3 iod2 na3 fat2 sp2 warm hyd|갑각류,조개류,생선,밀|검보 수프,케이준 검보
+잠발라야|밥|meat pro2 pu3 iod2 na3 tyr1 ph2 sp2|갑각류,조개류|잠바라야,케이준 볶음밥
+케이준 블랙큰드 연어|구이|meat pro3 pu2 om na1 sp2|생선,우유|블랙큰드 연어,케이준 연어
+프라임 립|구이|meat pro3 pu2 fat3 na2 big||로스트 프라임 립
+티본 스테이크|구이|meat pro3 pu2 fat3 na2 big||T본 스테이크,포터하우스
+서프 앤 터프|구이|meat pro3 pu3 fat3 na2 iod2 big|갑각류,우유|스테이크와 랍스터
+로스트 터키 (추수감사절)|구이|meat pro3 pu2 fat1 na3|우유|터키 로스트
+허니 글레이즈드 햄|요리|meat tyr1 na3 ph2 su2||꿀 햄,베이크드 햄
+미트로프|요리|meat pro3 pu2 fat2 na3|밀,달걀,우유|
+치킨 팟파이|요리|meat pro3 pu2 fat3 na2|밀,우유,달걀|팟파이,치킨 파이
+루벤 샌드위치|간식|meat tyr1 na3 ph2 fat2|밀,우유,달걀,대두|루벤,콘비프 샌드위치
+BLT 샌드위치|간식|meat tyr1 na3 ph2|밀,달걀,우유|비엘티,베이컨 샌드위치
+콥 샐러드|샐러드|meat pro3 pu2 fat2 na2 ph2 tyr1 raw1|달걀,우유|코브 샐러드
+키라임 파이|간식|su3 fat2 acid1|밀,달걀,우유|라임 파이
+로디드 베이크드 포테이토|요리|fat3 na3 ph2 tyr1 meat|우유|로디드 포테이토,베이크드 포테이토
+로제 파스타|면|meat pro2 pu3 iod2 na3 su2 fat3|밀,우유,갑각류|
+명란 크림 파스타|면|meat pro3 pu2 om na3 fat3|밀,우유,생선|명란파스타
+라구 파스타 (볼로네제)|면|meat pro3 pu2 fat2 na3 ph2 tyr1|밀,우유,달걀|볼로네제,라구 파스타,미트소스 스파게티
+고르곤졸라 피자 (꿀)|야식|fat3 na3 ph2 tyr1 su2|밀,우유|고르곤졸라피자
+하와이안 피자|야식|fat2 na3 ph2 tyr1 meat su2|밀,우유|
+불고기 피자|야식|meat pro3 pu2 fat2 na2 ph2 tyr1 su2|밀,우유,대두|
+콤비네이션 피자|야식|meat pro3 pu2 fat2 na3 ph2 tyr1|밀,우유,대두|슈프림 피자
+찹스테이크 (데리야키)|구이|meat pro3 pu2 fat2 na2 su2|대두,밀|
+찹스테이크 (레드와인 소스)|구이|meat pro3 pu2 fat2 na2|우유|레드와인 찹스테이크
+시저 샐러드|샐러드|meat pro3 pu2 fat2 na2 ph2 tyr1|밀,우유,달걀,생선|
+리코타 치즈 샐러드|샐러드|fat2 na2 ph2 tyr1 light|우유|리코타샐러드
+트러플 감자튀김|간식|na1 light oil3 fat2|우유|트러플 파마산 감자튀김,트러플감튀
+치킨 텐더 (허니머스타드)|요리|meat pro3 pu2 fat2 na2 oil3 su2|밀,달걀,우유|치킨텐더
+소시지 & 사워크라우트|요리|meat tyr1 na3 ph2||사워크라우트
+슈바인스학세|구이|meat pro3 pu2 fat3 na3 big|밀|학세,독일식 족발
+태국 그린커리|국물|meat pro3 pu2 fat1 na3 sp2 warm hyd|갑각류,생선,우유|그린커리
+똠얌꿍|국물|meat pro2 pu3 iod2 na3 sp2 warm hyd acid1|갑각류,생선|똠양꿍,똠얌
+나시고렝|밥|meat pro3 pu3 fat1 na2 iod2 su2|갑각류,생선,달걀,대두,밀|인도네시아 볶음밥
+탄두리 치킨|구이|meat pro3 pu2 fat1 na2 sp2|우유|
+버터치킨 커리|국물|meat pro3 pu2 fat3 na3 sp2|우유,견과류|버터치킨,무르그 마카니
+반미|간식|meat pro3 pu2 fat2 na3 tyr1 ph2|밀,대두,달걀,생선|반미 샌드위치
+쏨땀|샐러드|na1 light sp2 acid1 su2|땅콩,갑각류,생선|파파야 샐러드
+마싸만 커리|국물|meat pro3 pu2 fat3 na3 sp2|땅콩,갑각류,생선|마사만 커리
+레드커리|국물|meat pro3 pu2 fat3 na3 sp2|갑각류,생선,우유|태국 레드커리,깽펫
+사테|구이|meat pro3 pu2 fat1 na3 su2|땅콩,대두,생선|사테꼬치,땅콩소스 꼬치
+미고렝|면|meat pro2 pu3 iod2 na3 su2|밀,갑각류,생선,달걀,대두|인도네시아 볶음면
+락사|면|meat pro2 pu3 iod2 na3 sp2 warm hyd fat3|갑각류,생선,밀|커리 락사
+른당|요리|meat pro3 pu2 fat3 na2 sp2|생선|비프 른당,렌당
+카오팟|밥|meat pro2 pu3 iod2 na3|갑각류,생선,달걀,대두|태국 볶음밥
+팟카파오|밥|meat pro3 pu2 fat2 na3 sp2|대두,생선,조개류,달걀|바질 볶음,카파오무쌉
+무삥|구이|meat pro3 pu2 fat2 na2 su2|대두,생선,우유|태국 돼지꼬치
+랍|샐러드|meat pro3 pu2 fat2 na2 sp2 acid1 raw1|생선,메밀|랍무,라브,태국 고기 샐러드
+분보후에|면|meat pro3 pu2 fat2 na3 sp2 warm hyd|갑각류,생선|
+반쎄오|요리|meat pro2 pu3 iod2 na2 oil3 fat2|갑각류,달걀,생선|베트남 부침개
+짜조|요리|meat pro3 pu3 fat2 na2 iod2 oil3|갑각류,밀,생선,달걀|베트남 튀김만두
+껌땀|밥|meat pro3 pu2 fat2 na3 su2|생선,대두,달걀|베트남 돼지갈비 덮밥
+비리야니|밥|meat pro3 pu2 fat1 na2 sp2|우유|브리야니
+치킨 티카 마살라|국물|meat pro3 pu2 fat3 na2 sp2|우유,견과류|티카마살라
+팔락 파니르|국물|fat3 na2 ph2 tyr1 light|우유|사그 파니르,시금치 커리
+달 커리|국물|na3 light|우유|렌틸 커리
+사모사|간식|na1 light oil3 fat2|밀|
+키마 커리|국물|meat pro3 pu2 fat2 na3 sp2|우유|다진고기 커리
+로건 조시|국물|meat pro3 pu2 fat3 na2 sp2|우유|양고기 커리,램 커리
+하이난 치킨라이스|밥|meat pro3 pu2 fat1 na2|대두|치킨라이스
+칠리크랩|요리|meat pro2 pu3 iod2 na3 sp2 su2|갑각류,달걀,밀,대두,생선|싱가포르 칠리크랩
+바쿠테|국물|meat pro3 pu2 fat2 na3 warm hyd|대두|육골차
+나시르막|밥|meat pro3 pu2 fat1 na3 sp2|땅콩,생선,달걀,대두|
+차퀘이테우|면|meat pro2 pu3 iod2 na3 su2|갑각류,조개류,밀,달걀,대두,생선|말레이 볶음 쌀국수
+케밥|요리|meat pro3 pu2 fat2 na3|밀,우유|되네르 케밥,케밥 랩
+샤와르마|요리|meat pro3 pu2 fat2 na3|밀,우유,대두|치킨 샤와르마
+팔라펠|요리|na1 light oil3 fat2|밀|
+후무스|반찬|na3 light|대두|후무스 플래터,병아리콩 딥
+루러우판|밥|meat pro3 pu2 fat3 na2 su2|대두,밀|대만 돼지고기 덮밥,루로우판
+과바오|간식|meat pro3 pu2 fat3 na2 su2|밀,땅콩,대두|대만 버거,꽈바오
+지파이|요리|meat pro3 pu2 fat2 na2 oil3|밀|대만 닭튀김,대왕 닭튀김
+까코|국물|meat pro3 pu2 fat1 na3 su2 warm hyd|갑각류,생선|베트남 생선조림
+똠카까이|국물|meat pro3 pu2 fat1 na3 sp2 warm hyd|갑각류,생선,우유|코코넛 치킨 수프,똠카
+팟씨유|면|meat pro3 pu2 fat2 na3 su2|대두,밀,조개류,생선,달걀|간장 쌀국수 볶음
+룸피아|요리|meat pro3 pu2 fat2 na2 oil3|밀,대두,달걀|필리핀 춘권
+아도보|요리|meat pro3 pu2 fat2 na3 su2|대두,밀|필리핀 아도보,치킨 아도보
+시니강|국물|meat pro3 pu2 fat2 na3 warm hyd acid1|생선,갑각류|필리핀 신맛 수프
+레촌|구이|meat pro3 pu2 fat3 na3||필리핀 통돼지구이
+푸팟퐁 커리|요리|meat pro2 pu3 iod2 na2 sp2 fat3|갑각류,달걀,우유,생선|소프트쉘크랩 커리
+모닝글로리 볶음 (태국식)|요리|na3 light sp2|대두,조개류,생선|팍붕파이댕,모닝글로리
+양지 쌀국수|면|meat pro3 pu2 fat2 na3 warm hyd|생선|
+차돌 쌀국수|면|meat pro3 pu2 fat3 na3 warm hyd|생선|
+매운 해물 쌀국수|면|meat pro2 pu3 iod2 na3 sp2 warm hyd|갑각류,조개류,생선|해물쌀국수
+볶음 쌀국수 (퍼싸오)|면|meat pro3 pu2 fat2 na3 su2|생선,갑각류,대두,달걀|퍼싸오,볶음쌀국수
+갈릭 난|간식|warm su2|밀,우유|버터 난
+양고기 케밥|요리|meat pro3 pu2 fat2 na3|밀,우유|램 케밥
+치킨 케밥|요리|meat pro3 pu2 fat1 na3|밀,우유|
+총좌빙|간식|warm oil3 fat2|밀|총유빙,대만 파전병
+초콜릿 케이크|간식|su3 fat2 meat pro3 pu2 om na1|밀,달걀,우유|가토 쇼콜라
+과일 타르트|간식|su3 fat2|밀,달걀,우유|과일 디저트
+치즈케이크|간식|su3 fat2|밀,달걀,우유|
+견과·건과일 안주|간식|na1 light su2|견과류,땅콩|
+마른오징어|간식|meat pro2 pu3 iod2 na3||진미채
+노가리|간식|meat pro3 pu2 om na3|생선|
+나초|간식|oil3 fat2 na3|우유|나초 치즈,나쵸
+소시지 구이|요리|meat tyr1 na3 ph2 oil3 fat2||소세지,모둠 소시지
+육포|간식|meat pro3 pu2 fat2 na3 su2|대두,밀|비프 저키,저키
+버터 팝콘|간식|oil3 fat2 na3|우유|팝콘
+땅콩|간식|na1 light fat3|땅콩|볶은 땅콩,믹스넛
+올리브|반찬|na3 light||그린 올리브,블랙 올리브
+과일 플레이트|간식|na1 light su2|메밀|모둠 과일
+계란말이|반찬|na1 light|달걀|
+어니언링|간식|na1 light oil3 fat2|밀,우유,달걀|양파링
+프레첼|간식|warm na3|밀|브레첼
+감자칩|간식|na3 light oil3 fat2||포테이토칩
+건과일|간식|na1 light su2||말린 무화과
+티라미수|간식|su3 fat2 raw1|밀,달걀,우유|
+크렘 브륄레|간식|su3 fat2|달걀,우유|크림브륄레
+판나코타|간식|su3 fat2|우유|
+바닐라 아이스크림|간식|su3 fat2|달걀,우유|젤라또,젤라토
+다크초콜릿|간식|su3 fat2 meat pro3 pu2 om na1 caf1|우유|카카오,초콜렛
+애플파이|간식|su3 fat2|밀,달걀,우유|사과파이
+피칸 파이|간식|su3 fat2|견과류,밀,달걀,우유|
+까눌레|간식|su3 fat2|밀,달걀,우유|
+크루아상|간식|su3 fat2|밀,달걀,우유|크로아상
+피낭시에|간식|su3 fat2|견과류,밀,달걀,우유|
+팥빙수|간식|su3 fat2 cold|우유|망고빙수
+다이후쿠|간식|su2|대두|모찌,딸기 모찌
+도라야키|간식|su3 fat2|밀,달걀,대두|
+말차 디저트|간식|su3 fat2 caf1|밀,달걀,우유,대두|말차 케이크,녹차 디저트,말차 라떼
+망고 찹쌀밥|간식|su2||카오니아오 마무앙,망고 스티키 라이스
+에그타르트|간식|su3 fat2|밀,달걀,우유|포르투갈 에그타르트
+와플|간식|su3 fat2|밀,달걀,우유|벨기에 와플
+크레페|간식|su3 fat2|밀,달걀,우유|크레이프
+딸기 생크림 케이크|간식|su3 fat2|밀,달걀,우유|생크림 케이크,딸기케이크
+레몬 타르트|간식|su3 fat2 acid1|밀,달걀,우유|레몬 케이크
+초콜릿 무스|간식|su3 fat2 raw1 caf1|달걀,우유|
+브라우니|간식|su3 fat2 caf1|밀,달걀,우유,견과류|
+당근 케이크|간식|su3 fat2|밀,달걀,우유,견과류|캐롯 케이크
+먹태구이 (청양마요)|간식|meat pro3 pu2 om na3 sp2|생선,달걀,대두|먹태,먹태구이
+쥐포구이|간식|meat pro3 pu2 om na3 su2|생선|
+한치구이|구이|meat pro2 pu3 iod2 na2||한치
+황도 (통조림)|간식|su2|복숭아|황도,황도 화채
+인절미 빙수|간식|su3 fat2 cold|우유,대두|
+소금빵|간식|warm na3|밀,우유|시오빵
+솔티캐러멜 휘낭시에|간식|su3 fat2 na3|밀,달걀,우유,견과류|솔티카라멜 휘낭시에
+크로플|간식|su3 fat2|밀,달걀,우유|
+두바이 초콜릿|간식|su3 fat2 meat pro3 pu2 om na1 caf1|밀,우유,견과류,땅콩|두바이 쫀득쿠키
+생초콜릿 (파베)|간식|su3 fat2 meat pro3 pu2 om na1 caf1|우유|파베 초콜릿,생초콜릿,나마초코
+스모어 딥|간식|su3 fat2 meat pro3 pu2 om na1 caf1|밀,우유|스모어
+나초 치즈 딥 (살사·과카몰리)|간식|fat2 na3 ph2 tyr1 oil3|우유|나초 플래터,나초 치즈딥
+뚝배기 계란찜|요리|na3 light warm hyd|달걀,갑각류,생선|
+명란 계란탕|국물|na3 light warm hyd|달걀,생선|
+가리비 버터구이|구이|meat pro2 pu3 iod2 na2 fat3|조개류,우유|가리비 치즈구이
+간장 닭구이|구이|meat pro3 pu2 fat1 na2 su2|대두,밀|간장 닭불고기
+갓김치|반찬|na3 light sp2|생선,갑각류|돌산갓김치
+과메기|회|raw3 rs meat pu2 iod2|생선|꽁치 과메기,청어 과메기
+굴무침|회|raw3 rs meat pu2 iod2 sp2|조개류|굴생채,어리굴젓
+꽁치 김치조림|요리|meat pro3 pu2 om na3 sp2|생선,대두,갑각류|꽁치김치찜
+낙곱새|국물|meat pro3 pu3 fat2 na3 iod2 sp2|갑각류,대두,밀|낙지 곱창 새우
+노가리구이|구이|meat pro3 pu2 om na3|생선|북어포 구이
+대하구이|구이|meat pro2 pu3 iod2 na2|갑각류|왕새우 소금구이
+도토리묵무침|반찬|na3 light|대두|묵무침,도토리묵
+두루치기|요리|meat pro3 pu2 fat2 na3 sp2|대두,밀|돼지고기 두루치기
+멍게 (우렁쉥이)|회|raw3 rs meat pu2 iod2 fat3||멍게회,우렁쉥이
+모듬전|요리|meat pro3 pu3 fat2 na2 oil3 iod2|밀,달걀,갑각류,생선|모둠전,전 모음
+문어숙회|회|meat pro2 pu3 iod2 na2||문어 데침
+보리굴비|구이|meat pro3 pu2 om na3|생선|굴비정식
+뼈해장국|국물|meat pro3 pu2 fat2 na3 sp2 warm hyd|대두,밀|
+소꼬리찜|요리|meat pro3 pu2 fat3 na3|대두,밀|꼬리찜
+양곱창구이|구이|meat pu3 fat3||양구이,양대창
+오리로스구이|구이|meat pro3 pu2 fat1 na2||오리 주물럭
+전복구이|구이|meat pro2 pu3 iod2 na2|조개류|전복 버터구이
+파김치|반찬|na3 light sp2|생선,갑각류|쪽파김치
+가지찜 (마늘소스)|반찬|na3 light oil3 fat2|대두,밀|가지 냉채,마늘 가지찜
+간장 닭날개 튀김|요리|meat pro3 pu2 fat2 na2 oil3 su2|밀,대두|중식 닭날개,윙 튀김
+게살 수프|국물|meat pro2 pu3 iod2 na3 warm hyd|갑각류,달걀,대두|게살 스프
+궁보두부|요리|na3 light sp2|대두,땅콩,밀|두부 궁보
+누룽지탕|국물|meat pro2 pu3 iod2 na3 fat3 warm hyd|갑각류,조개류,밀,대두|누룽지 해물탕
+동파 양고기|요리|meat pro3 pu2 fat3 na3 su2|대두,밀|양고기 홍소
+돼지 등갈비 소금구이|구이|meat pro3 pu2 fat3 na2||중식 등갈비,소금 후추 등갈비
+돼지고기 궁보|요리|meat pro3 pu2 fat2 na2 sp2 su2|땅콩,대두,밀|궁보 돼지고기
+돼지고기 마늘 편육|요리|meat pro3 pu2 fat3 na3|대두,밀|바이러우
+두반장 생선조림|요리|meat pro3 pu2 om na3 sp2|생선,대두,밀|두반어
+두반장 소고기볶음|요리|meat pro3 pu2 fat2 na3 sp2|대두,밀|두반장 우육
+두부 해물 조림|요리|meat pro2 pu3 iod2 na3|대두,갑각류,조개류,생선,밀|해물두부 조림
+마라 새우볶음|요리|meat pro2 pu3 iod2 na3 sp2 fat3|갑각류,대두,땅콩|마라샹궈 새우
+마라 양고기 샤브|국물|meat pro3 pu2 fat3 na3 sp2|대두,땅콩|마라 양고기,마라 양꼬치탕
+마라 오리목|요리|meat pro3 pu2 fat1 na3 sp2|대두,땅콩,밀|
+마오쉐왕 (돼지 선지탕)|국물|meat pro3 pu3 fat3 na3 sp2|대두,땅콩,밀|마오쉐왕
+부추 새우 볶음|요리|meat pro2 pu3 iod2 na2|갑각류,대두,조개류|새우 부추 볶음
+사천 닭 고추볶음|요리|meat pro3 pu2 fat2 na2 oil3 sp2|대두,땅콩,밀|사천 고추닭
+산라 생선전골|국물|meat pro3 pu2 om na3 sp2 warm hyd acid1|생선,대두,밀|수이주위 간장
+삼선 간짜장|면|meat pro3 pu3 fat3 na3 iod2|밀,대두,갑각류,조개류|
+삼선 짜장|면|meat pro3 pu3 fat3 na3 iod2|밀,대두,갑각류,조개류|
+삼선 짬뽕|면|meat pro3 pu3 fat2 na3 iod2 sp2 warm hyd|밀,갑각류,조개류,대두|
+새우 계란볶음|요리|meat pro2 pu3 iod2 na2|갑각류,달걀|
+새우 마늘 소스찜|요리|meat pro2 pu3 iod2 na2|갑각류,대두|마늘 새우찜
+새우 칠리 마요|요리|meat pro2 pu3 iod2 na2 oil3 fat3|갑각류,달걀,대두,밀,우유|칠리 마요 새우
+생강파 닭찜|요리|meat pro3 pu2 fat1 na2|대두|생강파 닭,생강 총 닭
+샥스핀 수프|국물|meat pro3 pu3 om na3 iod2 warm hyd|생선,갑각류,대두,밀|
+소흥 취계|요리|meat pro3 pu2 fat1 na3|대두,밀|취계,술취한 닭
+수이주 소고기|국물|meat pro3 pu2 fat3 na3 sp2|대두,밀|수주우육
+양고기 찜|요리|meat pro3 pu2 fat3 na2|대두,밀|양고기 홍소찜
+어향 새우|요리|meat pro2 pu3 iod2 na2 sp2 su2|갑각류,대두,밀|
+오이 닭고기 냉채 (방방지)|샐러드|meat pro3 pu2 fat1 na2 cold|대두,땅콩,견과류|방방지
+오징어 소금후추튀김|요리|meat pro2 pu3 iod2 na3 oil3 fat2|밀|소금후추 오징어
+오징어 채소볶음|요리|meat pro2 pu3 iod2 na3|대두|
+옥수수 수프 (위미컹)|국물|na3 light su2 warm hyd|달걀,우유|옥수수 달걀 수프
+완탕탕|국물|meat pro3 pu2 fat2 na3 warm hyd|밀,갑각류,달걀,대두|맑은 완탕
+전가복|요리|meat pro3 pu3 fat2 na2 iod2|갑각류,조개류,대두,밀,생선|
+전복죽 (중식)|죽|meat pro2 pu3 iod2 na2|조개류,생선|해삼 전복죽
+짜장 가지볶음|요리|na3 light oil3 fat2|대두,밀|가지 짜장
+짜장 두부|요리|na3 light|대두,밀|짜장 마파
+채소 담담면|면|na3 light sp2|밀,땅콩,대두,견과류|참깨 담담면
+청경채 굴소스|반찬|na3 light|대두,조개류|청경채 볶음
+탕수 새우|요리|meat pro2 pu3 iod2 na2 oil3 fat2 su2|갑각류,밀,대두,달걀|
+탕추 생선|요리|meat pro3 pu2 om na1 oil3 fat2 su2|생선,밀,대두,달걀|탕추 생선튀김
+토마토 소고기탕면|면|meat pro3 pu2 fat2 na3 warm hyd|밀,대두,달걀|토마토 우육면
+표고버섯 굴소스볶음|요리|na3 light|대두,조개류,밀|표고 굴소스
+해물 탕수|요리|meat pro2 pu3 iod2 na2 oil3 fat2 su2|갑각류,조개류,밀,대두,달걀|해물 탕수육
+해삼 파볶음|요리|meat pro2 pu3 iod2 na2|조개류,대두,밀|총사오 해삼
+홍소육|요리|meat pro3 pu2 fat3 na3 su2|대두,밀|홍샤오러우
+홍유 초수|요리|meat pro3 pu2 fat3 na3 sp2|밀,대두,갑각류|홍유 완탕
+가지 파르미자나|요리|fat2 na2 ph2 tyr1 light acid1|밀,우유,달걀|가지 파르메산 구이
+밀라노식 리조또|밥|fat2 na2 ph2 tyr1 light|우유|사프란 리조또
+브루스케타|간식|warm acid1|밀|토마토 브루스케타
+비스테카 알라 피오렌티나|구이|meat pro3 pu2 fat3 na2 big||피렌체 티본,티본 스테이크 토스카나
+비텔로 토나토|요리|meat pro3 pu2 fat3 na2 om|생선,달걀|송아지 참치소스,비텔로
+살팀보카|구이|meat pro3 pu2 fat2 na3 tyr1 ph2|밀,우유|프로슈토 송아지,세이지 소고기
+소고기 카르파초|회|meat pro3 pu2 fat2 na2 raw3 rs iod2 ph2 tyr1|우유,달걀|카르파초,육회 이탈리안
+아란치니|요리|fat2 na2 ph2 tyr1 meat pro3 pu2 oil3|밀,우유,달걀|라이스 크로켓
+아마트리치아나|면|meat pro3 pu2 fat2 na3 tyr1 ph2 acid1|밀,우유|관찰레 토마토 파스타
+오리 라구 파파르델레|면|meat pro3 pu2 fat1 na3|밀,달걀,우유|파파르델레 오리
+카초 에 페페|면|fat3 na3 ph2 tyr1|밀,우유|치즈 후추 파스타
+파스타 알라 노르마|면|fat2 na2 ph2 tyr1 light acid1|밀,우유|가지 토마토 파스타
+페스토 파스타|면|fat3 na3 ph2 tyr1|밀,우유,견과류|제노베제 파스타,바질 파스타
+폴렌타 버섯|요리|fat2 na2 ph2 tyr1 light|우유|옥수수죽 버섯
+폴페테|요리|meat pro3 pu2 fat2 na3 ph2 tyr1|밀,달걀,우유|이탈리안 미트볼
+프로슈토 멜론|샐러드|meat tyr1 na3 ph2 su2 raw1||생햄 멜론
+프리토 미스토|요리|oil3 fat2 meat pro2 pu3 iod2 na2|밀,갑각류,생선|해산물 튀김 모둠
+해산물 리조또|밥|meat pro2 pu3 iod2 na3 fat2 ph2 tyr1|갑각류,조개류,생선,우유|프루티 디 마레 리조또
+해산물 링귀네|면|meat pro2 pu3 iod2 na3|밀,갑각류,조개류,생선|링귀네 알로 스콜리오
+가리비 구이|구이|meat pro2 pu3 iod2 na2 fat3|조개류,우유|생 자크 가리비,가리비 뵈르 블랑
+갈레트|요리|fat2 na3 ph2 tyr1 meat|우유,달걀|메밀 크레페
+니수아즈 샐러드|샐러드|meat pro3 pu2 om na1 raw1|생선,달걀|참치 달걀 샐러드
+라클레트|요리|fat3 na3 ph2 tyr1 meat|우유|라클렛 치즈 감자
+리예트|요리|meat tyr1 na3 ph2 fat3||돼지고기 스프레드
+브랑다드 드 모뤼|요리|meat pro3 pu2 om na3 fat2 ph2 tyr1|생선,우유|대구 감자 퓌레
+블랑케트 드 보|국물|meat pro3 pu2 fat3 na3 warm hyd|밀,우유,달걀|송아지 크림 스튜
+솔 뫼니에르|구이|meat pro3 pu2 om na1 fat3|생선,밀,우유|가자미 버터구이,혀가자미
+슈크루트 가르니|요리|meat tyr1 na3 ph2||소시지 양배추 절임 찜
+스테이크 프리트|구이|meat pro3 pu2 fat3 na2 oil3 big||스테이크 감자튀김
+에스카르고|요리|meat pro2 pu3 iod2 na2 fat3|조개류,우유|달팽이 버터구이
+지고 다뇨|구이|meat pro3 pu2 fat2 na3||양다리 로스트,프로방스 양고기
+카술레|국물|meat pro3 pu2 fat3 na3 tyr1 ph2|밀|흰콩 오리 소시지 스튜
+크로크 무슈|간식|fat2 na3 ph2 tyr1 meat|밀,우유,달걀|햄치즈 샌드위치
+타르티플레트|요리|fat3 na3 ph2 tyr1 meat|우유|감자 라르동 치즈 그라탱
+파테 앙 크루트|요리|meat tyr1 na3 ph2 fat3|밀,달걀,견과류|돼지고기 파이 파테
+프렌치 어니언 수프|국물|fat2 na3 ph2 tyr1 warm hyd|밀,우유|양파 수프 그라탱
+가스파초|국물|na1 light cold acid1|밀|차가운 토마토 수프
+문어 갈리시아식|요리|meat pro2 pu3 iod2 na3||뿔뽀 아 라 가예가
+사이다 초리소|요리|meat tyr1 na3 ph2 su2||초리소 시드라 조림
+아로스 네그로|밥|meat pro2 pu3 iod2 na3|갑각류,조개류,생선|오징어먹물 빠에야
+알본디가스|요리|meat pro3 pu2 fat2 na3 acid1|밀,달걀,우유|스페인 미트볼
+이베리코 하몽|요리|meat tyr1 na3 ph2 raw1||하몽 이베리코,이베리코 생햄
+칼라마레스 프리토스|요리|meat pro2 pu3 iod2 na2 oil3 fat2|밀|
+코치니요 아사도|구이|meat pro3 pu2 fat3 na2 big||새끼 돼지 통구이
+토르티야 에스파뇰라|요리|na1 light oil3 fat2|달걀|스페인 감자 오믈렛
+파바다 아스투리아나|국물|meat pro3 pu2 fat2 na3 tyr1 ph2||흰콩 소시지 스튜
+파타타스 브라바스|요리|na1 light oil3 fat2 sp2 acid1|달걀|매운 감자튀김
+판 콘 토마테|간식|warm acid1|밀|토마토 빵
+피미엔토스 데 파드론|반찬|na3 light oil3 fat2||파드론 고추 볶음
+하몽 크로케타|요리|meat tyr1 na3 ph2 fat2 oil3|밀,우유,달걀|
+가다랑어 초밥|밥|raw3 rs meat pu2 iod2 merc2|생선|가쓰오 니기리
+가리비 사시미|회|meat pro2 pu3 iod2 na2|조개류|호타테 사시미
+가리비 초밥|밥|meat pro2 pu3 iod2 na2 su2|조개류|호타테 니기리
+가지 덴푸라|요리|na1 light oil3 fat2|밀,달걀|나스 텐푸라
+가키아게|요리|na2 light meat pro2 pu3 iod2 oil3 fat2|밀,갑각류,달걀|야채 새우 튀김,믹스 덴푸라
+갑오징어 초밥|밥|raw3 rs meat pu2 iod2 su2||무늬오징어 초밥
+계란 초밥|밥|na1 light su2|달걀,생선|다마고 니기리
+고구마 덴푸라|요리|na1 light oil3 fat2 su2|밀,달걀|사쓰마이모 텐푸라
+광어 엔가와 초밥|밥|raw3 rs meat pu2 iod2 fat3|생선|엔가와 초밥,지느러미살 초밥
+광어 초밥|밥|raw3 rs meat pu2 iod2 su2|생선|히라메 니기리
+네기마 꼬치|구이|meat pro3 pu2 fat1 na2 su2|대두,밀|파 닭꼬치
+네기토로 군함말이|밥|raw3 rs meat pu2 iod2 merc2 fat3|생선,대두|다진 참치 군칸
+단새우 사시미|회|raw3 rs meat pu2 iod2|갑각류|아마에비 사시미
+단새우 초밥|밥|raw3 rs meat pu2 iod2 su2|갑각류|아마에비 니기리
+닭간 꼬치|구이|meat pro3 pu3 fat2 na2|대두,밀|레바 꼬치
+닭꼬리 꼬치|구이|meat pro3 pu2 fat3 na2 su2|대두,밀|본지리 꼬치
+닭날개 꼬치|구이|meat pro3 pu2 fat1 na2||테바사키 꼬치
+닭다리살 꼬치|구이|meat pro3 pu2 fat1 na2 su2|대두,밀|모모 꼬치
+닭똥집 꼬치|구이|meat pro3 pu3 fat2 na2||스나기모 꼬치
+닭목살 꼬치|구이|meat pro3 pu2 fat1 na2||세세리 꼬치
+닭연골 꼬치|구이|meat pro3 pu2 fat1 na2||난코츠 꼬치
+도미 초밥|밥|raw3 rs meat pu2 iod2 su2|생선|마다이 니기리
+도미회|회|raw3 rs meat pu2 iod2|생선|마다이 사시미
+돈지루|국물|meat pro3 pu2 fat2 na3 warm hyd|대두|돼지고기 된장국
+마제소바|면|meat pro3 pu2 fat3 na3 raw1|밀,대두,달걀,생선|비빔 라멘
+메추리알 꼬치|구이|na1 light su2|달걀,대두|우즈라 꼬치
+문어 사시미|회|meat pro2 pu3 iod2 na2||타코 사시미,데침 문어
+문어 초밥|밥|meat pro2 pu3 iod2 na2 su2||타코 니기리
+미소니코미 우동|면|meat pro3 pu2 fat1 na3 warm hyd|밀,대두,달걀,생선|나고야 된장 우동
+방어 초밥|밥|raw3 rs meat pu2 iod2 merc2|생선|부리 니기리
+붓카케 우동|면|na3 light cold|밀,대두,생선|간장 우동
+붕장어 초밥|밥|meat pro3 pu2 om na1 su2|생선,대두,밀|아나고 니기리
+성게알 군함말이|밥|raw3 rs meat pu2 iod2 na3||우니 군칸
+시메사바|회|raw3 rs meat pu2 iod2 acid1|생선|초절임 고등어,고등어 초회
+시소 덴푸라|요리|na1 light oil3 fat2|밀,달걀|차조기 튀김
+아스파라거스 베이컨말이|구이|meat pro3 pu2 fat2 na3 tyr1 ph2||아스파라 베이컨 꼬치
+연어 초밥|밥|raw3 rs meat pu2 iod2 su2|생선|사케 니기리
+연어알 군함말이|밥|raw3 rs meat pu2 iod2 su2 na3|생선,대두|이쿠라 군칸
+오도로 초밥|밥|raw3 rs meat pu2 iod2 merc2 fat3 su2|생선|대뱃살 참치 초밥
+오징어 덴푸라|요리|meat pro2 pu3 iod2 na2 oil3 fat2|밀,달걀|이카텐
+이카소멘|회|raw3 rs meat pu2 iod2|대두,밀,생선|오징어 실회
+일본식 탄탄멘|면|meat pro3 pu2 fat3 na3 sp2|밀,땅콩,견과류,대두|탄탄라멘
+전갱이 사시미|회|raw3 rs meat pu2 iod2|생선|아지 타타키
+전갱이 초밥|밥|raw3 rs meat pu2 iod2 su2|생선|아지 니기리
+주도로 초밥|밥|raw3 rs meat pu2 iod2 merc2 fat3|생선|중뱃살 참치 초밥
+참치 아카미 초밥|밥|raw3 rs meat pu2 iod2 merc2|생선|아카미 니기리,참치 붉은살 초밥
+카마타마 우동|면|na3 light|밀,달걀,대두,생선|계란 우동
+히야시 우동|면|na3 light cold|밀,대두,생선|냉우동
+비스킷 앤 그레이비|요리|meat tyr1 na3 ph2 fat3|밀,우유,달걀|비스킷 그레이비
+콘브레드|간식|warm su2|밀,우유,달걀|옥수수빵
+바비큐 치킨|구이|meat pro3 pu2 fat1 na3 su2|대두|BBQ 치킨,하프 치킨
+뉴욕 스트립 스테이크|구이|meat pro3 pu2 fat3 na2 big||스트립 스테이크
+토마호크 스테이크|구이|meat pro3 pu2 fat3 na2 big||토마호크
+포터하우스 스테이크|구이|meat pro3 pu2 fat3 na2 big||
+비프 웰링턴|요리|meat pro3 pu2 fat3 na2 big raw1|밀,달걀,우유|웰링턴
+파스트라미 샌드위치|간식|meat tyr1 na3 ph2 fat2|밀,우유|파스트라미
+몬테크리스토 샌드위치|간식|meat tyr1 na3 ph2 fat2 oil3|밀,우유,달걀|몬테크리스토
+치킨 샌드위치|간식|meat pro3 pu2 fat1 na3|밀,달걀,우유|크리스피 치킨 버거
+베이글 락스|간식|meat pro3 pu2 om na3 raw3 rs iod2|생선,밀,우유|훈제연어 베이글
+새우 칵테일|요리|meat pro2 pu3 iod2 na2 cold|갑각류|쉬림프 칵테일
+굴 록펠러|요리|meat pro2 pu3 iod2 na2 fat3 ph2 tyr1|조개류,우유,밀|오이스터 록펠러
+연어 타르타르|회|raw3 rs meat pu2 iod2 su2|생선,달걀|
+브라트부르스트|요리|meat tyr1 na3 ph2||독일 소시지 구이
+소프트 프레첼|간식|warm na3|밀,우유|독일 프레첼
+구야시|국물|meat pro3 pu2 fat2 na3 sp2|밀|굴라시,헝가리 굴라시
+과카몰리 & 칩스|간식|na3 light oil3 fat2||과카몰레 나초
+엠파나다|간식|meat pro3 pu2 fat2 na2 oil3|밀,달걀,우유|엠빠나다
+아르헨티나 아사도|구이|meat pro3 pu2 fat3 na3 big||
+엔칠라다|요리|meat pro3 pu2 fat2 na2 ph2 tyr1 sp2|밀,우유|
+타말레|간식|meat pro3 pu2 fat2 na3||타말
+몰레 포블라노 치킨|요리|meat pro3 pu2 fat1 na2 sp2|견과류,땅콩,밀,대두|몰레 치킨
+웨지 샐러드|샐러드|fat2 na3 ph2 tyr1 meat|우유,달걀|아이스버그 웨지
+베이크드 브리|요리|fat3 na2 ph2 tyr1|우유,밀|브리 치즈 구이
+카오소이|면|meat pro3 pu2 fat3 na3 sp2 warm hyd|밀,달걀,생선,우유|치앙마이 카레면
+카오만까이|밥|meat pro3 pu2 fat1 na2|대두|태국식 치킨라이스
+얌운센|샐러드|meat pro2 pu3 iod2 na2 sp2 acid1|갑각류,생선,땅콩|당면 샐러드
+파인애플 볶음밥|밥|meat pro2 pu3 iod2 na2 su2|갑각류,달걀,생선,대두|카오팟 사파롯
+쁠라능마나오|요리|meat pro3 pu2 om na1 sp2 acid1|생선|라임 찜생선
+꿍채남쁠라|회|raw3 rs meat pu2 iod2 sp2 acid1|갑각류,생선|생새우 라임 마늘 무침
+껭쏨|국물|meat pro3 pu2 om na3 sp2 warm hyd acid1|생선,갑각류|태국 신맛 생선카레
+반꾸온|요리|meat pro3 pu2 fat2 na3|대두,생선|베트남 쌀롤
+넴루이|구이|meat pro3 pu2 fat2 na3|땅콩,대두,생선|레몬그라스 꼬치
+미꽝|면|meat pro3 pu3 fat2 na3 iod2|갑각류,땅콩,생선|꽝남식 쌀국수
+까오러우|면|meat pro3 pu2 fat2 na3|밀,대두,생선|호이안 비빔면
+퍼가|면|meat pro3 pu2 fat1 na3 warm hyd|생선|닭고기 쌀국수
+보코|국물|meat pro3 pu2 fat3 na3 warm hyd||베트남 소고기 스튜
+고이가|샐러드|meat pro3 pu2 fat1 na2 acid1|생선,땅콩,갑각류|닭고기 샐러드
+마살라 도사|요리|na1 light oil3 fat2|우유|도사
+차나 마살라|요리|na1 light sp2||병아리콩 카레
+알루 고비|요리|na1 light sp2|우유|감자 콜리플라워 커리
+파니르 티카|구이|fat2 na2 ph2 tyr1 light|우유|치즈 꼬치 탄두리
+치킨 65|요리|meat pro3 pu2 fat2 na3 oil3 sp2|우유|치킨 식스티파이브
+탄두리 새우|구이|meat pro2 pu3 iod2 na2|갑각류,우유|탄두리 프론
+램 비리야니|밥|meat pro3 pu2 fat2 na2 sp2|우유|양고기 비리야니
+야채 풀라오|밥|na1 light|우유|풀라오
+소토 아얌|국물|meat pro3 pu2 fat1 na3 warm hyd|달걀|인도네시아 닭고기 수프
+가도가도|샐러드|na1 light raw1|땅콩,달걀,대두,갑각류|땅콩소스 샐러드
+호키엔 미|면|meat pro2 pu3 iod2 na3|밀,갑각류,달걀,대두|싱가포르 새우 볶음면
+로티 차나이|간식|warm oil3 fat2|밀,우유,달걀|말레이식 로티
+시시그|요리|meat pro3 pu3 fat3 na3|대두,달걀|필리핀 돼지고기 철판
+크리스피 파타|요리|meat pro3 pu2 fat3 na2 oil3 big||필리핀 돼지족 튀김
+칼데레타|국물|meat pro3 pu2 fat2 na3 sp2||필리핀 소고기 스튜
+아얌 고렝|요리|meat pro3 pu2 fat2 na2 oil3|대두|인도네시아 프라이드 치킨
+바바 가누쉬|반찬|na3 light||구운 가지 딥
+타불레|샐러드|na1 light acid1|밀|파슬리 샐러드
+양고기 타진|국물|meat pro3 pu2 fat3 na2||모로코 타진
+라흐마준|요리|meat pro3 pu2 fat2 na2 sp2|밀|터키식 피자
+아다나 케밥|구이|meat pro3 pu2 fat3 na2 sp2|우유|터키 매운 케밥
+이스켄데르 케밥|요리|meat pro3 pu2 fat3 na3|밀,우유|이스켄데르
+돌마|요리|na2 light meat pro3 pu2 fat2||포도잎 쌈
+쉬시 타북|구이|meat pro3 pu2 fat1 na2|우유|중동 닭꼬치
+오아젠|요리|meat pro2 pu3 iod2 na2 oil3 fat2|밀,달걀,조개류|대만 굴전
+대만 소시지|요리|meat tyr1 na3 ph2 su2|밀,대두|샹창
+아라비아타|면|na3 light sp2 acid1|밀,우유|펜네 아라비아타
+푸타네스카|면|na3 light sp2 acid1|밀,생선|스파게티 푸타네스카
+리코타 라비올리|면|fat2 na3 ph2 tyr1 light|밀,우유,달걀|라비올리
+토르텔리니 인 브로도|면|meat pro3 pu2 fat2 na3 ph2 tyr1 warm hyd|밀,우유,달걀|토르텔리니 수프
+오레키에테 치마 디 라파|면|na3 light|밀,생선,우유|오레키에테 브로콜리
+페투치네 알프레도|면|fat3 na3 ph2 tyr1|밀,우유|알프레도 파스타
+오징어먹물 스파게티|면|meat pro2 pu3 iod2 na3|밀|스파게티 알 네로
+카넬로니|요리|fat2 na3 ph2 tyr1 meat pro3 pu2|밀,우유,달걀|오븐 파스타
+파스타 에 파지올리|면|na3 light fat2 ph2 tyr1|밀,우유|콩 파스타 수프
+해산물 스파게티|면|meat pro2 pu3 iod2 na3|밀,갑각류,조개류,생선|스파게티 알로 스콜리오
+트러플 탈리아텔레|면|na1 light fat3|밀,달걀,우유|트러플 파스타
+리가토니 알라 그리차|면|meat tyr1 na3 ph2 fat3|밀,우유|그리차
+파케리 새우 토마토|면|meat pro2 pu3 iod2 na2 acid1|밀,갑각류|새우 파케리
+파파르델레 알 친기알레|면|meat pro3 pu2 fat2 na3|밀,달걀,우유|멧돼지 라구 파스타
+파스타 콘 레 사르데|면|meat pro3 pu2 om na3|밀,생선,견과류|정어리 파스타
+마리나라 피자|야식|na1 light acid1|밀|마리나라
+디아볼라 피자|야식|fat2 na3 ph2 tyr1 meat sp2|밀,우유|매운 살라미 피자
+프로슈토 에 풍기 피자|야식|fat2 na3 ph2 tyr1 meat raw1|밀,우유|햄 버섯 피자
+피자 비앙카|야식|fat2 na3 ph2 tyr1|밀,우유|화이트 피자
+칼조네|야식|fat2 na3 ph2 tyr1 meat|밀,우유|접은 피자
+포카치아|간식|warm na3|밀|포카차
+오징어먹물 리조또|밥|meat pro2 pu3 iod2 na3|조개류,우유,생선|리조또 알 네로
+아스파라거스 리조또|밥|fat2 na2 ph2 tyr1 light|우유|
+라디키오 리조또|밥|fat2 na2 ph2 tyr1 light|우유|라디치오 리조또
+아마로네 리조또|밥|fat2 na3 ph2 tyr1 light|우유|와인 리조또
+뇨끼 알 고르곤졸라|요리|fat3 na3 ph2 tyr1|밀,우유,달걀|고르곤졸라 뇨끼
+로마식 뇨끼|요리|fat3 na2 ph2 tyr1|밀,우유,달걀|세몰리나 뇨끼
+미네스트로네|국물|na3 light warm hyd fat2 ph2 tyr1|밀,우유|채소 수프
+판차넬라|샐러드|na1 light acid1|밀|토마토 빵 샐러드
+해산물 샐러드|샐러드|meat pro2 pu3 iod2 na2 cold|갑각류,조개류|인살라타 디 마레
+모짜렐라 인 카로차|간식|fat2 na2 ph2 tyr1 oil3|밀,우유,달걀,생선|모짜렐라 튀김 샌드
+아티초크 로마식|요리|na1 light|밀|카르초피 알라 로마나
+살루미 모듬|요리|meat tyr1 na3 ph2 fat3|우유|이탈리아 햄 치즈 플래터
+숙성 파르미지아노|간식|fat2 na3 ph2 tyr2|우유|파르미지아노 레자노
+페코리노 꿀|간식|fat2 na3 ph2 tyr2 su2|우유|꿀 페코리노
+브레사올라 루콜라|샐러드|meat tyr1 na3 ph2 fat2 raw1|우유|브레사올라
+카포나타|반찬|na1 light su2 acid1||시칠리아 가지 절임
+치킨 카치아토라|요리|meat pro3 pu2 fat1 na3 acid1||사냥꾼식 닭요리
+코톨레타 알라 밀라네제|요리|meat pro3 pu2 fat2 na2 oil3 big|밀,달걀,우유|밀라노식 송아지 커틀릿
+타글리아타|구이|meat pro3 pu2 fat3 na2 ph2 tyr1|우유|소고기 타글리아타
+소금 농어구이|구이|meat pro3 pu2 om na3|생선|농어 소금구이
+바칼라 만테카토|요리|meat pro3 pu2 om na3 fat2 ph2 tyr1|생선,우유|대구 크림
+문어 감자|요리|meat pro2 pu3 iod2 na2||문어 샐러드
+트리파 알라 로마나|국물|meat pu3 fat2 na3 acid1|우유,밀|곱창 토마토 찜
+바롤로 브라사토|요리|meat pro3 pu2 fat3 na3|밀,우유|와인 소고기 찜
+카치우코|국물|meat pro3 pu3 om na3 iod2 warm hyd|생선,갑각류,조개류,밀|토스카나 해물 스튜
+양갈비 스코타디토|구이|meat pro3 pu2 fat3 na2||로마식 양갈비
+인볼티니|요리|meat pro3 pu2 fat2 na3 ph2 tyr1|밀,우유|송아지 롤
+코다 알라 바치나라|요리|meat pro3 pu2 fat3 na3|밀|로마식 소꼬리 찜
+치킨 파르미자나|요리|meat pro3 pu2 fat2 na3 ph2 tyr1 oil3|밀,달걀,우유|
+비시수아즈|국물|na3 light fat3 warm hyd cold|우유|차가운 감자 대파 수프
+랍스터 비스크|국물|meat pro2 pu3 iod2 na3 fat3 warm hyd|갑각류,우유,밀|오마르 비스크
+프랑스식 생선 수프|국물|meat pro3 pu2 om na3 warm hyd|생선,갑각류,밀|수프 드 푸아송
+따뜻한 염소치즈 샐러드|샐러드|fat3 na2 ph2 tyr1 light|우유,밀,견과류|
+시골풍 테린|요리|meat tyr1 na3 ph2 fat3||테린 드 캉파뉴
+리옹식 샐러드|샐러드|meat tyr1 na3 ph2 raw1|달걀|살라드 리요네즈
+대파 비네그레트|샐러드|na1 light||푸아로 비네그레트
+셀러리악 레물라드|샐러드|na1 light|달걀|셀리 레물라드
+단호박 수프|국물|na3 light su2 warm hyd|우유|벨루테 드 포티롱
+타프나드|반찬|na3 light|생선|올리브 스프레드
+달걀 마요|요리|na1 light raw1 fat3|달걀,생선|외프 마요네즈
+잠봉 페르시예|요리|meat tyr1 na3 ph2||파슬리 햄 젤리
+랍스터 테르미도르|요리|meat pro2 pu3 iod2 na2 fat3 ph2 tyr1|갑각류,우유,달걀,밀|오마르 테르미도르
+연어 소렐소스|구이|meat pro3 pu2 om na1 fat3|생선,우유|연어 오제이
+굴 미뇨네트|회|raw3 rs meat pu2 iod2 acid1|조개류|생굴 샬롯 식초
+코키유 생 자크|구이|meat pro2 pu3 iod2 na2 fat3|조개류,우유,밀|
+아귀 로스트|구이|meat pro3 pu2 om na1|생선,우유|로트 로티
+소금 크러스트 농어|구이|meat pro3 pu2 om na3|생선,달걀|
+부리드|국물|meat pro3 pu2 om na3 warm hyd|생선,달걀,밀|프로방스 생선 스튜
+홍합 프리트|요리|meat pro2 pu3 iod2 na3 oil3 fat2|조개류,달걀|물 프리트
+해산물 플래터|회|raw3 rs meat pu3 iod2 pro2 na2|갑각류,조개류|플라토 드 프뤼 드 메르
+송어 아망딘|구이|meat pro3 pu2 om na1 fat3|생선,견과류,우유,밀|송어 아몬드 버터
+마그레 드 카나르|구이|meat pro3 pu2 fat3 na2||
+포토푀|국물|meat pro3 pu2 fat2 na3 warm hyd||프랑스식 소고기 수프
+나바랭|국물|meat pro3 pu2 fat3 na2|밀|
+바스크식 닭요리|요리|meat pro3 pu2 fat1 na3 acid1||풀레 바스케즈
+타라곤 치킨|요리|meat pro3 pu2 fat3 na2|우유|풀레 아 레스트라공
+토끼 머스터드|요리|meat pro3 pu2 fat1 na3|우유|라팽 아 라 무타르드
+앙트르코트 보르들레즈|구이|meat pro3 pu2 fat3 na2 big|우유|보르도식 립아이
+스테이크 오 푸아브르|구이|meat pro3 pu2 fat3 na2 big|우유|후추 소스 스테이크
+투르느도 로시니|구이|meat pro3 pu3 fat3 na2 big|우유,밀|로시니 스테이크
+도브 프로방살|국물|meat pro3 pu2 fat3 na3|밀|프로방스식 소고기 찜
+양갈비 허브 크러스트|구이|meat pro3 pu2 fat3 na2|밀,우유|카레 다뇨
+앙두이예트|요리|meat pu3 fat2 na3||프랑스 내장 소시지
+부댕 누아르|요리|meat pu3 fat2 na3|우유,밀|블랙 푸딩 사과
+송아지 갈비 구이|구이|meat pro3 pu2 fat3 na2|우유|코트 드 보
+프티 살레|요리|meat pro3 pu2 fat2 na3 tyr1 ph2||렌틸 돼지고기
+풀 오 포|국물|meat pro3 pu2 fat1 na3 warm hyd||닭고기 수프
+크로크 마담|간식|fat2 na3 ph2 tyr1 meat|밀,우유,달걀|달걀 얹은 크로크
+잠봉뵈르|간식|meat tyr1 na3 ph2|밀,우유|바게트 샌드위치
+팽 바냐|간식|meat pro3 pu2 om na1 raw1|밀,생선,달걀|니스식 샌드위치
+플람쿠헤|야식|fat2 na3 ph2 tyr1 meat|밀,우유|알자스 피자
+브리 앙 크루트|요리|fat3 na2 ph2 tyr1|우유,밀,견과류|파이 구움 브리
+구운 카망베르|요리|fat3 na2 ph2 tyr1|우유|카망베르 오븐구이
+프랑스 치즈 플래터|간식|fat3 na3 ph2 tyr2|우유,견과류|플라토 드 프로마주
+햄 치즈 크루아상|간식|meat tyr1 na3 ph2 fat2 su3|밀,우유,달걀|크루아상 샌드위치
+팽 오 쇼콜라|간식|su3 fat2|밀,달걀,우유|초콜릿 빵
+마들렌|간식|su3 fat2|밀,달걀,우유|
+타르트 타탱|간식|su3 fat2|밀,달걀,우유|뒤집은 사과 타르트
+밀푀유|간식|su3 fat2|밀,달걀,우유|나폴레옹 케이크
+발렌시아 빠에야|밥|meat pro3 pu3 fat2 na2 iod2||빠에야 발렌시아나
+믹스 빠에야|밥|meat pro3 pu3 fat1 na3 iod2|갑각류,조개류,생선|해산물 닭고기 빠에야
+피데우아|면|meat pro2 pu3 iod2 na3|밀,갑각류,조개류,생선|국수 빠에야
+해물 국물밥|국물|meat pro2 pu3 iod2 na3 warm hyd|갑각류,조개류,생선|아로스 칼도소
+랍스터 밥|밥|meat pro2 pu3 iod2 na3 warm hyd|갑각류,생선|아로스 콘 보가반테
+바칼라오 알 필필|요리|meat pro3 pu2 om na3 fat3|생선|대구 올리브유 소스
+바칼라오 비스카이나|요리|meat pro3 pu2 om na3 acid1|생선|비스카야식 대구
+사르수엘라|국물|meat pro3 pu3 om na3 iod2 warm hyd|생선,갑각류,조개류,밀|카탈루냐 해물 스튜
+메를루사 소스 베르데|요리|meat pro3 pu2 om na3|생선,조개류,밀|대구 파슬리 소스
+도미 오븐구이|구이|meat pro3 pu2 om na1|생선|베수고 알 오르노
+마르미타코|국물|meat pro3 pu2 om na3 merc2 warm hyd|생선|참치 감자 스튜
+치피로네스 엔 수 틴타|요리|meat pro2 pu3 iod2 na3||꼴뚜기 먹물 조림
+감바스 가바르디나|요리|meat pro2 pu3 iod2 na2 oil3 fat2|갑각류,밀,달걀|
+맛조개 철판구이|구이|meat pro2 pu3 iod2 na2|조개류,우유|나바하스
+바지락 마리네라|요리|meat pro2 pu3 iod2 na3|조개류,밀|조개 와인찜
+페르세베스|요리|meat pro2 pu3 iod2 na2|갑각류|거북손
+왕새우 철판구이|구이|meat pro2 pu3 iod2 na2|갑각류|랑고스티노스
+가리비 그라탱|요리|meat pro2 pu3 iod2 na2 fat3 ph2 tyr1|조개류,우유,밀|비에이라스
+엔살라디야 루사|샐러드|na1 light meat pro3 pu2 om raw1|달걀,생선|스페인식 감자 샐러드
+후에보스 로토스|요리|na3 light meat tyr1 ph2 oil3 fat2|달걀|부순 계란 감자
+길다 핀초|반찬|na3 light|생선|올리브 안초비 꼬치
+하몽 토스트|간식|meat tyr1 na3 ph2 raw1|밀|토스타다 데 하몽
+만체고 치즈|간식|fat2 na3 ph2 tyr2|우유|
+카브랄레스 치즈|간식|fat3 na3 ph2 tyr2|우유|스페인 블루치즈
+이베리코 모듬 햄|요리|meat tyr1 na3 ph2 fat2 raw1|우유|타블라 데 엠부티도스
+로모 이베리코|요리|meat tyr1 na3 ph2 raw1||이베리코 등심 햄
+초리소 구이|요리|meat tyr1 na3 ph2 oil3 fat3||초리소 알 인피에르노
+모르시야 데 부르고스|요리|meat tyr1 na3 ph2 pu3 fat2|밀|스페인 블러드 소시지
+대구 크로케타|요리|meat pro3 pu2 om na1 oil3 fat2|생선,밀,우유,달걀|바칼라오 크로켓
+가지 꿀튀김|요리|na1 light oil3 fat2 su2|밀|베렌헤나스 콘 미엘
+마늘 버섯 볶음|반찬|na1 light oil3 fat2||샴피뇬 알 아히요
+대구 속 채운 피망|요리|meat pro3 pu2 om na3 fat2 ph2 tyr1|생선,우유|피미엔토스 델 피키요
+반데리야스|반찬|na3 light|생선|피클 꼬치
+안초비 토스트|간식|meat pro3 pu2 om na3|밀,생선|토스타 데 안초아
+핀초 모루노|구이|meat pro3 pu2 fat2 na2 sp2||향신료 돼지 꼬치
+알리올리 감자|요리|na1 light oil3 fat3|달걀|파타타스 알리올리
+몬타디토 데 로모|간식|meat pro3 pu2 fat2 na3|밀|돼지 안심 미니 샌드위치
+피스토 만체고|요리|na2 light fat2 ph2 tyr1|우유,달걀|스페인 라타투이
+살모레호|국물|na1 light cold raw1 acid1|밀,달걀|코르도바식 차가운 수프
+마늘 수프|국물|na3 light warm hyd|밀,달걀|소파 데 아호
+코시도 마드릴레뇨|국물|meat pro3 pu2 fat2 na3 tyr1 ph2 warm hyd|밀|마드리드식 고기 콩 스튜
+소꼬리 스튜|국물|meat pro3 pu2 fat3 na3 warm hyd|밀|라보 데 토로
+양고기 로스트|구이|meat pro3 pu2 fat3 na2||코르데로 아사도
+이베리코 볼살 스튜|요리|meat pro3 pu2 fat3 na3|밀|카리야다
+세크레토 이베리코|구이|meat pro3 pu2 fat3 na2||이베리코 돼지 구이
+추레톤|구이|meat pro3 pu2 fat3 na2 big||스페인식 티본
+마늘 닭구이|구이|meat pro3 pu2 fat3 na2||폴로 알 아히요
+렌틸콩 초리소 스튜|국물|meat pro3 pu2 fat2 na3 tyr1 ph2||렌테하스
+카요스|국물|meat pu3 fat2 tyr1 na3 ph2 sp2||마드리드식 곱창 스튜
+갈비전골|국물|meat pro3 pu2 fat3 na3 warm hyd|대두,밀|양념갈비전골
+주꾸미전골|국물|meat pro2 pu3 iod2 na3 sp2 warm hyd|대두|쭈꾸미전골
+어묵전골|국물|meat pro3 pu2 om na3 warm hyd|생선,밀,대두|오뎅전골
+굴비찜|요리|meat pro3 pu2 om na3|생선|양념굴비찜
+등뼈찜 (고추장)|요리|meat pro3 pu2 fat3 na3 sp2|대두|매운 등뼈찜,고추장 등뼈찜,돼지등뼈찜
+등뼈찜 (간장)|요리|meat pro3 pu2 fat3 na3|대두,밀|간장 등뼈찜,안맵게 등뼈찜
+등뼈찜 (소금구이)|구이|meat pro3 pu2 fat3 na2||등뼈 소금구이,소금 등뼈구이,소금구이 등뼈
+전복찜|요리|meat pro2 pu3 iod2 na2|조개류|전복 술찜
+생태찜|요리|meat pro3 pu2 om na1|생선|생태탕찜
+태국식 라임 생선찜|요리|meat pro3 pu2 om na1 sp2 acid1|생선|플라 능 마나오,태국 생선찜,라임 생선찜
+인도네시아식 바나나잎 생선찜|구이|meat pro3 pu2 om na1 sp2|생선,갑각류|페페스 이깐,페페 이칸,바나나잎 생선찜
+도미 사카무시 (일본식 술찜)|요리|meat pro3 pu2 om na1|생선|타이 사카무시,도미 술찜,타이노 사카무시
+무시도리 (일본식 닭 찜)|요리|meat pro3 pu2 fat1 na2||무시 도리,蒸し鶏,일본식 닭찜
+생선 파피요트 (종이포일 찜)|구이|meat pro3 pu2 om na1|생선,우유|파피요트,생선 파피요트,papillote
+스팀 랍스터|요리|meat pro2 pu3 iod2 na3|갑각류,우유|랍스터 찜,메인 랍스터 찜
+펀정러우 (쌀가루 찜 돼지고기)|요리|meat pro3 pu2 fat3 na3|대두,밀|분증육,쌀가루 찜 돼지고기,粉蒸肉,펀정러우
+롄예판 (연잎밥)|밥|meat pro3 pu2 fat2 na2|대두,밀,견과류|연잎 찹쌀밥,荷叶饭,롄예 판
+이들리 (남인도 쌀떡 찜)|간식|warm na3||이들리,idli,남인도 찜떡
+도클라 (구자라트 찜 빵)|간식|warm su2||도클라,dhokla,구자라트 찜빵`,SALI=`낙지볶음|쭈꾸미볶음
+수육 보쌈|돼지수육
+차돌박이구이|차돌박이
+훈제오리|장차압 (훈제오리),장차오리,樟茶鸭,찻잎 훈제오리
+어묵탕|오뎅탕,오뎅
+주먹밥|오니기리 (주먹밥),일본 주먹밥
+장어덮밥|히쓰마부시 (나고야 장어덮밥),나고야 장어
+소안심스테이크|안심 스테이크,필레미뇽,필레
+감바스|감바스 알 아히요
+햄버거 세트|수제 햄버거,치즈버거
+콘치즈구이|콘치즈
+닭꼬치구이|닭꼬치,야키토리식 닭꼬치
+불낙전골|불낙,불고기 낙지
+소고기무국|소고기 뭇국`;
+{const add=[];
+ for(const l of SRAW.split('\n')){const [n,cat,t,al,a]=l.split('|');const b={...inferMenu(n)};IMEMO.delete(n);delete b.custom;delete b.kw;
+   const m=Object.assign(b,{n,cat,modes:'odc',so:1});
+   for(const w of t.split(' ')){const x=w.match(/^([a-z]+)(\d)?$/);if(x){const v=x[2]?+x[2]:1;if(!(m[x[1]]>=v))m[x[1]]=v}}
+   m.al=[...new Set([...m.al,...(al?al.split(','):[])])];
+   if(a)ALIAS[n]=a.split(',');add.push(m)}
+ for(const l of SALI.split('\n')){const [n,a]=l.split('|');ALIAS[n]=[...(ALIAS[n]||[]),...a.split(',')];a.split(',').forEach(x=>XA.add(nrm(x)))}
+ MENU.push(...add);add.forEach(rxTags);add.forEach(fixTags);add.forEach(nuTags);
+ // 이름 속 글자가 겹쳐 잘못 붙은 표시를 지운다 (브라우니≠성게알, 루콜라≠콜라, 립아이스테이크≠아이스) · 익힌 음식의 날것 표시도 지운다
+ const off=(ns,ks)=>ns.split(',').forEach(n=>{const m=add.find(x=>x.n===n);for(const k of ks.split(' '))if(ALG.includes(k))m.al=m.al.filter(a=>a!==k);else delete m[k]});
+ off('가스파초,비시수아즈,살모레호','warm hyd');for(const n of ['가스파초','비시수아즈','살모레호']){const m=add.find(x=>x.n===n);m.cat='요리';m.cold=1}
+ for(const n of ['청경채 굴소스','표고버섯 굴소스볶음'])add.find(x=>x.n===n).meat=1;
+ // 생햄·덜 익힌 달걀·고기는 임신 중 더 엄격히, 익힌 달걀 샐러드는 날것이 아니다
+ for(const n of ['이베리코 하몽','이베리코 모듬 햄','로모 이베리코','하몽 토스트','프로슈토 멜론','샤퀴테리','브레사올라 루콜라','잠봉 페르시예','비프 웰링턴','에그 베네딕트','스키야키','리옹식 샐러드','랍','살모레호']){const m=add.find(x=>x.n===n);if(m){m.raw=2;m.rs=1}}
+ off('콥 샐러드,가도가도,니수아즈 샐러드,달걀 마요,엔살라디야 루사','raw rs');
+ off('브라우니','raw rs meat pu om iod 조개류');off('브레사올라 루콜라','caf');off('립아이 스테이크','cold');off('라디키오 리조또','meat pu');off('가스파초','달걀');
+ off('회과육,해삼 요리,해삼 파볶음,오징어숙회,문어숙회','raw rs');off('계란 초밥','raw rs meat pu');off('하몽 크로케타','raw');
+ for(const n of ['자완무시','산라탕','푸타네스카','타프나드','반데리야스','프렌치 어니언 수프','마장면 (참깨소스면)'])add.find(x=>x.n===n).meat=1}
 // 이름|냉장 기한(일)|냉동 기한(일)|알레르기|자주 넣는 칸
 const ING=`달걀|21|0|달걀|r
 두부|5|0|대두|r
@@ -2124,7 +2989,7 @@ function withTip(e){if(e.hard.length)return null;const {t,mod}=tipsFor(e.m);if(!
 function band(sc){return sc>=85?['great','잘 맞아요']:sc>=70?['good','괜찮아요']:sc>=50?['cond','조건부']:['bad','오늘은 피하세요']}
 
 const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0)/4294967296};
-function evalAll(){return MENU.map(m=>pair(m))}
+function evalAll(){return MENU.filter(m=>!m.so).map(m=>pair(m))}
 /* 한 끼로 추천할 수 있는 메뉴인지: 반찬·안주·디저트는 검색에는 나오지만 추천에서는 뺀다 */
 function mealOK(m){if(m.drink||m.side||broth(m))return false;
   if(st.time==='am'&&(m.cat==='회'||m.cat==='야식'||m.raw>=2||(m.cat==='구이'&&(!FISHN.test(m.n)||/장어|양념|참치/.test(m.n)))||/삼겹|보쌈|수육|족발|곱창/.test(m.n)||(!/우동|국수|죽/.test(m.n)&&/장어|초밥|회덮밥|매운탕|스테이크|탕수|튀김|까스|가스|치킨|깐풍|깐쇼|라조기|강정|전골|훠궈|주꾸미|낙지|동파육|난자완스|갈비찜|사태찜|닭찜|닭볶음탕|아귀찜|해물찜|대구찜|양장피|유산슬|팔보채|잡탕|산적|감바스|오징어순대/.test(m.n))||(m.cat==='요리'&&m.sp>=2)))return false;
@@ -2398,7 +3263,7 @@ const emo=m=>{if(m.drink)return DRK[m.n]||'☕';if(['국물','죽','샐러드'].
   if(m.cat==='간식'&&TTEOK.test(m.n)&&!/떡볶이/.test(m.n))return '🍡';
   if(m.cat!=='밥'&&!/빵|산적|튀김$/.test(m.n)&&FISHN.test(m.n)&&!/어묵|어육|맛살|알밥/.test(m.n))return '🐟';if(/생선|튀김$/.test(m.n)&&FISHN.test(m.n)&&!/어묵|맛살/.test(m.n))return '🐟';
   if(m.cat==='밥'&&!/김밥|주먹밥|초밥|롤$|회덮밥|알밥|포케|카레|하이라이스|가스|정식|도시락/.test(m.n))return /국밥/.test(m.n)?'🍲':/오므라이스/.test(m.n)?'🍳':/비빔밥|볶음밥|덮밥|돌솥밥|리소토|잡채밥|잡탕밥|짜장밥|짬뽕밥/.test(m.n)?'🥘':'🍚';
-  const h=EMO.find(x=>x[0].test(m.n));return h?h[1]:CATE[m.cat]||'🍽️'},catl=m=>CATL[m.cat]||m.cat;
+  const h=EMO.find(x=>x[0].test(m.n));return h?h[1]:m.so&&m.cat==='간식'?(/타코야키|반미|사모사|과바오|총좌빙|갈릭 난|랍스터 롤/.test(m.n)?'🥙':/치즈/.test(m.n)?'🧀':m.su>=3?'🍮':'🥨'):CATE[m.cat]||'🍽️'},catl=m=>CATL[m.cat]||m.cat;
 const I={gear:'<svg viewBox="0 0 24 24"><path d="M10.3 2.6h3.4l.5 2.6a7.4 7.4 0 0 1 1.9 1.1l2.5-.9 1.7 2.9-2 1.8a7.6 7.6 0 0 1 0 2.2l2 1.8-1.7 2.9-2.5-.9a7.4 7.4 0 0 1-1.9 1.1l-.5 2.6h-3.4l-.5-2.6a7.4 7.4 0 0 1-1.9-1.1l-2.5.9-1.7-2.9 2-1.8a7.6 7.6 0 0 1 0-2.2l-2-1.8 1.7-2.9 2.5.9a7.4 7.4 0 0 1 1.9-1.1z"/><circle cx="12" cy="12" r="3"/></svg>',
  find:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
  grid:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
@@ -2505,6 +3370,7 @@ function mainCard(e,o={}){const m=e.m,hard=e.hard.length,ok=sure(),no=!!o.no,tip
     ${hasHealth()&&(secret(e)||al||st.p.etc.veg)?`<button class="lk whyb" data-why="1" aria-expanded="${why}">${why?'이유 가리기':'건강 관련 이유 보기 ›'}</button>`:''}
     <p class="medbox">${hasHealth()?`<b>드시기 전에 의사·약사와 상담하세요.</b> 의료기기가 아닌 참고용 정보예요. ${hard||warn?'이 결과만 보고 약이나 식단을 바꾸지 마세요.':'주의 표시가 없어도 안전하다는 뜻은 아니에요.'}`:'<b>의료기기가 아닌 참고용 정보예요.</b> 약을 드시거나 질환이 있으면 의사·약사와 상담하세요.'}</p>
     ${tip?`<p class="tip">${esc(tip.t.join(', '))} → <b>${tip.sc}점 ${band(tip.sc)[1]}</b></p>`:''}
+    ${m.so?'<p class="est">영양 수치가 없는 음식이라 흔히 쓰는 재료로 추정해 판정했어요. 재료와 조리법은 가게마다 달라요.</p>':''}
     ${m.custom?`<p class="est">${m.kw?'등록되지 않은 음식이라 이름으로 특성을 추정했어요. 결과가 대략적일 수 있어요.':'등록되지 않은 음식이고 이름에서 단서를 찾지 못해 일반적인 한 끼로 가정했어요.'}${m.al.length?` 추정 알레르기: ${esc(m.al.join('·'))}.`:''}${al?' 알레르기 성분은 원재료를 꼭 확인하세요.':''}</p>`:''}
     ${xAl().length||xDrug().length?`<p class="est">⚠️ ${[xAl().length&&'직접 넣은 알레르기는 음식 이름으로만 확인해요. 원재료를 꼭 확인하세요.',xDrug().length&&'음식과의 궁합을 확인하지 못한 약이 있어요. 약사에게 물어보세요.'].filter(Boolean).join(' ')}</p>`:''}
     ${!m.custom&&(al||st.p.etc.veg)?!why?'<p class="est">원재료를 꼭 확인하세요.</p>':`<p class="est">${hidden(m).map(esc).join(' ')} 알레르기 성분은 메뉴 이름과 일반적인 조리법으로 추정했어요. 원재료를 꼭 확인하세요.</p>`:''}
@@ -2543,7 +3409,7 @@ function renderFood1(all,r){const ok=sure(),e=pair(getM(r.f)),recs=recList(all),
    <button class="btn g w" data-full="1" aria-expanded="${open}">${open?'추천 순위 접기':'오늘의 추천 순위 보기 (20)'}</button>${open?`<div style="margin-top:10px">${recs.slice(0,20).map((x,i)=>row(x,`${i+1}위`)).join('')}</div>`:''}`}`}
 
 /* 분류·상황 → 세부 분류 → 음식 */
-const pkBase=(tab,key)=>tab==='sit'?MENU.filter(m=>PSIT.find(x=>x[0]===key)[3](m)&&!m.side):MENU.filter(m=>m.cat===key);
+const pkBase=(tab,key)=>tab==='sit'?MENU.filter(m=>PSIT.find(x=>x[0]===key)[3](m)&&!m.side&&!m.so):MENU.filter(m=>m.cat===key&&!m.so);
 const BYPOP=L=>L.slice().sort((a,b)=>(a.db?1:0)-(b.db?1:0));
 function subsOf(tab,key){const L=pkBase(tab,key),g=new Map(),put=(k,m)=>(g.get(k)||g.set(k,[]).get(k)).push(m);
   if(tab==='sit')for(const [k,,l] of PCAT)L.filter(m=>m.cat===k).forEach(m=>put(l,m));
@@ -2669,7 +3535,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v56';
+const APP_VERSION='2026.12-v57';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
