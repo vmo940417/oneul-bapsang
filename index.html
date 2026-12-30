@@ -383,7 +383,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 const MOOD=[['stress','😡','스트레스'],['down','😔','우울·무기력'],['joy','🎉','신남'],['tired','😴','지침'],['comfort','🥺','위로가 필요해']];
 const BODY=[['hang','🤢','숙취'],['cold','🤒','감기 기운'],['indig','🤮','소화불량'],['drain','🔋','체력 방전'],['sleep','💤','불면'],['gym','🏃','운동 후'],['period','🌸','생리 중'],['noap','😶','입맛 없음']];
-const MODE=[['o','외식'],['d','배달'],['c','직접 요리']];
 const TIME=[['am','아침'],['noon','점심'],['eve','저녁'],['night','야식']];
 const COND=[['dm','당뇨'],['htn','고혈압'],['ldl','고지혈증 (LDL 높음)'],['tg','고지혈증 (중성지방 높음)'],['gout','통풍'],['gerd','위식도역류'],
   ['ckd','만성콩팥병 (투석 전)'],['ckd_d','만성콩팥병 (투석 중)'],['hf','심부전'],['liver','간경변·만성 간질환'],['immu','면역저하 (항암 치료·장기이식 후)'],['rai','방사성요오드 치료 준비']];
@@ -1904,20 +1903,20 @@ const KEY='oneulsiktak.v1';
 const condDay=()=>{const d=new Date(Date.now()-4*36e5);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const autoTime=()=>{const h=new Date().getHours();return h>=21||h<5?'night':h<11?'am':h<16?'noon':'eve'};
-const st={ob:'',ack:0,p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],mode:[],time:autoTime(),rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],zone:'r',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
+const st={ob:'',ack:0,p:{cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}},fb:{},mood:'',body:[],time:autoTime(),rec:[],full:false,fine:false,mt:'',view:'food',fridge:[],zone:'r',ui:{bright:'system',fs:1.125,style:'sprout',v:2}};
 /* 화면 스타일 */
 const UIS={style:[['sprout','새싹 연두','linear-gradient(140deg,#2f5f17,#5a9a2c 55%,#8cc152)'],['forest','포레스트 그린','linear-gradient(140deg,#0f2a1f,#24503b 55%,#4f8a68)'],['navy','미드나잇 네이비','linear-gradient(140deg,#0f2340,#1f3f6e 55%,#3f6aa3)'],['wine','와인 레드','linear-gradient(140deg,#4a0d22,#7a1f3d 55%,#a3385a)']],
  bright:[['system','시스템 따라'],['light','라이트'],['dark','다크']],fs:[[1,'작게'],[1.125,'보통'],[1.25,'크게'],[1.4,'아주 크게']]};
 const cleanUi=u=>{const o={bright:'system',fs:1.125,style:'sprout',v:2};if(u&&typeof u==='object')for(const k in UIS){const x=UIS[k].find(y=>y[0]===u[k]);if(x)o[k]=x[0]}if(u&&!u.v&&o.style==='forest')o.style='sprout';return o};   // 기본색이 바뀌기 전에 저장된 값은 새 기본색으로
 const applyUi=()=>{const r=document.documentElement,u=st.ui;if(u.bright==='system')delete r.dataset.bright;else r.dataset.bright=u.bright;r.dataset.style=u.style;r.style.setProperty('--fs',u.fs);const t=document.querySelector('meta[name=theme-color]');if(t&&document.body)t.content=getComputedStyle(document.body).backgroundColor};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyUi());
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st.p=Object.assign(st.p,s.p||{});st.ob=s.ob||'skip';st.fb=s.fb||{};st.mode=Array.isArray(s.mode)&&s.mode.length===1?s.mode:[];
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){st.p=Object.assign(st.p,s.p||{});st.ob=s.ob||'skip';st.fb=s.fb||{};
   st.ack=s.ack===1?1:0;if(s.view)st.view=s.view;if(Array.isArray(s.fridge))st.fridge=s.fridge;if(s.zone)st.zone=s.zone;const SL=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];st.rec=SL(s.rec);st.full=!!s.full;st.ui=cleanUi(s.ui);
   if(s.day===condDay()){st.mood=s.mood||'';st.body=s.body||[];st.fine=!!s.fine&&!st.mood&&!st.body.length;st.mt=s.mt||'';}}}catch(e){}
 {const md=st.p.meds;if(md.statin){md.stat_u=true;delete md.statin}if(md.ccb){md.bp_u=true;delete md.ccb}
   st.p.until=st.p.until||{};st.p.drugs=st.p.drugs||[];st.p.conf=st.p.conf||{};for(const [k,[g]] of Object.entries(UNTIL)){const u=st.p.until[k];if(st.p[g][k]&&u&&dleft(u)<0){st.p[g][k]=false;delete st.p.until[k]}}}
 applyUi();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ack:st.ack,p:st.p,fb:st.fb,mode:st.mode,day:condDay(),mood:st.mood,body:st.body,fine:st.fine,mt:st.mt,rec:st.rec,full:st.full,view:st.view,fridge:st.fridge,zone:st.zone,ob:st.ob,ui:st.ui}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({ack:st.ack,p:st.p,fb:st.fb,day:condDay(),mood:st.mood,body:st.body,fine:st.fine,mt:st.mt,rec:st.rec,full:st.full,view:st.view,fridge:st.fridge,zone:st.zone,ob:st.ob,ui:st.ui}))}catch(e){}};
 
 /* 페어링 점수: 하드 필터 → 층별 가감(상한) → 건강 '주의' 시 65점 상한 → 5점 반올림 */
 /* 소화불량일 때 부담이 되는 음식: 튀긴 음식은 '주의', 부침·지방 15g 이상·양이 많은 음식은 65점 상한 */
@@ -2139,7 +2138,7 @@ const thin=m=>m.cat==='국물'&&!!m.nu&&m.nu.kcal<150;
 const needRice=m=>thin(m)||(['요리','구이','반찬'].includes(m.cat)&&!!m.nu&&m.nu.carb<25&&!/전$|빈대떡|잡채|스테이크/.test(m.n));
 const broth=m=>m.cat==='국물'&&!!m.nu&&m.nu.kcal<100;
 const ODD=/죽순|콩나물찜|건갈치|껍데기|로스$|복죽|복찜|모래집|홍어|잉어|붕어|메기|숭어|송어|망둥어|도루묵|볼락|번데기|소간|몸국|게국지|뱅어|고디|곰치|꿩|양태|적어|서대|밴댕이|세발|칠면조|미더덕|선지|소라|섞어|가오리|간재미|도가니|선짓국|해신탕|소내장|양미리|알탕/;
-function recList(all){return recBy(all,st.mode)}
+function recList(all){return recBy(all,[])}   // 먹는 방법(외식·배달·요리)으로 거르지 않고 전체에서 고른다
 function recBy(all,mode){
   const d=today(),mo=new Date().getMonth(),chilly=(mo>=10||mo<=2)&&!st.body.includes('noap');   // 11~3월에는 콩국수·냉면 같은 찬 음식을 뒤로
   let pool=all.filter(e=>!e.hard.length&&mealOK(e.m)&&!(e.worst&&e.worst.lv==='orange')&&!e.m.nx&&!(st.fb[e.m.n]<0)&&!(st.p.etc.veg&&e.m.mq)&&!(st.p.etc.veg&&e.m.meat)
@@ -2342,7 +2341,6 @@ function drawPks(){document.querySelectorAll('.pkr').forEach(h=>{const k=h.datas
   const S=h.querySelector('.pks');S.innerHTML=pkSel(k);if(ob){const n=S.querySelector(h.closest('#ob')?'[data-none],[data-fine]':'[data-none]');if(n)n.remove()}})}
 /* 눌러서 여는 말풍선 목록: 끼니·먹는 방법·화면 설정처럼 몇 개 중에 고를 때 쓴다 */
 const BUB={time:{t:'끼니',L:()=>TIME.map(([k,l])=>[`data-s="time" data-k="${k}"`,l,st.time===k])},
- mode:{t:'먹는 방법',L:()=>[['','전체 메뉴'],...MODE].map(([k,l])=>[`data-s="mode" data-k="${k}"`,l,(st.mode[0]||'')===k])},
  etc:{t:'임신·채식',none:'해당 없음',L:()=>ETC.map(([k,l])=>[`data-g="etc" data-k="${k}"`,l,!!st.p.etc[k]])},
  ...Object.fromEntries([['style','색 테마'],['bright','밝기'],['fs','글자 크기']].map(([k,t])=>[k,{t,L:()=>UIS[k].map(([v,l,g])=>[`data-ui="${k}" data-k="${v}"`,l,st.ui[k]===v,g])}]))};
 let bubO='';
@@ -2454,7 +2452,7 @@ function closeSheet(){if(cur().sheet)back();else{hideSheets();render()}}
 
 READY=true;IMEMO.clear();
 /* 공통 조각 */
-const stateTxt=()=>[TIME.find(t=>t[0]===st.time)[1],MOOD.find(x=>x[0]===st.mood)?.[2],...st.body.map(k=>BODY.find(x=>x[0]===k)[2]),st.fine&&'괜찮아요',...MODE.filter(x=>st.mode.includes(x[0])).map(x=>x[1])].filter(Boolean).join(' · ');
+const stateTxt=()=>[TIME.find(t=>t[0]===st.time)[1],MOOD.find(x=>x[0]===st.mood)?.[2],...st.body.map(k=>BODY.find(x=>x[0]===k)[2]),st.fine&&'괜찮아요'].filter(Boolean).join(' · ');
 const condTxt=()=>[...st.body.map(k=>BODY.find(x=>x[0]===k)[2]),MOOD.find(x=>x[0]===st.mood)?.[2],st.fine&&'괜찮아요'].filter(Boolean).join(' · ');
 const statePill=()=>`<button class="stp" data-state="1"><span>오늘 컨디션</span><b>${condTxt()||'아직 안 골랐어요'}</b><i>${condTxt()?'바꾸기':'고르기'}</i></button>`;
 /* 내 상태: 건강 정보(한 번 입력)와 오늘 컨디션(하루 단위)을 음식 먼저 탭에서 바로 보고 고친다 */
@@ -2608,13 +2606,13 @@ function avoidRail(all,skip,what){
   return rail('avoid','내 컨디션에 피해야 할 음식',`${pick.length}개 · 옆으로 넘겨 보세요`,pick.map(({e,n})=>`<button class="mc sm no" data-open="${esc(e.m.n)}"><span class="nob">🚫 ${e.hard.length?'드시지 마세요':'오늘은 피하세요'}</span><span class="mh"><span><b class="n">${esc(e.m.n)}</b></span></span><p>${esc(n[0][1])}</p></button>`).join(''))}
 function renderUser(all){const cl=condL(),ck=cl.map(x=>x[0]).join();if(ck!==focK){focK=ck;foc=''}
   const base=recList(all),ks=foc?[foc]:cl.map(x=>x[0]),fit=condRecs(base,ks),recs=fit.length?fit:base,n=recs.length,nm=k=>cl.find(x=>x[0]===k)[2],what=foc?nm(foc):cl.map(x=>x[2]).join('·');
-  const key=JSON.stringify([ck,foc,st.time,st.mode,st.p]);if(key!==uoK){uoK=key;uo=0}
+  const key=JSON.stringify([ck,foc,st.time,st.p]);if(key!==uoK){uoK=key;uo=0}
   const i=n?uo%Math.min(n,15):0,e=recs[i];
   if(!sure())return top_('내 건강 먼저')+`<div class="h1r"><h1>지금 어떠세요?</h1>${bsel('time')}</div><p class="sub">알레르기와 복용 약을 확인하면 맞는 음식을 추천해 드려요.</p><section class="mine" aria-label="내 상태">${gate()}${condPick()}</section>`;
   return top_('내 건강 먼저')+`<div class="h1r"><h1>지금 어떠세요?</h1>${bsel('time')}</div><p class="sub">고르는 대로 추천이 바로 바뀌어요.</p>
    <section class="mine" aria-label="오늘 컨디션">${condPick()}</section>
    ${banners()}
-   <div class="sh" style="margin-top:20px"><h2>내 컨디션에 한 끼 추천</h2>${bsel('mode')}</div>
+   <div class="sh" style="margin-top:20px"><h2>내 컨디션에 한 끼 추천</h2></div>
    <p class="sub" style="margin:-4px 0 10px" id="fwhy">${!cl.length?(st.fine?'내 건강 정보와 끼니에 맞춰 골랐어요.':'컨디션을 고르면 그 컨디션에 도움이 되는 음식을 보여 드려요.'):fit.length?`내 건강 정보를 먼저 보고, <b>${what}</b>에 도움이 되는 음식을 골랐어요.`:`내 건강 정보와 <b>${what}</b>에 함께 맞는 음식을 찾지 못해, 건강 정보에 맞는 음식을 보여 드려요.`}</p>
    ${e?mainCard(e,{eb:`${e.help?e.help.map(nm).join('·')+'에 도움':'오늘은 이 한 끼'}${i?` · ${i+1}위`:''}`,open:1}):'<div class="calm" style="margin-top:14px">조건에 맞는 메뉴가 없어요.</div>'}
    ${n>1?rail('recs',fit.length?(foc||cl.length===1?`${what}에 도움이 되는 음식`:'컨디션에 도움이 되는 음식'):'오늘의 추천',`${Math.min(n,15)}개 · 옆으로 넘겨 보세요`,recs.slice(0,15).map((x,i)=>mini(x,{eb:`${i+1}위`})).join('')):''}
@@ -2671,7 +2669,7 @@ function renderFridge(all){const n=st.fridge.length,P=st.p,Z=[['r','냉장고','
 function profTxt(){const P=st.p;return [...COND.filter(([k])=>P.cond[k]).map(x=>x[1]),...MEDS.filter(([k])=>P.meds[k]).map(x=>x[1]),...P.drugs.filter(d=>d.unk).map(d=>d.n),...(P.al.length?['알레르기 '+P.al.join('·')]:[]),...ETC.filter(([k])=>P.etc[k]).map(x=>x[1]),
   ...[['al','알레르기 없음'],['meds','복용 약 없음'],['cond','질환 없음']].filter(([g])=>P.conf[g]==='none').map(x=>x[1])].join(' · ')}
 const setRow=(v,e,t,s)=>`<button class="row" data-nav="${v}"><span class="ic" aria-hidden="true">${e}</span><span class="rt"><b>${t}</b><small>${esc(s)}</small></span><em>›</em></button>`;
-const APP_VERSION='2026.12-v55';
+const APP_VERSION='2026.12-v56';
 /* 설정: 메뉴만 보여 주고, 누르면 바로 아래 말풍선으로 펼친다 (오늘술상과 같은 방식) */
 let setOpen='',bkWait=null,wipeK='';
 const uiLab=k=>UIS[k].find(x=>x[0]===st.ui[k])[1];
@@ -2709,7 +2707,7 @@ async function bkSave(){const f=new File([JSON.stringify(bkData(),null,1)],`oneu
 function bkLoad(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';i.id='bkfile';i.hidden=true;const o=$('#bkfile');if(o)o.remove();document.body.append(i);
   i.onchange=async()=>{const f=i.files[0];i.remove();if(!f)return;try{if(f.size>2e6)throw new Error('big');bkWait=readBackup(await f.text());render();$('.bkq').scrollIntoView({block:'center'})}catch(x){bkWait=null;render();toast('오늘밥상 백업 파일이 아니에요')}};i.click()}
 function wipeData(k){if(k==='rec'||k==='all')st.rec=[];if(k==='fb'||k==='all')st.fb={};if(k==='fridge'||k==='all')st.fridge=[]
-  if(k==='all'){st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.mood='';st.body=[];st.fine=false;st.mode=[];st.mt='';st.full=false;st.zone='r';st.ui=cleanUi();applyUi();obAuto=true;H.forEach(h=>{if(h.f){h.f='';h.from=''}})}
+  if(k==='all'){st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.mood='';st.body=[];st.fine=false;st.mt='';st.full=false;st.zone='r';st.ui=cleanUi();applyUi();obAuto=true;H.forEach(h=>{if(h.f){h.f='';h.from=''}})}
   save();toast(k==='all'?'모든 정보를 지웠어요':'지웠어요')}
 /* 앱 사용법 (화면 사진 위주) */
 const HOWTO=[['food','음식 먼저 — 먹고 싶은 음식 점수 보기',[['01-home','① 내 건강과 ② 오늘 컨디션을 먼저 확인하고 ③ 음식을 검색해요. ④ 끼니도 골라 주세요'],['02-result','점수와 이유가 나와요. ① 다른 음식 보기 ② 공유하기 ③ 추천 원칙']],'점수 자세히 보기를 누르면 다섯 원칙마다 몇 점인지 볼 수 있어요. 건강과 관련된 이유는 눌러야 보여요.'],
@@ -2877,7 +2875,7 @@ document.addEventListener('click',ev=>{
   if(b.id==='reset'){if(!wipe){wipe=1;b.textContent='한 번 더 누르면 모두 지워요';setTimeout(()=>{wipe=0;b.textContent='내 정보 모두 지우기'},4000);return}
     wipe=0;b.textContent='내 정보 모두 지우기';st.p={cond:{},meds:{},al:[],etc:{},until:{},drugs:[],conf:{}};st.fb={};st.rec=[];save();renderProfile();return toast('내 정보를 지웠어요')}
   const k=D.k;
-  if(D.s){const s=D.s;if((s==='mood'||s==='body')&&!anySheet())picking=true;if(s==='mood')st.mood=st.mood===k?'':k;else if(s==='time')st.time=k;else if(s==='mode')st.mode=k?[k]:[];else st[s]=st[s].includes(k)?st[s].filter(x=>x!==k):[...st[s],k];
+  if(D.s){const s=D.s;if((s==='mood'||s==='body')&&!anySheet())picking=true;if(s==='mood')st.mood=st.mood===k?'':k;else if(s==='time')st.time=k;else st[s]=st[s].includes(k)?st[s].filter(x=>x!==k):[...st[s],k];
     if(s==='mood'||s==='body'){st.fine=false;st.mt=autoTime()}save();render();renderOb();const q=document.querySelector(`${anySheet()?'.ob:not([hidden])':'#view'} [data-s="${s}"][data-k="${k}"]`);if(q)q.focus({preventScroll:true});return}
   if(D.g){const g=D.g;
     if(g==='al')st.p.al=st.p.al.includes(k)?st.p.al.filter(x=>x!==k):[...st.p.al,k];
